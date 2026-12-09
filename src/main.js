@@ -1,5 +1,7 @@
 import { mountCourt } from "./court.js";
-import { profile } from "./data.js";
+import { lockers, profile, skills } from "./data.js";
+import { mountLockers } from "./lockers.js";
+import { mountSheet } from "./sheet.js";
 
 const header = document.querySelector("#top");
 document.title = profile.name;
@@ -42,15 +44,24 @@ header.append(identity, actions);
 const main = document.querySelector("#app");
 const courtSection = document.createElement("section");
 courtSection.className = "court";
-main.append(courtSection);
+const sheetSection = document.createElement("section");
+sheetSection.className = "sheet";
+const lockerSection = document.createElement("section");
+lockerSection.className = "hallway";
+main.append(courtSection, sheetSection, lockerSection);
 
+let shots = [];
 try {
   const response = await fetch(`${import.meta.env.BASE_URL}shots.json`);
   if (!response.ok) throw new Error(String(response.status));
   const payload = await response.json();
+  shots = payload.shots || [];
   mountCourt(courtSection, payload);
 } catch {
   const failure = document.createElement("p");
   failure.textContent = "The commit file could not be loaded, so the court has no shots to take.";
   courtSection.append(failure);
 }
+
+mountSheet(sheetSection, skills, shots);
+mountLockers(lockerSection, lockers);

@@ -147,6 +147,134 @@ main {
   color: var(--muted);
 }
 
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 36px;
+}
+
+caption {
+  caption-side: top;
+  margin: 0 0 10px;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  font-weight: 400;
+}
+
+th {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.sheet-empty {
+  margin: 18px 0 0;
+}
+
+.lockers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 42px;
+  perspective: 1000px;
+}
+
+.locker {
+  min-width: 0;
+  perspective: 700px;
+}
+
+.door {
+  width: 100%;
+  min-height: 250px;
+  margin: 0;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  text-align: left;
+  color: inherit;
+  background: #2c312c;
+  border: 1px solid #454a45;
+  border-right-width: 4px;
+  border-bottom-width: 4px;
+  cursor: pointer;
+  position: relative;
+  transform-origin: left center;
+}
+
+.handle {
+  position: absolute;
+  right: 12px;
+  top: 46%;
+  width: 8px;
+  height: 42px;
+  border: 2px solid #8d928c;
+}
+
+.vent {
+  display: block;
+  width: 100%;
+  height: 22px;
+  background: repeating-linear-gradient(to bottom, #151715 0 2px, transparent 2px 6px);
+}
+
+.locker-number {
+  font-family: var(--display);
+  font-size: 52px;
+  line-height: 0.85;
+}
+
+.locker-name,
+.locker-front,
+.inside p,
+.inside dd {
+  margin: 0;
+}
+
+.inside {
+  padding: 12px 2px 0;
+}
+
+.inside dt {
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.inside dd {
+  margin-top: 2px;
+}
+
+.locker-links {
+  display: flex;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.locker-links a,
+.inside a {
+  color: inherit;
+}
+
+.shelf {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.shelf svg {
+  width: 28px;
+  height: 28px;
+}
+
 @media (max-width: 720px) {
   header {
     grid-template-columns: 1fr;
@@ -158,5 +286,9 @@ main {
 
   .tally {
     margin-top: 10px;
+  }
+
+  .lockers {
+    grid-template-columns: 1fr;
   }
 }
