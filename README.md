@@ -1,6 +1,8 @@
 # Kevin Bui
 
-A basketball scouting report for a software portfolio. Basketballs leave random spots on the court, and the pause between shots follows the pause between public commits. The stat sheet and the lockers carry the same work as the software engineering resume: school, Formula Racing, WinMagic, and the projects.
+A basketball scouting report on one page. Scrolling walks through the night: the court, the locker room, the roster, then contact.
+
+The court plays one shot for each day since October 1. A make is a day with a commit. A miss is a day without one. Projects are lockers. Skills are the roster.
 
 ## Run it locally
 
@@ -15,9 +17,9 @@ npm run dev
 
 Edit [`src/data.js`](src/data.js).
 
-- `profile` is the name, the scouting note, and the contact links.
-- `skills` is the table under the court. Levels stay in plain language, and counts stay out of that table.
-- `lockers` is the row of doors. Locker 4 is school and the off-court shelf. The other doors are the jobs and projects.
+- `profile` is the name, the line under it, and the contact links.
+- `projects` is the locker room. Each stall opens a writeup. `front: "TODO: describe"` is a placeholder still to fill in.
+- `roster` is Meet the team. Each row is a skill. "Seen in" is matched from each project's `stack`. Standing badges stay only on the skills that already had one.
 
 ## Refresh the shots
 
@@ -30,7 +32,7 @@ gh auth login
 npm run shots -- kevmtbui
 ```
 
-The script keeps public repositories you own, skips forks, and writes at most 150 of the newest commits. Shot selection on the page counts languages from that file.
+The script keeps public repositories you own, skips forks, and writes at most 150 of the newest commits. The court turns those dates into one shot per day from October 1 through today.
 
 ## Publish on GitHub Pages
 

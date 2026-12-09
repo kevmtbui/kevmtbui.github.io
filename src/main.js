@@ -1,67 +1,53 @@
+import { mountChrome, mountContact } from "./chrome.js";
 import { mountCourt } from "./court.js";
-import { lockers, profile, skills } from "./data.js";
-import { mountLockers } from "./lockers.js";
-import { mountSheet } from "./sheet.js";
+import { profile } from "./data.js";
+import { mountLockers } from "./locker-room.js";
+import { mountRoster } from "./roster.js";
+import { initScroll } from "./scroll.js";
 
-const header = document.querySelector("#top");
-document.title = profile.name;
+mountChrome();
 
-const identity = document.createElement("div");
-identity.className = "identity";
+const court = document.getElementById("court");
 
-const name = document.createElement("h1");
-name.textContent = profile.name;
+const stage = document.createElement("div");
+stage.className = "court-stage";
+const layer = document.createElement("div");
+layer.className = "court-layer";
+const boardSlot = document.createElement("div");
+boardSlot.className = "score-slot";
+stage.append(layer, boardSlot);
 
-const role = document.createElement("p");
-role.className = "role";
-role.textContent = profile.role;
+const lower = document.createElement("div");
+lower.className = "hero-lower";
 
-const note = document.createElement("p");
-note.className = "note";
-note.textContent = profile.note;
+const copy = document.createElement("div");
+copy.className = "hero-copy";
+const title = document.createElement("h1");
+title.className = "hero-title";
+title.textContent = profile.name;
+const line = document.createElement("p");
+line.className = "hero-line";
+line.textContent = profile.role;
+copy.append(title, line);
 
-identity.append(name, role, note);
+const hud = document.createElement("div");
+hud.className = "hero-hud";
+lower.append(copy, hud);
+court.append(stage, lower);
 
-const actions = document.createElement("nav");
-actions.className = "actions";
-actions.setAttribute("aria-label", "Contact");
+mountLockers(document.getElementById("lockers"));
+mountRoster(document.getElementById("skills"));
+mountContact(document.getElementById("contact"));
 
-const links = [
-  ["LinkedIn", profile.linkedin],
-  ["GitHub", profile.github],
-  ["Email", `mailto:${profile.email}`],
-  [profile.phone, profile.phoneHref],
-];
+initScroll();
 
-for (const [label, href] of links) {
-  const anchor = document.createElement("a");
-  anchor.href = href;
-  anchor.textContent = label;
-  actions.append(anchor);
-}
-header.append(identity, actions);
-
-const main = document.querySelector("#app");
-const courtSection = document.createElement("section");
-courtSection.className = "court";
-const sheetSection = document.createElement("section");
-sheetSection.className = "sheet";
-const lockerSection = document.createElement("section");
-lockerSection.className = "hallway";
-main.append(courtSection, sheetSection, lockerSection);
-
-let shots = [];
 try {
   const response = await fetch(`${import.meta.env.BASE_URL}shots.json`);
   if (!response.ok) throw new Error(String(response.status));
-  const payload = await response.json();
-  shots = payload.shots || [];
-  mountCourt(courtSection, payload);
+  mountCourt(layer, boardSlot, hud, await response.json());
 } catch {
   const failure = document.createElement("p");
+  failure.className = "lede";
   failure.textContent = "The commit file could not be loaded, so the court has no shots to take.";
-  courtSection.append(failure);
+  hud.append(failure);
 }
-
-mountSheet(sheetSection, skills, shots);
-mountLockers(lockerSection, lockers);

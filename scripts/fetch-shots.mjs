@@ -12,7 +12,7 @@ if (!user || !/^[A-Za-z0-9-]+$/.test(user)) {
 
 function gh(path) {
   try {
-    const stdout = execFileSync("gh", ["api", "--paginate", path], {
+    const stdout = execFileSync("gh", ["api", path], {
       encoding: "utf8",
       stdio: ["ignore", "pipe", "pipe"],
       maxBuffer: 20 * 1024 * 1024,
@@ -31,9 +31,27 @@ function gh(path) {
   }
 }
 
+function ghPages(path) {
+  const items = [];
+  for (let page = 1; page <= 100; page += 1) {
+    const join = path.includes("?") ? "&" : "?";
+    let batch;
+    try {
+      batch = gh(`${path}${join}per_page=100&page=${page}`);
+    } catch (error) {
+      if (page === 1) throw error;
+      break;
+    }
+    if (!Array.isArray(batch) || batch.length === 0) break;
+    items.push(...batch);
+    if (batch.length < 100) break;
+  }
+  return items;
+}
+
 let repos;
 try {
-  repos = gh(`users/${user}/repos?per_page=100&sort=pushed&direction=desc&type=owner`);
+  repos = ghPages(`users/${user}/repos?sort=pushed&direction=desc&type=owner`);
 } catch (error) {
   if (error.code === "ENOENT") {
     console.error("The GitHub CLI is required. Install gh and run gh auth login, then try again.");
@@ -44,28 +62,23 @@ try {
   process.exit(1);
 }
 
-if (!Array.isArray(repos)) {
-  console.error("GitHub did not return a repository list.");
-  process.exit(1);
-}
-
-const chosen = repos.filter((repo) => !repo.private && !repo.fork).slice(0, 12);
+const chosen = repos.filter((repo) => !repo.private && !repo.fork);
 const shots = [];
 
 for (const repo of chosen) {
   if (!/^[\w.-]+$/.test(repo.name)) continue;
   let commits;
   try {
-    commits = gh(`repos/${user}/${repo.name}/commits?per_page=100`);
+    commits = ghPages(`repos/${user}/${repo.name}/commits?author=${user}`);
   } catch (error) {
     const message = String(error.message);
     if (message.includes("Git Repository is empty") || message.includes("409")) continue;
     console.error(`Skipped ${repo.name}.`);
     continue;
   }
-  if (!Array.isArray(commits)) continue;
 
   for (const commit of commits) {
+    if (commit.author?.login !== user) continue;
     const date = commit.commit?.author?.date || commit.commit?.committer?.date;
     if (!date || !commit.sha || !commit.html_url) continue;
     const firstLine = (commit.commit?.message || "").split("\n")[0].trim();
@@ -75,21 +88,19 @@ for (const repo of chosen) {
       repo: repo.name,
       date,
       url: commit.html_url,
-      language: repo.language || "",
     });
   }
 }
 
-shots.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
-const newest = shots.slice(0, 150).sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+shots.sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
 
 const output = {
   sample: false,
   user,
   generated: new Date().toISOString(),
-  shots: newest,
+  shots,
 };
 
 const dest = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "shots.json");
 writeFileSync(dest, `${JSON.stringify(output, null, 2)}\n`);
-console.log(`Wrote ${newest.length} shots for ${user} to public/shots.json.`);
+console.log(`Wrote ${shots.length} shots for ${user} to public/shots.json.`);

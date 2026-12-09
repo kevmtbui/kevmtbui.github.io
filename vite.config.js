@@ -1,3 +1,4 @@
+import { resolve } from "node:path";
 import { defineConfig } from "vite";
 
 // User sites (username.github.io) are served from /.
@@ -7,4 +8,11 @@ const base = process.env.BASE_PATH || "./";
 
 export default defineConfig({
   base,
+  build: {
+    rollupOptions: {
+      input: {
+        main: resolve("index.html"),
+      },
+    },
+  },
 });

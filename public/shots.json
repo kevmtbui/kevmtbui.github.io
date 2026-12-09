@@ -1,1207 +1,1309 @@
 {
   "sample": false,
   "user": "kevmtbui",
-  "generated": "2026-12-09T13:44:28.385Z",
+  "generated": "2026-12-09T23:28:34.541Z",
   "shots": [
+    {
+      "sha": "b4852932268e4011d14f8ca2b30edd96217373aa",
+      "message": "first commit",
+      "repo": "Miscrit-Automation-Bot",
+      "date": "2025-04-14T02:49:03Z",
+      "url": "https://github.com/kevmtbui/Miscrit-Automation-Bot/commit/b4852932268e4011d14f8ca2b30edd96217373aa"
+    },
+    {
+      "sha": "672300cb5d70dac00e5e155546f6f2828f4d4ac9",
+      "message": "first commit",
+      "repo": "ColorPaletteTool",
+      "date": "2025-04-14T03:02:31Z",
+      "url": "https://github.com/kevmtbui/ColorPaletteTool/commit/672300cb5d70dac00e5e155546f6f2828f4d4ac9"
+    },
+    {
+      "sha": "bbfc3388df18845e9e5c3a8837270e8c1cd9a82c",
+      "message": "first commit",
+      "repo": "DataViz",
+      "date": "2025-04-14T03:27:40Z",
+      "url": "https://github.com/kevmtbui/DataViz/commit/bbfc3388df18845e9e5c3a8837270e8c1cd9a82c"
+    },
+    {
+      "sha": "117ab44cf15eb7544fc7c72dc3c01354e0780a25",
+      "message": "Program working",
+      "repo": "DataViz",
+      "date": "2025-04-18T06:12:40Z",
+      "url": "https://github.com/kevmtbui/DataViz/commit/117ab44cf15eb7544fc7c72dc3c01354e0780a25"
+    },
+    {
+      "sha": "de0fcf287ec5c244d1b1e57c623a6759827a3637",
+      "message": "webapp works",
+      "repo": "DataViz",
+      "date": "2025-04-18T06:13:45Z",
+      "url": "https://github.com/kevmtbui/DataViz/commit/de0fcf287ec5c244d1b1e57c623a6759827a3637"
+    },
+    {
+      "sha": "24d31b63ac66770c26be25ca0640d063823891f6",
+      "message": "deploy",
+      "repo": "DataViz",
+      "date": "2025-04-18T06:17:41Z",
+      "url": "https://github.com/kevmtbui/DataViz/commit/24d31b63ac66770c26be25ca0640d063823891f6"
+    },
+    {
+      "sha": "d52b0039a11d4647fd954292d44e8147eb89e626",
+      "message": "Create README.md",
+      "repo": "DataViz",
+      "date": "2025-04-18T06:25:14Z",
+      "url": "https://github.com/kevmtbui/DataViz/commit/d52b0039a11d4647fd954292d44e8147eb89e626"
+    },
+    {
+      "sha": "dfa3dc989f007fc6a1cd2ce6a17c2529aa8984b7",
+      "message": "added buttons to saved graphs",
+      "repo": "DataViz",
+      "date": "2025-04-18T06:41:31Z",
+      "url": "https://github.com/kevmtbui/DataViz/commit/dfa3dc989f007fc6a1cd2ce6a17c2529aa8984b7"
+    },
+    {
+      "sha": "0c901647d3432a39c90240a27df639660ccc2084",
+      "message": ".",
+      "repo": "DataViz",
+      "date": "2025-04-18T06:42:12Z",
+      "url": "https://github.com/kevmtbui/DataViz/commit/0c901647d3432a39c90240a27df639660ccc2084"
+    },
+    {
+      "sha": "be82c9c9fc64b6bdf897a1bda9cd6581e9f51955",
+      "message": "Merge branch 'main' of https://github.com/kevmtbui/DataViz",
+      "repo": "DataViz",
+      "date": "2025-04-18T06:42:12Z",
+      "url": "https://github.com/kevmtbui/DataViz/commit/be82c9c9fc64b6bdf897a1bda9cd6581e9f51955"
+    },
+    {
+      "sha": "ff63bac775a83c478c2de5a66a45a6d13928c9fb",
+      "message": "...",
+      "repo": "DataViz",
+      "date": "2025-04-18T06:56:10Z",
+      "url": "https://github.com/kevmtbui/DataViz/commit/ff63bac775a83c478c2de5a66a45a6d13928c9fb"
+    },
+    {
+      "sha": "dd4198fa7aff7394caf7ae85707fa61a5d6a97b7",
+      "message": "Merge branch 'main' of https://github.com/kevmtbui/DataViz",
+      "repo": "DataViz",
+      "date": "2025-04-18T06:56:24Z",
+      "url": "https://github.com/kevmtbui/DataViz/commit/dd4198fa7aff7394caf7ae85707fa61a5d6a97b7"
+    },
+    {
+      "sha": "2a018f77a1c4b8b0f32adfd0955869d9be02c729",
+      "message": "Update README.md",
+      "repo": "DataViz",
+      "date": "2025-04-18T07:37:29Z",
+      "url": "https://github.com/kevmtbui/DataViz/commit/2a018f77a1c4b8b0f32adfd0955869d9be02c729"
+    },
+    {
+      "sha": "d69d03aa513921301af8e6311d7dde306bb879f5",
+      "message": "Update README.md",
+      "repo": "DataViz",
+      "date": "2025-04-18T16:18:19Z",
+      "url": "https://github.com/kevmtbui/DataViz/commit/d69d03aa513921301af8e6311d7dde306bb879f5"
+    },
+    {
+      "sha": "7a9e3c4e60e8775d5cbc3a064fd9267db234f82b",
+      "message": "first commit",
+      "repo": "Unity2DPracticeGames",
+      "date": "2025-05-06T00:56:22Z",
+      "url": "https://github.com/kevmtbui/Unity2DPracticeGames/commit/7a9e3c4e60e8775d5cbc3a064fd9267db234f82b"
+    },
+    {
+      "sha": "e0ab1769bc917dc21de19ab2481a8be556d7a37c",
+      "message": "QuizGame",
+      "repo": "Unity2DPracticeGames",
+      "date": "2025-05-07T02:33:10Z",
+      "url": "https://github.com/kevmtbui/Unity2DPracticeGames/commit/e0ab1769bc917dc21de19ab2481a8be556d7a37c"
+    },
+    {
+      "sha": "2f46fa04c340827de95a5bd41c276e151cde5733",
+      "message": "Initial commit of platformer game project",
+      "repo": "Pixel-Runner",
+      "date": "2025-09-18T04:25:01Z",
+      "url": "https://github.com/kevmtbui/Pixel-Runner/commit/2f46fa04c340827de95a5bd41c276e151cde5733"
+    },
+    {
+      "sha": "6008f733c8cf4f1740044c2e5794118c9605864d",
+      "message": "Create README.md",
+      "repo": "Pixel-Runner",
+      "date": "2025-09-18T04:27:26Z",
+      "url": "https://github.com/kevmtbui/Pixel-Runner/commit/6008f733c8cf4f1740044c2e5794118c9605864d"
+    },
+    {
+      "sha": "8dbdfe8a0c3f9ecc39291f8e2ee5fc4f99672ab6",
+      "message": "Update README.md",
+      "repo": "Pixel-Runner",
+      "date": "2025-09-18T04:34:21Z",
+      "url": "https://github.com/kevmtbui/Pixel-Runner/commit/8dbdfe8a0c3f9ecc39291f8e2ee5fc4f99672ab6"
+    },
+    {
+      "sha": "3c44e1b9eaf4215b9870f4b7cbdbcbddbc20daec",
+      "message": "- Added missing assets and scripts",
+      "repo": "Pixel-Runner",
+      "date": "2025-09-18T05:19:26Z",
+      "url": "https://github.com/kevmtbui/Pixel-Runner/commit/3c44e1b9eaf4215b9870f4b7cbdbcbddbc20daec"
+    },
+    {
+      "sha": "439d78b3f19919f7ce309926268469953ab8e5d2",
+      "message": "Merge branch 'master' of https://github.com/kevmtbui/Pixel-Runner",
+      "repo": "Pixel-Runner",
+      "date": "2025-09-18T05:20:23Z",
+      "url": "https://github.com/kevmtbui/Pixel-Runner/commit/439d78b3f19919f7ce309926268469953ab8e5d2"
+    },
+    {
+      "sha": "2cf88217213dc2b1efca29292e391ba9f9588e6c",
+      "message": "feat(frontend): setup React + Vite + Tailwind project structure",
+      "repo": "MockMate",
+      "date": "2025-09-24T19:54:27Z",
+      "url": "https://github.com/kevmtbui/MockMate/commit/2cf88217213dc2b1efca29292e391ba9f9588e6c"
+    },
+    {
+      "sha": "400d4942ba23d317c6237c07d63057b2f17a1c67",
+      "message": "feat(frontend): add basic placeholder pages for Home, Upload, Setup, Interview, and Feedback routes",
+      "repo": "MockMate",
+      "date": "2025-09-24T20:43:38Z",
+      "url": "https://github.com/kevmtbui/MockMate/commit/400d4942ba23d317c6237c07d63057b2f17a1c67"
+    },
+    {
+      "sha": "52a4a052e326701ab511dc2225fb49a5fdff0ee8",
+      "message": "Initial backend setup: FastAPI server with folder structure (/routers, /models, /controllers), in-memory storage, and endpoints for generating questions, submitting answers, and getting feedback.",
+      "repo": "MockMate",
+      "date": "2025-09-24T21:37:13Z",
+      "url": "https://github.com/kevmtbui/MockMate/commit/52a4a052e326701ab511dc2225fb49a5fdff0ee8"
+    },
+    {
+      "sha": "fb4cdec5f7de96fe9f8155cc826c85acae6167a6",
+      "message": "feat(frontend): implement initial UI with landing, settings, resume upload, interview, and feedback pages; add timer functionality to settings",
+      "repo": "MockMate",
+      "date": "2025-09-29T02:19:03Z",
+      "url": "https://github.com/kevmtbui/MockMate/commit/fb4cdec5f7de96fe9f8155cc826c85acae6167a6"
+    },
+    {
+      "sha": "ff5d0ddc31c49bdecc86b85adfd14daefd4c0239",
+      "message": "feat: Implement AI-powered mock interview platform with local LLM",
+      "repo": "MockMate",
+      "date": "2025-09-29T14:19:12Z",
+      "url": "https://github.com/kevmtbui/MockMate/commit/ff5d0ddc31c49bdecc86b85adfd14daefd4c0239"
+    },
+    {
+      "sha": "0010c341eee17d67549476f633bfeb9201542b29",
+      "message": "Update README.md",
+      "repo": "MockMate",
+      "date": "2025-09-29T14:20:43Z",
+      "url": "https://github.com/kevmtbui/MockMate/commit/0010c341eee17d67549476f633bfeb9201542b29"
+    },
+    {
+      "sha": "9dc25c057cb781fcbf0c641bf37492c2fa4675e4",
+      "message": "feat: enhance voice transcription with real-time updates and UI improvements",
+      "repo": "MockMate",
+      "date": "2025-09-29T16:49:49Z",
+      "url": "https://github.com/kevmtbui/MockMate/commit/9dc25c057cb781fcbf0c641bf37492c2fa4675e4"
+    },
+    {
+      "sha": "a0881c6a6778e2bba992b98b282037bf1131a485",
+      "message": "Merge branch 'master' of https://github.com/kevmtbui/MockMate",
+      "repo": "MockMate",
+      "date": "2025-09-29T16:49:58Z",
+      "url": "https://github.com/kevmtbui/MockMate/commit/a0881c6a6778e2bba992b98b282037bf1131a485"
+    },
+    {
+      "sha": "c15c5ca901388a98a1777a05f40db03e31442d79",
+      "message": "feat: switch from Ollama to Google Gemini API",
+      "repo": "MockMate",
+      "date": "2025-09-30T18:01:27Z",
+      "url": "https://github.com/kevmtbui/MockMate/commit/c15c5ca901388a98a1777a05f40db03e31442d79"
+    },
+    {
+      "sha": "d2b819651bc486ed06cf42c29013597ccc3fd019",
+      "message": "feat: add database, auth, interview history, and Google TTS",
+      "repo": "MockMate",
+      "date": "2025-10-01T10:53:25Z",
+      "url": "https://github.com/kevmtbui/MockMate/commit/d2b819651bc486ed06cf42c29013597ccc3fd019"
+    },
+    {
+      "sha": "5805764c63a7e535336a53c529d8fc7d7455f9e5",
+      "message": "Update README.md",
+      "repo": "DataViz",
+      "date": "2025-10-01T11:32:47Z",
+      "url": "https://github.com/kevmtbui/DataViz/commit/5805764c63a7e535336a53c529d8fc7d7455f9e5"
+    },
+    {
+      "sha": "8dfe2f1f5c48bf053eb925a6c630cdb645d629ea",
+      "message": "normalized DATABASE_URL handling",
+      "repo": "MockMate",
+      "date": "2025-10-01T11:51:17Z",
+      "url": "https://github.com/kevmtbui/MockMate/commit/8dfe2f1f5c48bf053eb925a6c630cdb645d629ea"
+    },
+    {
+      "sha": "c7cae017551b04daf9e8ea1a2f36c8ba09d6392e",
+      "message": "fixed health route",
+      "repo": "MockMate",
+      "date": "2025-10-01T12:23:44Z",
+      "url": "https://github.com/kevmtbui/MockMate/commit/c7cae017551b04daf9e8ea1a2f36c8ba09d6392e"
+    },
+    {
+      "sha": "39527b63f122329e3ea05bfeed965bfbb5246f0b",
+      "message": "fixed allows in main.py",
+      "repo": "MockMate",
+      "date": "2025-10-01T12:26:15Z",
+      "url": "https://github.com/kevmtbui/MockMate/commit/39527b63f122329e3ea05bfeed965bfbb5246f0b"
+    },
+    {
+      "sha": "532e90a88db8eb29b6384f2d804e360f38bbf85b",
+      "message": "removed spaces\\newlines in allowed origins",
+      "repo": "MockMate",
+      "date": "2025-10-01T12:32:53Z",
+      "url": "https://github.com/kevmtbui/MockMate/commit/532e90a88db8eb29b6384f2d804e360f38bbf85b"
+    },
+    {
+      "sha": "43b38bd12249dace183f853ad8ebac6e4acea6a0",
+      "message": "fixed hopefully... Allowed Origins",
+      "repo": "MockMate",
+      "date": "2025-10-01T12:41:51Z",
+      "url": "https://github.com/kevmtbui/MockMate/commit/43b38bd12249dace183f853ad8ebac6e4acea6a0"
+    },
+    {
+      "sha": "ef7f031992aa397e2af7ba0ed7954c7a47131191",
+      "message": "fixed auth.py to not include full_name for signup",
+      "repo": "MockMate",
+      "date": "2025-10-01T12:55:35Z",
+      "url": "https://github.com/kevmtbui/MockMate/commit/ef7f031992aa397e2af7ba0ed7954c7a47131191"
+    },
+    {
+      "sha": "f9616642d8a3cf395851138012a25476491ccaa6",
+      "message": "fixed table creation for database",
+      "repo": "MockMate",
+      "date": "2025-10-01T13:19:05Z",
+      "url": "https://github.com/kevmtbui/MockMate/commit/f9616642d8a3cf395851138012a25476491ccaa6"
+    },
+    {
+      "sha": "39821b62094aba7e68ca861f1c77883db24aecf0",
+      "message": "Fixed the integer vs string user ID bug causing 500s on authenticated endpoints.",
+      "repo": "MockMate",
+      "date": "2025-10-01T13:41:22Z",
+      "url": "https://github.com/kevmtbui/MockMate/commit/39821b62094aba7e68ca861f1c77883db24aecf0"
+    },
+    {
+      "sha": "c6368755088542afb6ac9085025d7efff07fa227",
+      "message": "changed tab title to MockMate from frontend",
+      "repo": "MockMate",
+      "date": "2025-10-01T16:26:38Z",
+      "url": "https://github.com/kevmtbui/MockMate/commit/c6368755088542afb6ac9085025d7efff07fa227"
+    },
+    {
+      "sha": "9c02ccbd5fddca8b8cd628f2d0d8b0ecc7b22ee3",
+      "message": "adding google anayltics tag",
+      "repo": "MockMate",
+      "date": "2025-10-02T01:06:20Z",
+      "url": "https://github.com/kevmtbui/MockMate/commit/9c02ccbd5fddca8b8cd628f2d0d8b0ecc7b22ee3"
+    },
+    {
+      "sha": "02b833adfb580ec2ea612b93adf62ab002c3c44c",
+      "message": "updated google anayltic tag",
+      "repo": "MockMate",
+      "date": "2025-10-02T01:51:50Z",
+      "url": "https://github.com/kevmtbui/MockMate/commit/02b833adfb580ec2ea612b93adf62ab002c3c44c"
+    },
+    {
+      "sha": "b662013071011fbd0cbb776a79cf587ad908dc21",
+      "message": "pytorch_setup",
+      "repo": "Growfolio",
+      "date": "2025-10-25T15:38:08Z",
+      "url": "https://github.com/kevmtbui/Growfolio/commit/b662013071011fbd0cbb776a79cf587ad908dc21"
+    },
+    {
+      "sha": "403442d79a734365a8cd9e670a1edc4dc26a4f91",
+      "message": "Merge branch 'main' of https://github.com/kevmtbui/Growfolio",
+      "repo": "Growfolio",
+      "date": "2025-10-25T15:41:22Z",
+      "url": "https://github.com/kevmtbui/Growfolio/commit/403442d79a734365a8cd9e670a1edc4dc26a4f91"
+    },
+    {
+      "sha": "31143045c37525edb800d04aeeb00e2d2e331679",
+      "message": "data for training model",
+      "repo": "Growfolio",
+      "date": "2025-10-25T16:27:21Z",
+      "url": "https://github.com/kevmtbui/Growfolio/commit/31143045c37525edb800d04aeeb00e2d2e331679"
+    },
+    {
+      "sha": "cb962e97fae9951a739f512f49161c846da7363a",
+      "message": "updated frontend and backend",
+      "repo": "Growfolio",
+      "date": "2025-10-26T01:48:33Z",
+      "url": "https://github.com/kevmtbui/Growfolio/commit/cb962e97fae9951a739f512f49161c846da7363a"
+    },
+    {
+      "sha": "82ba552cea353b4c49afcd96d6a32a8c709f0b03",
+      "message": "Remove old CSV data files and outdated scripts",
+      "repo": "Growfolio",
+      "date": "2025-10-26T01:48:46Z",
+      "url": "https://github.com/kevmtbui/Growfolio/commit/82ba552cea353b4c49afcd96d6a32a8c709f0b03"
+    },
+    {
+      "sha": "9547235b16f1b6d62a709b3f033d3f73abb05181",
+      "message": "Add .gitignore to exclude large ML model files",
+      "repo": "Growfolio",
+      "date": "2025-10-26T01:48:52Z",
+      "url": "https://github.com/kevmtbui/Growfolio/commit/9547235b16f1b6d62a709b3f033d3f73abb05181"
+    },
+    {
+      "sha": "dd8e113e4127cb1b0adeb65c8337d1d65d8da226",
+      "message": "distrubute training scripts",
+      "repo": "Growfolio",
+      "date": "2025-10-26T02:07:26Z",
+      "url": "https://github.com/kevmtbui/Growfolio/commit/dd8e113e4127cb1b0adeb65c8337d1d65d8da226"
+    },
+    {
+      "sha": "4100374d0085b78907819682e43c6be3ea2370be",
+      "message": "Remove laptop training files - not needed",
+      "repo": "Growfolio",
+      "date": "2025-10-26T02:18:33Z",
+      "url": "https://github.com/kevmtbui/Growfolio/commit/4100374d0085b78907819682e43c6be3ea2370be"
+    },
+    {
+      "sha": "aafbafe5252febdf9ba2942f9f517f3a1233eb7a",
+      "message": "fixing gemini intergration",
+      "repo": "Growfolio",
+      "date": "2025-10-26T03:40:42Z",
+      "url": "https://github.com/kevmtbui/Growfolio/commit/aafbafe5252febdf9ba2942f9f517f3a1233eb7a"
+    },
+    {
+      "sha": "88e8dde8e59f1b7311d6d483bb535673436931fa",
+      "message": "added loading page",
+      "repo": "Growfolio",
+      "date": "2025-10-26T04:03:36Z",
+      "url": "https://github.com/kevmtbui/Growfolio/commit/88e8dde8e59f1b7311d6d483bb535673436931fa"
+    },
+    {
+      "sha": "2fb596e59a330c99235346e2a0977e9597de7950",
+      "message": "frontend fixes",
+      "repo": "Growfolio",
+      "date": "2025-10-26T04:32:43Z",
+      "url": "https://github.com/kevmtbui/Growfolio/commit/2fb596e59a330c99235346e2a0977e9597de7950"
+    },
+    {
+      "sha": "e1b52c446be753ea8efe96cfe1de8cf504722cef",
+      "message": "fixed ui issues",
+      "repo": "Growfolio",
+      "date": "2025-10-26T05:56:08Z",
+      "url": "https://github.com/kevmtbui/Growfolio/commit/e1b52c446be753ea8efe96cfe1de8cf504722cef"
+    },
+    {
+      "sha": "2f67c72d4268d7c1a1bc97b55f4b07b93f3aabbe",
+      "message": "Setup Railway deployment with Hugging Face ML models",
+      "repo": "Growfolio",
+      "date": "2025-10-26T06:17:20Z",
+      "url": "https://github.com/kevmtbui/Growfolio/commit/2f67c72d4268d7c1a1bc97b55f4b07b93f3aabbe"
+    },
     {
       "sha": "13208df1d7049f4ffedb0fe6a821a1f38c65614d",
       "message": "Add quick start guide and Procfile",
       "repo": "Growfolio",
       "date": "2025-10-26T06:17:45Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/13208df1d7049f4ffedb0fe6a821a1f38c65614d",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/13208df1d7049f4ffedb0fe6a821a1f38c65614d"
     },
     {
       "sha": "6ef3e5494b1203d657c3844794ff1e598df23a14",
       "message": "Remove documentation files",
       "repo": "Growfolio",
       "date": "2025-10-26T06:19:07Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/6ef3e5494b1203d657c3844794ff1e598df23a14",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/6ef3e5494b1203d657c3844794ff1e598df23a14"
     },
     {
       "sha": "f67567677dedf2b2fd0d0129798dfa1e9efc3cdc",
       "message": "Configure Hugging Face repo for Rarilwaydeployment",
       "repo": "Growfolio",
       "date": "2025-10-26T06:29:14Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/f67567677dedf2b2fd0d0129798dfa1e9efc3cdc",
-      "language": "Python"
-    },
-    {
-      "sha": "8fad9640c5c5d7405e9d63bad136d4ff67591c7b",
-      "message": "updated investment behavior insights and improve question phrasing",
-      "repo": "Growfolio",
-      "date": "2025-10-26T06:41:13Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/8fad9640c5c5d7405e9d63bad136d4ff67591c7b",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/f67567677dedf2b2fd0d0129798dfa1e9efc3cdc"
     },
     {
       "sha": "d5288357e0db9ae12dc84b8c6042db26e6bc4609",
       "message": "Add Dockerfile and reduce dependencies for Railway deployment",
       "repo": "Growfolio",
       "date": "2025-10-26T06:53:13Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/d5288357e0db9ae12dc84b8c6042db26e6bc4609",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/d5288357e0db9ae12dc84b8c6042db26e6bc4609"
     },
     {
       "sha": "56302df18bbc86bd676c7f57994943d091a37a08",
       "message": "Optimize Docker build: install PyTorch CPU version separately",
       "repo": "Growfolio",
       "date": "2025-10-26T06:57:07Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/56302df18bbc86bd676c7f57994943d091a37a08",
-      "language": "Python"
-    },
-    {
-      "sha": "ac2758a1b3f047824f581c5885df929f855a2667",
-      "message": "Updated Gemini 2.5 prompt",
-      "repo": "Growfolio",
-      "date": "2025-10-26T07:00:36Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/ac2758a1b3f047824f581c5885df929f855a2667",
-      "language": "Python"
-    },
-    {
-      "sha": "4feae7761c1978f8f53a5a901c87cdaaa82d4d76",
-      "message": "chore(icons): update app icons with new design assets",
-      "repo": "Growfolio",
-      "date": "2025-10-26T07:01:56Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/4feae7761c1978f8f53a5a901c87cdaaa82d4d76",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/56302df18bbc86bd676c7f57994943d091a37a08"
     },
     {
       "sha": "346e27bb9bd079255a0dced57bfe742d069678ed",
       "message": "Update frontend to use Railway production URL",
       "repo": "Growfolio",
       "date": "2025-10-26T07:13:16Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/346e27bb9bd079255a0dced57bfe742d069678ed",
-      "language": "Python"
-    },
-    {
-      "sha": "28d0e64ec53697c492b52cb860ad142e5cb27de1",
-      "message": "feat(stock): add explain_stock function for plain-language stock recommendations",
-      "repo": "Growfolio",
-      "date": "2025-10-26T07:14:28Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/28d0e64ec53697c492b52cb860ad142e5cb27de1",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/346e27bb9bd079255a0dced57bfe742d069678ed"
     },
     {
       "sha": "6bbe71a1ae5837ba6b6ed1c5457ea49b4c9c3f31",
       "message": "Fix double slash in API URLs causing 404 errors",
       "repo": "Growfolio",
       "date": "2025-10-26T07:19:30Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/6bbe71a1ae5837ba6b6ed1c5457ea49b4c9c3f31",
-      "language": "Python"
-    },
-    {
-      "sha": "e7ec8c46490fc8377d86b424d8e5260ab169353a",
-      "message": "Changed the Chrome Web Store description",
-      "repo": "Growfolio",
-      "date": "2025-10-26T07:23:18Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/e7ec8c46490fc8377d86b424d8e5260ab169353a",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/6bbe71a1ae5837ba6b6ed1c5457ea49b4c9c3f31"
     },
     {
       "sha": "ab9ecb4f31ca1e11f62c44cc82db7f9ebd319ec9",
       "message": "Remove market sentiment info and update export button text",
       "repo": "Growfolio",
       "date": "2025-10-26T07:32:56Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/ab9ecb4f31ca1e11f62c44cc82db7f9ebd319ec9",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/ab9ecb4f31ca1e11f62c44cc82db7f9ebd319ec9"
     },
     {
       "sha": "5482597e7eecf28353f27ef9a35767d294f94a44",
       "message": "Hide 'Why these picks' section for day traders and explain BUY/SELL/HOLD actions",
       "repo": "Growfolio",
       "date": "2025-10-26T07:40:32Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/5482597e7eecf28353f27ef9a35767d294f94a44",
-      "language": "Python"
-    },
-    {
-      "sha": "573788eb5b83fd1e9793fc7784f55f8be915fdb4",
-      "message": "Changed the order of questions",
-      "repo": "Growfolio",
-      "date": "2025-10-26T07:41:51Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/573788eb5b83fd1e9793fc7784f55f8be915fdb4",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/5482597e7eecf28353f27ef9a35767d294f94a44"
     },
     {
       "sha": "39920cc48ff51775029d1466d64e4a7950d49f7a",
       "message": "Add ML warning disclaimer back to day trader recommendations",
       "repo": "Growfolio",
       "date": "2025-10-26T07:44:46Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/39920cc48ff51775029d1466d64e4a7950d49f7a",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/39920cc48ff51775029d1466d64e4a7950d49f7a"
     },
     {
       "sha": "39b683b8689c806e02b7e53412f0601182fccc27",
       "message": "Add auto-redirect and ML disclaimer",
       "repo": "Growfolio",
       "date": "2025-10-26T07:44:58Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/39b683b8689c806e02b7e53412f0601182fccc27",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/39b683b8689c806e02b7e53412f0601182fccc27"
     },
     {
       "sha": "8db66fa37a1ae666ab5aebc4f91978c030811a66",
       "message": "Remove retirement age question and calculations from frontend and backend",
       "repo": "Growfolio",
       "date": "2025-10-26T07:46:06Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/8db66fa37a1ae666ab5aebc4f91978c030811a66",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/8db66fa37a1ae666ab5aebc4f91978c030811a66"
     },
     {
       "sha": "056cd3b4bbca10e5d85425a386df62946e2286e0",
       "message": "Add debugging to track data storage and loading",
       "repo": "Growfolio",
       "date": "2025-10-26T07:48:14Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/056cd3b4bbca10e5d85425a386df62946e2286e0",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/056cd3b4bbca10e5d85425a386df62946e2286e0"
     },
     {
       "sha": "374bd918a601c611480ff8d037932e2c4253d7da",
       "message": "Add comprehensive debugging for data storage and auto-redirect",
       "repo": "Growfolio",
       "date": "2025-10-26T07:49:03Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/374bd918a601c611480ff8d037932e2c4253d7da",
-      "language": "Python"
-    },
-    {
-      "sha": "a24dd4c73558dbf0303762b8eb20f6d4d3a2b3e5",
-      "message": "chore(assets): update dashboard to use new assets/dashboard_logo.png",
-      "repo": "Growfolio",
-      "date": "2025-10-26T07:56:33Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/a24dd4c73558dbf0303762b8eb20f6d4d3a2b3e5",
-      "language": "Python"
-    },
-    {
-      "sha": "b4788fd696803a865e94be045264833dd2e12282",
-      "message": "Merge branch 'main' of https://github.com/kevmtbui/Growfolio",
-      "repo": "Growfolio",
-      "date": "2025-10-26T07:56:42Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/b4788fd696803a865e94be045264833dd2e12282",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/374bd918a601c611480ff8d037932e2c4253d7da"
     },
     {
       "sha": "90be2c9398ddd1353e372ffe10503c9213baeaf9",
       "message": "Update loading screen text to 'Loading Recommendations'",
       "repo": "Growfolio",
       "date": "2025-10-26T08:01:32Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/90be2c9398ddd1353e372ffe10503c9213baeaf9",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/90be2c9398ddd1353e372ffe10503c9213baeaf9"
     },
     {
       "sha": "4deff587a148d75790d8b016b2d567cc2b10188f",
       "message": "Fix back button - add query parameter to prevent auto-redirect",
       "repo": "Growfolio",
       "date": "2025-10-26T08:04:31Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/4deff587a148d75790d8b016b2d567cc2b10188f",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/4deff587a148d75790d8b016b2d567cc2b10188f"
     },
     {
       "sha": "56411b7e140f3923bfed01b6df016de8c23c480a",
       "message": "Remove auto-redirect - let users manually navigate",
       "repo": "Growfolio",
       "date": "2025-10-26T08:08:49Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/56411b7e140f3923bfed01b6df016de8c23c480a",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/56411b7e140f3923bfed01b6df016de8c23c480a"
     },
     {
       "sha": "1118fbaa3dae42788f7858a14318c7744334f6c7",
       "message": "Rewrite ML model README to focus on Growfolio integration and deployment",
       "repo": "Growfolio",
       "date": "2025-10-26T08:13:21Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/1118fbaa3dae42788f7858a14318c7744334f6c7",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/1118fbaa3dae42788f7858a14318c7744334f6c7"
     },
     {
       "sha": "94416590a5848a426c03fcb33cf62d5fa1c01a41",
       "message": "Rewrite READMEs: add detailed installation instructions and remove contributing/license sections",
       "repo": "Growfolio",
       "date": "2025-10-26T08:16:03Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/94416590a5848a426c03fcb33cf62d5fa1c01a41",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/94416590a5848a426c03fcb33cf62d5fa1c01a41"
     },
     {
       "sha": "62c5d7e44e4fe6a0b4da5d823ff604ffa975f4c4",
       "message": "Fix formatting in README features section",
       "repo": "Growfolio",
       "date": "2025-10-26T08:17:34Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/62c5d7e44e4fe6a0b4da5d823ff604ffa975f4c4",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/62c5d7e44e4fe6a0b4da5d823ff604ffa975f4c4"
     },
     {
       "sha": "b997e50507ffa07a634e6a0c591338014e7a3599",
       "message": "Update README to reflect that backend is hosted on Railway - no local setup required",
       "repo": "Growfolio",
       "date": "2025-10-26T08:19:21Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/b997e50507ffa07a634e6a0c591338014e7a3599",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/b997e50507ffa07a634e6a0c591338014e7a3599"
     },
     {
       "sha": "5104103c5dee6cbe9fdf3ac8c1d54691aaa1f86e",
       "message": "Clarify that users only need the frontend folder for Chrome extension installation",
       "repo": "Growfolio",
       "date": "2025-10-26T08:20:51Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/5104103c5dee6cbe9fdf3ac8c1d54691aaa1f86e",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/5104103c5dee6cbe9fdf3ac8c1d54691aaa1f86e"
     },
     {
       "sha": "0484797c26820ba3758dfe910ab34b249beabdd1",
       "message": "Add Hugging Face ML models repository link to README",
       "repo": "Growfolio",
       "date": "2025-10-26T08:24:11Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/0484797c26820ba3758dfe910ab34b249beabdd1",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/0484797c26820ba3758dfe910ab34b249beabdd1"
     },
     {
       "sha": "f233e8ae6d56dd5a97326933ba60fefea7c76a95",
       "message": "Create separate installation instructions file and add hyperlink to README",
       "repo": "Growfolio",
       "date": "2025-10-26T08:25:40Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/f233e8ae6d56dd5a97326933ba60fefea7c76a95",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/f233e8ae6d56dd5a97326933ba60fefea7c76a95"
     },
     {
       "sha": "f2e68d0d0295bd97355ba3876c85fb6984a5b807",
       "message": "Fix capitalization to GrowFolio throughout documentation",
       "repo": "Growfolio",
       "date": "2025-10-26T08:26:48Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/f2e68d0d0295bd97355ba3876c85fb6984a5b807",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/f2e68d0d0295bd97355ba3876c85fb6984a5b807"
     },
     {
       "sha": "e951fb66df0cc5a7e3b59fba71c23284a992c7b8",
       "message": "Fix processing screen and data retention",
       "repo": "Growfolio",
       "date": "2025-10-26T10:04:38Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/e951fb66df0cc5a7e3b59fba71c23284a992c7b8",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/e951fb66df0cc5a7e3b59fba71c23284a992c7b8"
     },
     {
       "sha": "40552efa89da40f74ff665ffcad962e0e42e9f47",
       "message": "Add risk comparison and refresh functionality",
       "repo": "Growfolio",
       "date": "2025-10-26T10:17:19Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/40552efa89da40f74ff665ffcad962e0e42e9f47",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/40552efa89da40f74ff665ffcad962e0e42e9f47"
     },
     {
       "sha": "4e37d43c92d1ffc17fdcfd26170e20dbab4202b3",
       "message": "Auto-redirect to dashboard when profile exists",
       "repo": "Growfolio",
       "date": "2025-10-26T10:23:26Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/4e37d43c92d1ffc17fdcfd26170e20dbab4202b3",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/4e37d43c92d1ffc17fdcfd26170e20dbab4202b3"
     },
     {
       "sha": "1b7bf398b66f4aa97c365603f85da3b2f18aba04",
       "message": "Improve AI generation UI and prevent navigation during processing",
       "repo": "Growfolio",
       "date": "2025-10-26T10:26:21Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/1b7bf398b66f4aa97c365603f85da3b2f18aba04",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/1b7bf398b66f4aa97c365603f85da3b2f18aba04"
     },
     {
       "sha": "5418c607948a3a22370e68e39e08eecbdc7feecb",
       "message": "Fix processing screen and dashboard issues",
       "repo": "Growfolio",
       "date": "2025-10-26T10:43:38Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/5418c607948a3a22370e68e39e08eecbdc7feecb",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/5418c607948a3a22370e68e39e08eecbdc7feecb"
     },
     {
       "sha": "f04b76d63ea7ebad80c338845fbb9e2981eadb62",
       "message": "Fix processing screen and dashboard issues",
       "repo": "Growfolio",
       "date": "2025-10-26T10:52:03Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/f04b76d63ea7ebad80c338845fbb9e2981eadb62",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/f04b76d63ea7ebad80c338845fbb9e2981eadb62"
     },
     {
       "sha": "f652ac9fe8fbcd12965c3cfb24e5ec7b4b853ae9",
       "message": "Fix processing screen back button",
       "repo": "Growfolio",
       "date": "2025-10-26T10:59:32Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/f652ac9fe8fbcd12965c3cfb24e5ec7b4b853ae9",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/f652ac9fe8fbcd12965c3cfb24e5ec7b4b853ae9"
     },
     {
       "sha": "33627d9442e3b6d51c5cfa20e463fa1f400f88db",
       "message": "Fix loading text disappearing before all recommendations ready",
       "repo": "Growfolio",
       "date": "2025-10-26T11:01:33Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/33627d9442e3b6d51c5cfa20e463fa1f400f88db",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/33627d9442e3b6d51c5cfa20e463fa1f400f88db"
     },
     {
       "sha": "b7d3e720f54bca9529838bf06388be883afc177b",
       "message": "Fix loading text not appearing on first page load",
       "repo": "Growfolio",
       "date": "2025-10-26T11:11:05Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/b7d3e720f54bca9529838bf06388be883afc177b",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/b7d3e720f54bca9529838bf06388be883afc177b"
     },
     {
       "sha": "10dcc21a76178926048ac7065f897a3d22a05432",
       "message": "Enable back button to cancel AI generation",
       "repo": "Growfolio",
       "date": "2025-10-26T11:12:08Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/10dcc21a76178926048ac7065f897a3d22a05432",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/10dcc21a76178926048ac7065f897a3d22a05432"
     },
     {
       "sha": "32d288d83046431c9ed4ccb9e5a1dbb8fd3298e5",
       "message": "Fix dashboard loading and SELL action spacing",
       "repo": "Growfolio",
       "date": "2025-10-26T11:19:20Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/32d288d83046431c9ed4ccb9e5a1dbb8fd3298e5",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/32d288d83046431c9ed4ccb9e5a1dbb8fd3298e5"
     },
     {
       "sha": "7574f695e16fc00d3489e234c0a41824e5d8ead1",
       "message": "Ensure summary is always visible during AI loading",
       "repo": "Growfolio",
       "date": "2025-10-26T11:26:06Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/7574f695e16fc00d3489e234c0a41824e5d8ead1",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/7574f695e16fc00d3489e234c0a41824e5d8ead1"
     },
     {
       "sha": "6b38d07edf12db8ce7595c3797ec3cb94c0dc92c",
       "message": "Fix export to TXT button not working",
       "repo": "Growfolio",
       "date": "2025-10-26T11:29:29Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/6b38d07edf12db8ce7595c3797ec3cb94c0dc92c",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/6b38d07edf12db8ce7595c3797ec3cb94c0dc92c"
     },
     {
       "sha": "ca6655af270c62fec688a07957790df59a4b1f51",
       "message": "Fix export button by correcting init function structure",
       "repo": "Growfolio",
       "date": "2025-10-26T11:34:00Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/ca6655af270c62fec688a07957790df59a4b1f51",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/ca6655af270c62fec688a07957790df59a4b1f51"
     },
     {
       "sha": "503dfa38fe0a4514c2871ba97dc724397d5e99a0",
       "message": "Fix stock explanation and improve popup UI",
       "repo": "Growfolio",
       "date": "2025-10-26T11:35:22Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/503dfa38fe0a4514c2871ba97dc724397d5e99a0",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/503dfa38fe0a4514c2871ba97dc724397d5e99a0"
     },
     {
       "sha": "3ff06cd6406fe3d9906286a8fd7e573840cbbf2f",
       "message": "Fix AI explanations and processing screen behavior",
       "repo": "Growfolio",
       "date": "2025-10-26T11:42:36Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/3ff06cd6406fe3d9906286a8fd7e573840cbbf2f",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/3ff06cd6406fe3d9906286a8fd7e573840cbbf2f"
     },
     {
       "sha": "387ee5a0c65f30fb41f2bdbc9923e15f3e667d26",
       "message": "Make AI animation larger and add export debugging",
       "repo": "Growfolio",
       "date": "2025-10-26T11:48:16Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/387ee5a0c65f30fb41f2bdbc9923e15f3e667d26",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/387ee5a0c65f30fb41f2bdbc9923e15f3e667d26"
     },
     {
       "sha": "36c5311f10bce46a6868b82310a7b3bfe082d0bf",
       "message": "Add @import rules at top of stylesheets",
       "repo": "Growfolio",
       "date": "2025-10-26T11:54:36Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/36c5311f10bce46a6868b82310a7b3bfe082d0bf",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/36c5311f10bce46a6868b82310a7b3bfe082d0bf"
     },
     {
       "sha": "ed30047fc03effa7d3414ef1c76b15a930aac5b1",
       "message": "Add extensive debugging for export button issue",
       "repo": "Growfolio",
       "date": "2025-10-26T11:59:57Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/ed30047fc03effa7d3414ef1c76b15a930aac5b1",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/ed30047fc03effa7d3414ef1c76b15a930aac5b1"
     },
     {
       "sha": "8bcf013dee50d84d4f472bc863242a7235f267f6",
       "message": "Remove dots from refresh text and add more debugging",
       "repo": "Growfolio",
       "date": "2025-10-26T12:05:01Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/8bcf013dee50d84d4f472bc863242a7235f267f6",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/8bcf013dee50d84d4f472bc863242a7235f267f6"
     },
     {
       "sha": "6eaa0bcde75e9a7279e8067ad76c7d279d46585d",
       "message": "Fix export function with clipboard and new tab approach",
       "repo": "Growfolio",
       "date": "2025-10-26T12:10:22Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/6eaa0bcde75e9a7279e8067ad76c7d279d46585d",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/6eaa0bcde75e9a7279e8067ad76c7d279d46585d"
     },
     {
       "sha": "dead536bfe888650aeb0cd520292a10172cb6f1c",
       "message": "Remove export button, center refresh button, clean up loading text",
       "repo": "Growfolio",
       "date": "2025-10-26T12:20:52Z",
-      "url": "https://github.com/kevmtbui/Growfolio/commit/dead536bfe888650aeb0cd520292a10172cb6f1c",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/Growfolio/commit/dead536bfe888650aeb0cd520292a10172cb6f1c"
     },
     {
       "sha": "fa16806c673c09929d40f009b3dfc7e5be8462c6",
       "message": "Initial setup: project structure, dependencies, and README with features and triggers",
       "repo": "DeProductify",
       "date": "2025-10-29T15:03:59Z",
-      "url": "https://github.com/kevmtbui/DeProductify/commit/fa16806c673c09929d40f009b3dfc7e5be8462c6",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/DeProductify/commit/fa16806c673c09929d40f009b3dfc7e5be8462c6"
     },
     {
       "sha": "040a69346d76dfe2dbe438b38bafa4021b47f734",
       "message": "Add modern GUI with CustomTkinter, aesthetic color palette, and streamlined interface",
       "repo": "DeProductify",
       "date": "2025-10-29T15:42:23Z",
-      "url": "https://github.com/kevmtbui/DeProductify/commit/040a69346d76dfe2dbe438b38bafa4021b47f734",
-      "language": "Python"
-    },
-    {
-      "sha": "d71dbb21323a3c2c5c5ecdcb2f3efcf9411cca37",
-      "message": "Implement productivity detection features with OCR and visual heuristics. Add main functionality to analyze screen and report productivity scores, including brightness, text density, work keywords, lecture content, and math notation detection.",
-      "repo": "DeProductify",
-      "date": "2025-10-29T15:50:54Z",
-      "url": "https://github.com/kevmtbui/DeProductify/commit/d71dbb21323a3c2c5c5ecdcb2f3efcf9411cca37",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/DeProductify/commit/040a69346d76dfe2dbe438b38bafa4021b47f734"
     },
     {
       "sha": "5ffcaff0bde44ea185278b3753d2b203d40f421e",
       "message": "Add Gemini AI integration with .env support and productivity classification",
       "repo": "DeProductify",
       "date": "2025-10-29T15:52:31Z",
-      "url": "https://github.com/kevmtbui/DeProductify/commit/5ffcaff0bde44ea185278b3753d2b203d40f421e",
-      "language": "Python"
-    },
-    {
-      "sha": "cf28435dedd02e90ae2360c1319d434b374d2968",
-      "message": "Merge branch 'main' of https://github.com/kevmtbui/DeProductify",
-      "repo": "DeProductify",
-      "date": "2025-10-29T15:53:43Z",
-      "url": "https://github.com/kevmtbui/DeProductify/commit/cf28435dedd02e90ae2360c1319d434b374d2968",
-      "language": "Python"
-    },
-    {
-      "sha": "765749a3420dc61ab6e31f373cdfa3d1a91b1610",
-      "message": "Merge branch 'main' of https://github.com/kevmtbui/DeProductify",
-      "repo": "DeProductify",
-      "date": "2025-10-29T15:53:47Z",
-      "url": "https://github.com/kevmtbui/DeProductify/commit/765749a3420dc61ab6e31f373cdfa3d1a91b1610",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/DeProductify/commit/5ffcaff0bde44ea185278b3753d2b203d40f421e"
     },
     {
       "sha": "40f00158b598282bf2c20778cadfd0dda76ec08a",
       "message": "Add comprehensive window tracking module",
       "repo": "DeProductify",
       "date": "2025-10-29T16:44:47Z",
-      "url": "https://github.com/kevmtbui/DeProductify/commit/40f00158b598282bf2c20778cadfd0dda76ec08a",
-      "language": "Python"
-    },
-    {
-      "sha": "03ff78e393cd6d84b9f375eb890af0d1fa4014c5",
-      "message": "Enhance main functionality with productivity detection and update thresholds",
-      "repo": "DeProductify",
-      "date": "2025-10-29T16:49:54Z",
-      "url": "https://github.com/kevmtbui/DeProductify/commit/03ff78e393cd6d84b9f375eb890af0d1fa4014c5",
-      "language": "Python"
-    },
-    {
-      "sha": "bdafae1e2076a0f45edd094308fbbbd3abf3f02f",
-      "message": "Merge branch 'main' of https://github.com/kevmtbui/DeProductify",
-      "repo": "DeProductify",
-      "date": "2025-10-29T16:49:57Z",
-      "url": "https://github.com/kevmtbui/DeProductify/commit/bdafae1e2076a0f45edd094308fbbbd3abf3f02f",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/DeProductify/commit/40f00158b598282bf2c20778cadfd0dda76ec08a"
     },
     {
       "sha": "984b69bf82ff33acf48b184af9561625a9a94582",
       "message": "Add silence detection for system audio and microphone",
       "repo": "DeProductify",
       "date": "2025-10-29T16:59:15Z",
-      "url": "https://github.com/kevmtbui/DeProductify/commit/984b69bf82ff33acf48b184af9561625a9a94582",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/DeProductify/commit/984b69bf82ff33acf48b184af9561625a9a94582"
     },
     {
       "sha": "f5d77c980f444345e4b648c52c228a7001ba6377",
       "message": "Merge branch 'main' of https://github.com/kevmtbui/DeProductify",
       "repo": "DeProductify",
       "date": "2025-10-29T16:59:42Z",
-      "url": "https://github.com/kevmtbui/DeProductify/commit/f5d77c980f444345e4b648c52c228a7001ba6377",
-      "language": "Python"
-    },
-    {
-      "sha": "483f7f40519ae989d4fa5a3f87f9f8c4188c9725",
-      "message": "Update requirements.txt to include pynput for enhanced input handling",
-      "repo": "DeProductify",
-      "date": "2025-10-29T17:18:29Z",
-      "url": "https://github.com/kevmtbui/DeProductify/commit/483f7f40519ae989d4fa5a3f87f9f8c4188c9725",
-      "language": "Python"
-    },
-    {
-      "sha": "ddaa7da4f327d7e99cc22faedc3c2529fe6cbaf0",
-      "message": "Add KeyboardTracker module for monitoring keyboard activity",
-      "repo": "DeProductify",
-      "date": "2025-10-29T17:18:37Z",
-      "url": "https://github.com/kevmtbui/DeProductify/commit/ddaa7da4f327d7e99cc22faedc3c2529fe6cbaf0",
-      "language": "Python"
-    },
-    {
-      "sha": "2cfcc4a5a567aecbb2c351be2f2f70d178003a4b",
-      "message": "Integrate optional Gemini AI fallback in ProductivityDetector",
-      "repo": "DeProductify",
-      "date": "2025-10-29T17:41:06Z",
-      "url": "https://github.com/kevmtbui/DeProductify/commit/2cfcc4a5a567aecbb2c351be2f2f70d178003a4b",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/DeProductify/commit/f5d77c980f444345e4b648c52c228a7001ba6377"
     },
     {
       "sha": "99337e91a5a4d1ed34e5eb32c39d6163b20493aa",
       "message": "feat: cross-platform local audio playback for Performative Protocol",
       "repo": "DeProductify",
       "date": "2025-10-29T18:31:21Z",
-      "url": "https://github.com/kevmtbui/DeProductify/commit/99337e91a5a4d1ed34e5eb32c39d6163b20493aa",
-      "language": "Python"
-    },
-    {
-      "sha": "c022a4c6986f03351acde427b8a37a3d2f04b028",
-      "message": "Adjust steady typing threshold in KeyboardTracker from 30 seconds to 15 seconds for improved responsiveness in detecting productive typing patterns. Removed redundant check for steady typing duration.",
-      "repo": "DeProductify",
-      "date": "2025-10-29T18:50:07Z",
-      "url": "https://github.com/kevmtbui/DeProductify/commit/c022a4c6986f03351acde427b8a37a3d2f04b028",
-      "language": "Python"
-    },
-    {
-      "sha": "e12ca675a45112bc09e753632afeff733af93515",
-      "message": "Implement DeProductify orchestrator with integrated detection modules",
-      "repo": "DeProductify",
-      "date": "2025-10-29T18:58:08Z",
-      "url": "https://github.com/kevmtbui/DeProductify/commit/e12ca675a45112bc09e753632afeff733af93515",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/DeProductify/commit/99337e91a5a4d1ed34e5eb32c39d6163b20493aa"
     },
     {
       "sha": "d962ca44f33767ca60c4b7b8abeb400d8f6a5dbc",
       "message": "feat: complete Performative Protocol overlay with animations and audio",
       "repo": "DeProductify",
       "date": "2025-10-29T18:59:16Z",
-      "url": "https://github.com/kevmtbui/DeProductify/commit/d962ca44f33767ca60c4b7b8abeb400d8f6a5dbc",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/DeProductify/commit/d962ca44f33767ca60c4b7b8abeb400d8f6a5dbc"
     },
     {
       "sha": "ad1abb07a4cad64a3d0699f07d3e0df6aca21abb",
       "message": "Merge remote changes - integrated helper functions with full overlay implementation",
       "repo": "DeProductify",
       "date": "2025-10-29T19:01:12Z",
-      "url": "https://github.com/kevmtbui/DeProductify/commit/ad1abb07a4cad64a3d0699f07d3e0df6aca21abb",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/DeProductify/commit/ad1abb07a4cad64a3d0699f07d3e0df6aca21abb"
     },
     {
       "sha": "bb1139bfef6abad38f51e58bd7c5ea8aeb0f4284",
       "message": "feat: add game detection to disable triggers while gaming",
       "repo": "DeProductify",
       "date": "2025-10-29T19:05:28Z",
-      "url": "https://github.com/kevmtbui/DeProductify/commit/bb1139bfef6abad38f51e58bd7c5ea8aeb0f4284",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/DeProductify/commit/bb1139bfef6abad38f51e58bd7c5ea8aeb0f4284"
     },
     {
       "sha": "2f77327f2952a2db368e8b98d975e4cf47fc490e",
       "message": "feat: add warning notification system with escalating alerts",
       "repo": "DeProductify",
       "date": "2025-10-29T19:08:32Z",
-      "url": "https://github.com/kevmtbui/DeProductify/commit/2f77327f2952a2db368e8b98d975e4cf47fc490e",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/DeProductify/commit/2f77327f2952a2db368e8b98d975e4cf47fc490e"
     },
     {
       "sha": "ef7221676e1c9127461c501bff6bcb1b32ef2890",
       "message": "feat: make overlay background fully transparent with opaque images",
       "repo": "DeProductify",
       "date": "2025-10-29T19:10:09Z",
-      "url": "https://github.com/kevmtbui/DeProductify/commit/ef7221676e1c9127461c501bff6bcb1b32ef2890",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/DeProductify/commit/ef7221676e1c9127461c501bff6bcb1b32ef2890"
     },
     {
       "sha": "126f1dcdfbb703d2e245667d03532274ecbf0c36",
       "message": "chore: remove all remaining emojis from overlay module",
       "repo": "DeProductify",
       "date": "2025-10-29T19:10:57Z",
-      "url": "https://github.com/kevmtbui/DeProductify/commit/126f1dcdfbb703d2e245667d03532274ecbf0c36",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/DeProductify/commit/126f1dcdfbb703d2e245667d03532274ecbf0c36"
     },
     {
       "sha": "4eedf90eeef713b0a3f66a29935ff218f2e1e08d",
       "message": "feat: close all apps when overlay triggers (DeProductify takeover mode)",
       "repo": "DeProductify",
       "date": "2025-10-29T19:12:07Z",
-      "url": "https://github.com/kevmtbui/DeProductify/commit/4eedf90eeef713b0a3f66a29935ff218f2e1e08d",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/DeProductify/commit/4eedf90eeef713b0a3f66a29935ff218f2e1e08d"
     },
     {
       "sha": "0c2b37eb6b7e28cc7738b366de038e815961a542",
       "message": "fix: enhanced terminal/command prompt protection",
       "repo": "DeProductify",
       "date": "2025-10-29T19:14:45Z",
-      "url": "https://github.com/kevmtbui/DeProductify/commit/0c2b37eb6b7e28cc7738b366de038e815961a542",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/DeProductify/commit/0c2b37eb6b7e28cc7738b366de038e815961a542"
     },
     {
       "sha": "9f346d5e164a54973e613a0f6fc4c6925768124a",
       "message": "feat: continuous music playback - auto-play next song when current ends",
       "repo": "DeProductify",
       "date": "2025-10-29T19:18:50Z",
-      "url": "https://github.com/kevmtbui/DeProductify/commit/9f346d5e164a54973e613a0f6fc4c6925768124a",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/DeProductify/commit/9f346d5e164a54973e613a0f6fc4c6925768124a"
     },
     {
       "sha": "5957e5b2f4eb1b2265a32bbac120c4305e9a5e43",
       "message": "fix: add music looping methods (_is_music_playing and _check_and_loop_music)",
       "repo": "DeProductify",
       "date": "2025-10-29T19:19:04Z",
-      "url": "https://github.com/kevmtbui/DeProductify/commit/5957e5b2f4eb1b2265a32bbac120c4305e9a5e43",
-      "language": "Python"
-    },
-    {
-      "sha": "cac50778707b971899611b03662b34faddd8ad6f",
-      "message": "Final working product cleaned up codebase",
-      "repo": "DeProductify",
-      "date": "2025-10-29T20:48:20Z",
-      "url": "https://github.com/kevmtbui/DeProductify/commit/cac50778707b971899611b03662b34faddd8ad6f",
-      "language": "Python"
-    },
-    {
-      "sha": "5c3192f1eff0cd099e51bc4faddb9159a30b6c2d",
-      "message": "fixed overlay clickablitiy",
-      "repo": "DeProductify",
-      "date": "2025-10-29T21:47:04Z",
-      "url": "https://github.com/kevmtbui/DeProductify/commit/5c3192f1eff0cd099e51bc4faddb9159a30b6c2d",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/DeProductify/commit/5957e5b2f4eb1b2265a32bbac120c4305e9a5e43"
     },
     {
       "sha": "483b402e2c92d60b20d55945e0c4f1108a3d725d",
       "message": "chore: initialize NBA projection model Phase 1",
       "repo": "nba-projection-model",
       "date": "2026-11-19T20:20:25Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/483b402e2c92d60b20d55945e0c4f1108a3d725d",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/483b402e2c92d60b20d55945e0c4f1108a3d725d"
     },
     {
       "sha": "3cbfbb1b0dfe8769bf843b7062e267cb16237de4",
       "message": "feat(features): add pre-tip parquet scan and leakage cutoff",
       "repo": "nba-projection-model",
       "date": "2026-11-22T18:26:17Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/3cbfbb1b0dfe8769bf843b7062e267cb16237de4",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/3cbfbb1b0dfe8769bf843b7062e267cb16237de4"
     },
     {
       "sha": "960be6b30fc2d471999c53d582988823294b8333",
       "message": "feat(features): add competitive pace spine and EWMA shrinkage",
       "repo": "nba-projection-model",
       "date": "2026-11-22T18:39:07Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/960be6b30fc2d471999c53d582988823294b8333",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/960be6b30fc2d471999c53d582988823294b8333"
     },
     {
       "sha": "97e2c7e2ca0774ddcbdfbaf6df764ed2a922624f",
       "message": "feat(features): add four factors, transition splits, and shot profile",
       "repo": "nba-projection-model",
       "date": "2026-11-22T19:01:18Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/97e2c7e2ca0774ddcbdfbaf6df764ed2a922624f",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/97e2c7e2ca0774ddcbdfbaf6df764ed2a922624f"
     },
     {
       "sha": "02038f80fe44a628d454d58c1c381e0c7a3e03fb",
       "message": "feat(features): add positional ridge eFG ratings",
       "repo": "nba-projection-model",
       "date": "2026-11-22T19:24:39Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/02038f80fe44a628d454d58c1c381e0c7a3e03fb",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/02038f80fe44a628d454d58c1c381e0c7a3e03fb"
     },
     {
       "sha": "7f6ce12baf53b8ce5ae57663375d165a8dfe8841",
       "message": "feat(features): add arena reference and pre-tip context",
       "repo": "nba-projection-model",
       "date": "2026-11-22T19:33:55Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/7f6ce12baf53b8ce5ae57663375d165a8dfe8841",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/7f6ce12baf53b8ce5ae57663375d165a8dfe8841"
     },
     {
       "sha": "1e28a696309a90441fea0c475e5a34129390ddc8",
       "message": "feat(features): add optional crew and injury modifiers",
       "repo": "nba-projection-model",
       "date": "2026-11-22T19:48:22Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/1e28a696309a90441fea0c475e5a34129390ddc8",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/1e28a696309a90441fea0c475e5a34129390ddc8"
     },
     {
       "sha": "b8b834195e80da5c6e5d853eec93b90acbb8d648",
       "message": "feat(features): assemble validated pre-tip matchup vectors",
       "repo": "nba-projection-model",
       "date": "2026-11-22T20:50:28Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/b8b834195e80da5c6e5d853eec93b90acbb8d648",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/b8b834195e80da5c6e5d853eec93b90acbb8d648"
     },
     {
       "sha": "e7653a5da3e470beb19633197b3c89514284debf",
       "message": "docs: describe the ingestion lakehouse and pre-tip feature pipeline",
       "repo": "nba-projection-model",
       "date": "2026-11-23T20:48:08Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/e7653a5da3e470beb19633197b3c89514284debf",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/e7653a5da3e470beb19633197b3c89514284debf"
     },
     {
       "sha": "f11ea78b41f27c70c41aa71015a0498ab07e967b",
       "message": "feat(sim): add simulation contracts and finite game parameters",
       "repo": "nba-projection-model",
       "date": "2026-11-23T21:19:41Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/f11ea78b41f27c70c41aa71015a0498ab07e967b",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/f11ea78b41f27c70c41aa71015a0498ab07e967b"
     },
     {
       "sha": "3dc4232d89900a65559ab672b427463f4406e19f",
       "message": "feat(sim): add vectorized possession and team scoring sampler",
       "repo": "nba-projection-model",
       "date": "2026-11-23T21:27:05Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/3dc4232d89900a65559ab672b427463f4406e19f",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/3dc4232d89900a65559ab672b427463f4406e19f"
     },
     {
       "sha": "e2ac8014317b1d3387506e74514c2c629244a92d",
       "message": "feat(sim): add gaussian copula player draws with foul and blowout minutes",
       "repo": "nba-projection-model",
       "date": "2026-11-23T21:38:26Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/e2ac8014317b1d3387506e74514c2c629244a92d",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/e2ac8014317b1d3387506e74514c2c629244a92d"
     },
     {
       "sha": "1de22f47fdbaca53cbce350aaaa381985a7f7dc0",
       "message": "feat(sim): add empirical margin, total, and player distributions",
       "repo": "nba-projection-model",
       "date": "2026-11-23T21:47:06Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/1de22f47fdbaca53cbce350aaaa381985a7f7dc0",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/1de22f47fdbaca53cbce350aaaa381985a7f7dc0"
     },
     {
       "sha": "cffdd2daf34f0ef052bb66272118fd6c538d7fd8",
       "message": "docs: update README with simulation layer",
       "repo": "nba-projection-model",
       "date": "2026-11-23T21:47:24Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/cffdd2daf34f0ef052bb66272118fd6c538d7fd8",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/cffdd2daf34f0ef052bb66272118fd6c538d7fd8"
     },
     {
       "sha": "1f9e0496b11196f80328f28fd1ecc36ea5936542",
       "message": "feat(markets): add odds schemas and implied-probability normalization",
       "repo": "nba-projection-model",
       "date": "2026-11-23T22:37:38Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/1f9e0496b11196f80328f28fd1ecc36ea5936542",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/1f9e0496b11196f80328f28fd1ecc36ea5936542"
     },
     {
       "sha": "e52bc3f74e942551d6a1283d1105adccc194acba",
       "message": "feat(markets): add multiplicative, additive, power, and shin solvers",
       "repo": "nba-projection-model",
       "date": "2026-11-24T02:15:48Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/e52bc3f74e942551d6a1283d1105adccc194acba",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/e52bc3f74e942551d6a1283d1105adccc194acba"
     },
     {
       "sha": "0cbb47030c18ef42ef4ec33f29d290dd6c2a3a94",
       "message": "feat(markets): filter simulation edges against devigged prices",
       "repo": "nba-projection-model",
       "date": "2026-11-24T02:32:50Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/0cbb47030c18ef42ef4ec33f29d290dd6c2a3a94",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/0cbb47030c18ef42ef4ec33f29d290dd6c2a3a94"
     },
     {
       "sha": "78d46ac957113c8f932b93a4695835ad451eb980",
       "message": "docs: update README with market devigging layer",
       "repo": "nba-projection-model",
       "date": "2026-11-24T02:43:50Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/78d46ac957113c8f932b93a4695835ad451eb980",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/78d46ac957113c8f932b93a4695835ad451eb980"
     },
     {
       "sha": "2f79bfde64f77cd81177b33b6fab3dfe688a3157",
       "message": "test(markets): cover symmetric EV and asymmetric de-vigging",
       "repo": "nba-projection-model",
       "date": "2026-11-24T02:43:50Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/2f79bfde64f77cd81177b33b6fab3dfe688a3157",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/2f79bfde64f77cd81177b33b6fab3dfe688a3157"
     },
     {
       "sha": "81ba1fa94674cf582dc6e90df931f3f2ae7f846f",
       "message": "feat(sizing): add fractional kelly and portfolio risk caps",
       "repo": "nba-projection-model",
       "date": "2026-11-24T03:43:00Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/81ba1fa94674cf582dc6e90df931f3f2ae7f846f",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/81ba1fa94674cf582dc6e90df931f3f2ae7f846f"
     },
     {
       "sha": "fbb6826c5a43d0a00bed00f8e0d717df31e43678",
       "message": "docs: update README with sizing layer",
       "repo": "nba-projection-model",
       "date": "2026-11-24T03:43:34Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/fbb6826c5a43d0a00bed00f8e0d717df31e43678",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/fbb6826c5a43d0a00bed00f8e0d717df31e43678"
     },
     {
       "sha": "e0ae71e2e6601f25a47632119ae84b20e34bf00c",
       "message": "test(pipeline): cover offline slips, CLV, and settlement",
       "repo": "nba-projection-model",
       "date": "2026-11-24T04:07:43Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/e0ae71e2e6601f25a47632119ae84b20e34bf00c",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/e0ae71e2e6601f25a47632119ae84b20e34bf00c"
     },
     {
       "sha": "c349b9525d041ae8dcc914ed400b1b514adaef49",
       "message": "feat(pipeline): add the slate runner and CLI",
       "repo": "nba-projection-model",
       "date": "2026-11-24T04:07:43Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/c349b9525d041ae8dcc914ed400b1b514adaef49",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/c349b9525d041ae8dcc914ed400b1b514adaef49"
     },
     {
       "sha": "5352ab7aaddc95364ff907a19a9e081e37c2a331",
       "message": "feat(pipeline): persist the CLV ledger and settlement",
       "repo": "nba-projection-model",
       "date": "2026-11-24T04:07:43Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/5352ab7aaddc95364ff907a19a9e081e37c2a331",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/5352ab7aaddc95364ff907a19a9e081e37c2a331"
     },
     {
       "sha": "256fc77eb1e9f4e97b7dc7c1a086d12e39a19fb1",
       "message": "feat(pipeline): add the paper-trading ticket schema",
       "repo": "nba-projection-model",
       "date": "2026-11-24T04:07:43Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/256fc77eb1e9f4e97b7dc7c1a086d12e39a19fb1",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/256fc77eb1e9f4e97b7dc7c1a086d12e39a19fb1"
     },
     {
       "sha": "6f44a99d43db758d6106c896572059ccd72eef02",
       "message": "docs: update README with pipeline runner and CLV ledger",
       "repo": "nba-projection-model",
       "date": "2026-11-24T04:07:56Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/6f44a99d43db758d6106c896572059ccd72eef02",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/6f44a99d43db758d6106c896572059ccd72eef02"
     },
     {
       "sha": "0e5a86ef3f1f12e15094eb20134c04397f15f22d",
       "message": "feat(pipeline): add Discord embed reporting for slips and ledger",
       "repo": "nba-projection-model",
       "date": "2026-11-24T04:19:58Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/0e5a86ef3f1f12e15094eb20134c04397f15f22d",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/0e5a86ef3f1f12e15094eb20134c04397f15f22d"
     },
     {
       "sha": "06684a5c37aea90e4123214e22a41594ea5305c5",
       "message": "docs: document Discord reporting flags in README",
       "repo": "nba-projection-model",
       "date": "2026-11-24T04:20:48Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/06684a5c37aea90e4123214e22a41594ea5305c5",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/06684a5c37aea90e4123214e22a41594ea5305c5"
     },
     {
       "sha": "00103ecce3c24456e6f8b477090a5fc392154610",
       "message": "docs: add setup, CLI reference, and configuration guide to README",
       "repo": "nba-projection-model",
       "date": "2026-11-24T04:23:54Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/00103ecce3c24456e6f8b477090a5fc392154610",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/00103ecce3c24456e6f8b477090a5fc392154610"
     },
     {
       "sha": "03a1c2815a2d78d9b604ea372d68d34f437ae8d8",
       "message": "style: use ASCII dashes in the mileage comment",
       "repo": "nba-projection-model",
       "date": "2026-11-24T04:24:47Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/03a1c2815a2d78d9b604ea372d68d34f437ae8d8",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/03a1c2815a2d78d9b604ea372d68d34f437ae8d8"
     },
     {
       "sha": "cd8be296cbb9039921ba26a03f714708ad87717b",
       "message": "feat(pipeline): add player box scores, projection charts, and dual-webhook public picks",
       "repo": "nba-projection-model",
       "date": "2026-11-24T08:27:53Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/cd8be296cbb9039921ba26a03f714708ad87717b",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/cd8be296cbb9039921ba26a03f714708ad87717b"
     },
     {
       "sha": "989f3c6451cd2691ccbcd17a5866fffbe62b52c5",
       "message": "docs: restructure README for scannability and readability",
       "repo": "nba-projection-model",
       "date": "2026-11-24T08:46:24Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/989f3c6451cd2691ccbcd17a5866fffbe62b52c5",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/989f3c6451cd2691ccbcd17a5866fffbe62b52c5"
     },
     {
       "sha": "2f889d9b56d546d7efc59542af6ec76cc61c51ad",
       "message": "feat(ingestion): add official NBA injury PDF ingestion and update README",
       "repo": "nba-projection-model",
       "date": "2026-11-24T16:00:55Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/2f889d9b56d546d7efc59542af6ec76cc61c51ad",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/2f889d9b56d546d7efc59542af6ec76cc61c51ad"
     },
     {
       "sha": "c90ff66cb0abe011bbf818e0fca7c1c7c7bcafc6",
       "message": "feat(reporting): post per-game projections, player stat ranges, and charts to Discord",
       "repo": "nba-projection-model",
       "date": "2026-11-24T22:57:10Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/c90ff66cb0abe011bbf818e0fca7c1c7c7bcafc6",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/c90ff66cb0abe011bbf818e0fca7c1c7c7bcafc6"
     },
     {
       "sha": "963b21cb14c286a73a3f0f4f4889da3cbf0ad91e",
       "message": "feat(pipeline): live 2026-27 slate fallback, ingestion v3 fallbacks, canonical parquet schemas, and Discord reporting",
       "repo": "nba-projection-model",
       "date": "2026-11-25T05:31:46Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/963b21cb14c286a73a3f0f4f4889da3cbf0ad91e",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/963b21cb14c286a73a3f0f4f4889da3cbf0ad91e"
     },
     {
       "sha": "02363ba2ea5d98220196a55e08806b7b4cf787d5",
       "message": "Document the live slate and keep 2025+ backfills on nba_api V3.",
       "repo": "nba-projection-model",
       "date": "2026-11-25T09:15:08Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/02363ba2ea5d98220196a55e08806b7b4cf787d5",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/02363ba2ea5d98220196a55e08806b7b4cf787d5"
     },
     {
       "sha": "2439444cebbdbb668274a031817571df65ccdca2",
       "message": "Calibrate league PPP prior, scoring shares, and empty offline slate handling",
       "repo": "nba-projection-model",
       "date": "2026-11-26T04:48:25Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/2439444cebbdbb668274a031817571df65ccdca2",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/2439444cebbdbb668274a031817571df65ccdca2"
     },
     {
       "sha": "b5a7648a9b299441e685e4c448f01d83fea5fab9",
       "message": "Calibrate league PPP/star shares and condense Discord slip to single message",
       "repo": "nba-projection-model",
       "date": "2026-11-26T05:45:33Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/b5a7648a9b299441e685e4c448f01d83fea5fab9",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/b5a7648a9b299441e685e4c448f01d83fea5fab9"
     },
     {
       "sha": "6dbe8e1b262d5008fc89ce5d4ab0e74db846dff6",
       "message": "Reformated discord posting",
       "repo": "nba-projection-model",
       "date": "2026-11-26T05:53:21Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/6dbe8e1b262d5008fc89ce5d4ab0e74db846dff6",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/6dbe8e1b262d5008fc89ce5d4ab0e74db846dff6"
     },
     {
       "sha": "1c9c98c34d95152f0f201d0d921d45825737c65e",
       "message": "Split public daily picks card from private condensed slip and game sim stats",
       "repo": "nba-projection-model",
       "date": "2026-11-26T06:11:46Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/1c9c98c34d95152f0f201d0d921d45825737c65e",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/1c9c98c34d95152f0f201d0d921d45825737c65e"
     },
     {
       "sha": "e3f44ac4ba930c930f00a754205bb5e1a86e0c7a",
       "message": "Send player PRA projections instead of score summary lines to private Discord channel",
       "repo": "nba-projection-model",
       "date": "2026-11-26T06:18:43Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/e3f44ac4ba930c930f00a754205bb5e1a86e0c7a",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/e3f44ac4ba930c930f00a754205bb5e1a86e0c7a"
     },
     {
       "sha": "af009903b7b6e641a3f9e03afeee60ae1d35f5fc",
       "message": "Combine recommended bets and player PRA projections into single private Discord embed",
       "repo": "nba-projection-model",
       "date": "2026-11-26T06:39:08Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/af009903b7b6e641a3f9e03afeee60ae1d35f5fc",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/af009903b7b6e641a3f9e03afeee60ae1d35f5fc"
     },
     {
       "sha": "eac9c59f847c3f05e89a8805a99aba98aa42bb00",
       "message": "Lift game totals, use logit EV shrinkage, restrict Ontario books, and fix embed newlines",
       "repo": "nba-projection-model",
       "date": "2026-11-26T07:01:33Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/eac9c59f847c3f05e89a8805a99aba98aa42bb00",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/eac9c59f847c3f05e89a8805a99aba98aa42bb00"
     },
     {
       "sha": "fdee12b5b19ad6524828006f100b9913a991e09e",
       "message": "Show top 5 players per team across multi-embed single Discord message",
       "repo": "nba-projection-model",
       "date": "2026-11-26T07:19:53Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/fdee12b5b19ad6524828006f100b9913a991e09e",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/fdee12b5b19ad6524828006f100b9913a991e09e"
     },
     {
       "sha": "5f934519c5a35776ef173361bd3c728695d682df",
       "message": "Calibrate 2.0 HCA, NBA Cup discount, Q3 blowout minutes cap, and pre-tip injury reruns",
       "repo": "nba-projection-model",
       "date": "2026-11-29T09:14:49Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/5f934519c5a35776ef173361bd3c728695d682df",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/5f934519c5a35776ef173361bd3c728695d682df"
     },
     {
       "sha": "4df60e60f0d90a2763811045854be6fda6d80a91",
       "message": "Configure weekday/weekend launchd schedules and calibrate HCA, Cup discount, blowout minutes, and pre-tip reruns",
       "repo": "nba-projection-model",
       "date": "2026-11-29T09:18:27Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/4df60e60f0d90a2763811045854be6fda6d80a91",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/4df60e60f0d90a2763811045854be6fda6d80a91"
     },
     {
       "sha": "a120165aa093618aa58679cd5e8e389d2ef09e4f",
       "message": "Send delta-only Discord alerts for pre-tip rotation scratches",
       "repo": "nba-projection-model",
       "date": "2026-11-29T21:05:14Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/a120165aa093618aa58679cd5e8e389d2ef09e4f",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/a120165aa093618aa58679cd5e8e389d2ef09e4f"
     },
     {
       "sha": "6c96dee185b6998e4e3ef68ca225042f358db9f8",
       "message": "Display 25th-75th percentile ranges alongside expected player stats in Discord",
       "repo": "nba-projection-model",
       "date": "2026-11-29T22:03:42Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/6c96dee185b6998e4e3ef68ca225042f358db9f8",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/6c96dee185b6998e4e3ef68ca225042f358db9f8"
     },
     {
       "sha": "d0572be317ffc10d3653f3fd786a6dc2fe5dfad8",
       "message": "Initial commit: Portable Pi Photobooth.",
       "repo": "portable-pi-photobooth",
       "date": "2026-12-01T05:31:15Z",
-      "url": "https://github.com/kevmtbui/portable-pi-photobooth/commit/d0572be317ffc10d3653f3fd786a6dc2fe5dfad8",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/portable-pi-photobooth/commit/d0572be317ffc10d3653f3fd786a6dc2fe5dfad8"
     },
     {
       "sha": "8d085c91949797e8816789316ae164954aaa8222",
       "message": "Fix pre-tip CLV slate mapping and add creator scratch ORtg penalty",
       "repo": "nba-projection-model",
       "date": "2026-12-02T10:40:07Z",
-      "url": "https://github.com/kevmtbui/nba-projection-model/commit/8d085c91949797e8816789316ae164954aaa8222",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/nba-projection-model/commit/8d085c91949797e8816789316ae164954aaa8222"
     },
     {
       "sha": "5fa8d349c1ba9aa12de412065ec44ddf30e9e467",
       "message": "Add Day 1 solution",
       "repo": "AdventOfCode2026",
       "date": "2026-12-03T00:43:36Z",
-      "url": "https://github.com/kevmtbui/AdventOfCode2026/commit/5fa8d349c1ba9aa12de412065ec44ddf30e9e467",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/AdventOfCode2026/commit/5fa8d349c1ba9aa12de412065ec44ddf30e9e467"
     },
     {
       "sha": "b5bd06e3ad9fbe75b30f2cf3edcbecede5ecf765",
       "message": "Add README for Advent of Code 2026 solutions",
       "repo": "AdventOfCode2026",
       "date": "2026-12-03T00:48:18Z",
-      "url": "https://github.com/kevmtbui/AdventOfCode2026/commit/b5bd06e3ad9fbe75b30f2cf3edcbecede5ecf765",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/AdventOfCode2026/commit/b5bd06e3ad9fbe75b30f2cf3edcbecede5ecf765"
     },
     {
       "sha": "368f319021788c46e142c260eef6aee11372528d",
       "message": "Remove incomplete status for days 3 to 25",
       "repo": "AdventOfCode2026",
       "date": "2026-12-03T00:48:46Z",
-      "url": "https://github.com/kevmtbui/AdventOfCode2026/commit/368f319021788c46e142c260eef6aee11372528d",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/AdventOfCode2026/commit/368f319021788c46e142c260eef6aee11372528d"
     },
     {
       "sha": "1b8278438cc9491572ebe6551f9f7d6fbbbe9ed5",
       "message": "Add Day 1 Part 2 Solution",
       "repo": "AdventOfCode2026",
       "date": "2026-12-03T00:52:55Z",
-      "url": "https://github.com/kevmtbui/AdventOfCode2026/commit/1b8278438cc9491572ebe6551f9f7d6fbbbe9ed5",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/AdventOfCode2026/commit/1b8278438cc9491572ebe6551f9f7d6fbbbe9ed5"
     },
     {
       "sha": "5f3d03dd17baa20a059ba8a68282431e863ba8c6",
       "message": "Add Day 2 Solution",
       "repo": "AdventOfCode2026",
       "date": "2026-12-03T01:14:15Z",
-      "url": "https://github.com/kevmtbui/AdventOfCode2026/commit/5f3d03dd17baa20a059ba8a68282431e863ba8c6",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/AdventOfCode2026/commit/5f3d03dd17baa20a059ba8a68282431e863ba8c6"
     },
     {
       "sha": "fc961d1e1f11792014ef506e1d11a63fc7302c76",
       "message": "Add Day 3 Part 1 Soultion",
       "repo": "AdventOfCode2026",
       "date": "2026-12-04T04:56:59Z",
-      "url": "https://github.com/kevmtbui/AdventOfCode2026/commit/fc961d1e1f11792014ef506e1d11a63fc7302c76",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/AdventOfCode2026/commit/fc961d1e1f11792014ef506e1d11a63fc7302c76"
     },
     {
       "sha": "e98a96ca175bb9c8e2700ff449cde66a50aacb5a",
       "message": "Add Day 3 Part 2 Solution",
       "repo": "AdventOfCode2026",
       "date": "2026-12-04T15:38:44Z",
-      "url": "https://github.com/kevmtbui/AdventOfCode2026/commit/e98a96ca175bb9c8e2700ff449cde66a50aacb5a",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/AdventOfCode2026/commit/e98a96ca175bb9c8e2700ff449cde66a50aacb5a"
     },
     {
       "sha": "16db2a9e50931cea02dd79cc8bd380c98d8cc7d2",
       "message": "Add Day 4 Solution",
       "repo": "AdventOfCode2026",
       "date": "2026-12-06T03:47:35Z",
-      "url": "https://github.com/kevmtbui/AdventOfCode2026/commit/16db2a9e50931cea02dd79cc8bd380c98d8cc7d2",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/AdventOfCode2026/commit/16db2a9e50931cea02dd79cc8bd380c98d8cc7d2"
     },
     {
       "sha": "7340d412bf6d3a44081c78dac8d54ec5a30184f7",
       "message": "Add Day 5 Solution",
       "repo": "AdventOfCode2026",
       "date": "2026-12-06T22:30:05Z",
-      "url": "https://github.com/kevmtbui/AdventOfCode2026/commit/7340d412bf6d3a44081c78dac8d54ec5a30184f7",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/AdventOfCode2026/commit/7340d412bf6d3a44081c78dac8d54ec5a30184f7"
     },
     {
       "sha": "e00a9be880fbd339b5f183c4947e0ecdf5ef944b",
       "message": "Updated README",
       "repo": "AdventOfCode2026",
       "date": "2026-12-06T22:33:50Z",
-      "url": "https://github.com/kevmtbui/AdventOfCode2026/commit/e00a9be880fbd339b5f183c4947e0ecdf5ef944b",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/AdventOfCode2026/commit/e00a9be880fbd339b5f183c4947e0ecdf5ef944b"
     },
     {
       "sha": "f57f072183a2f9e5de61905da7a951cc8790fe7d",
       "message": "Add Day 6 Part 1 Solution",
       "repo": "AdventOfCode2026",
       "date": "2026-12-06T22:54:37Z",
-      "url": "https://github.com/kevmtbui/AdventOfCode2026/commit/f57f072183a2f9e5de61905da7a951cc8790fe7d",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/AdventOfCode2026/commit/f57f072183a2f9e5de61905da7a951cc8790fe7d"
     },
     {
       "sha": "413418e369297e7ea10a83c6d15de8e54445ec32",
       "message": "Add Day 6 Part 2 Solution",
       "repo": "AdventOfCode2026",
       "date": "2026-12-06T23:36:06Z",
-      "url": "https://github.com/kevmtbui/AdventOfCode2026/commit/413418e369297e7ea10a83c6d15de8e54445ec32",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/AdventOfCode2026/commit/413418e369297e7ea10a83c6d15de8e54445ec32"
     },
     {
       "sha": "bc8da8143f07310ddd564a471975e27273d1089e",
       "message": "Add Day 7 Part 1 Soultion",
       "repo": "AdventOfCode2026",
       "date": "2026-12-09T01:22:06Z",
-      "url": "https://github.com/kevmtbui/AdventOfCode2026/commit/bc8da8143f07310ddd564a471975e27273d1089e",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/AdventOfCode2026/commit/bc8da8143f07310ddd564a471975e27273d1089e"
     },
     {
       "sha": "3c29246b184b0154f0d1fa75f9447d08eb576dc9",
       "message": "Add Day 7 Part 2 and Day 8 Part 1 Soultion",
       "repo": "AdventOfCode2026",
       "date": "2026-12-09T02:35:32Z",
-      "url": "https://github.com/kevmtbui/AdventOfCode2026/commit/3c29246b184b0154f0d1fa75f9447d08eb576dc9",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/AdventOfCode2026/commit/3c29246b184b0154f0d1fa75f9447d08eb576dc9"
     },
     {
       "sha": "e456592076544d4807ce8606fa7d99bc4ed1dfa0",
       "message": "ADd Day 7 Part 2 and Day 8 Part 1 Soultion",
       "repo": "AdventOfCode2026",
       "date": "2026-12-09T03:12:59Z",
-      "url": "https://github.com/kevmtbui/AdventOfCode2026/commit/e456592076544d4807ce8606fa7d99bc4ed1dfa0",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/AdventOfCode2026/commit/e456592076544d4807ce8606fa7d99bc4ed1dfa0"
     },
     {
       "sha": "7a9b6247baa457e9f2cbbd3433bad487dde52032",
       "message": "Add Day 8 Part 2 Soultion",
       "repo": "AdventOfCode2026",
       "date": "2026-12-09T03:16:43Z",
-      "url": "https://github.com/kevmtbui/AdventOfCode2026/commit/7a9b6247baa457e9f2cbbd3433bad487dde52032",
-      "language": "Python"
+      "url": "https://github.com/kevmtbui/AdventOfCode2026/commit/7a9b6247baa457e9f2cbbd3433bad487dde52032"
     }
   ]
 }
