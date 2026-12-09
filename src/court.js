@@ -171,7 +171,10 @@ export function mountCourt(section, payload) {
   const replay = document.createElement("button");
   replay.type = "button";
   replay.textContent = "Replay";
-  actions.append(replay);
+  const skip = document.createElement("button");
+  skip.type = "button";
+  skip.textContent = "Skip";
+  actions.append(replay, skip);
 
   const detail = document.createElement("p");
   detail.className = "detail";
@@ -190,6 +193,7 @@ export function mountCourt(section, payload) {
   let token = 0;
   let timeline = null;
   let flight = 0.82;
+  let reduced = false;
 
   function renderTally() {
     const word = makes === 1 ? "make" : "makes";
@@ -239,8 +243,17 @@ export function mountCourt(section, payload) {
     seams.setAttribute("fill", "none");
     seams.setAttribute("stroke", "#24140c");
     seams.setAttribute("stroke-width", "1.25");
+    ball.setAttribute("role", "button");
+    ball.setAttribute("tabindex", "-1");
+    ball.setAttribute("aria-label", shot.message);
     ball.append(hit, orb, seams);
-    ball.addEventListener("click", () => showDetail(shot));
+    const open = () => showDetail(shot);
+    ball.addEventListener("click", open);
+    ball.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      open();
+    });
     balls.append(shadow, ball);
     return { ball, shadow, path };
   }
@@ -300,7 +313,8 @@ export function mountCourt(section, payload) {
             visuals.shadow.remove();
             for (const old of balls.querySelectorAll(".ball.scored")) old.remove();
             visuals.ball.classList.add("scored");
-            flickerNet();
+            visuals.ball.setAttribute("tabindex", "0");
+            if (!reduced) flickerNet();
           },
         },
         at,
@@ -308,16 +322,52 @@ export function mountCourt(section, payload) {
     });
   }
 
-  replay.addEventListener("click", play);
+  function showEnd() {
+    token += 1;
+    if (timeline) timeline.kill();
+    balls.replaceChildren();
+    makes = shots.length;
+    renderTally();
+    if (!shots.length) {
+      showDetail(null);
+      return;
+    }
+    const last = shots[shots.length - 1];
+    const nodes = spawn(last);
+    placeBall(nodes.ball, nodes.shadow, 1, nodes.path);
+    nodes.shadow.remove();
+    nodes.ball.classList.add("scored");
+    nodes.ball.setAttribute("tabindex", "0");
+    showDetail(last);
+  }
+
+  function start() {
+    if (reduced) showEnd();
+    else play();
+  }
+
+  replay.addEventListener("click", start);
+  skip.addEventListener("click", showEnd);
   renderTally();
   showDetail(null);
-  play();
 
-  return {
-    replay() {
-      play();
+  gsap.matchMedia().add(
+    {
+      reduce: "(prefers-reduced-motion: reduce)",
+      narrow: "(max-width: 720px)",
+      screen: "(min-width: 1px)",
     },
-  };
+    (context) => {
+      reduced = Boolean(context.conditions.reduce);
+      flight = context.conditions.narrow ? 0.6 : 0.82;
+      start();
+      return () => {
+        token += 1;
+        if (timeline) timeline.kill();
+        balls.replaceChildren();
+      };
+    },
+  );
 }
 
 function drawCourt(svg) {

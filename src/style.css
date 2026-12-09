@@ -276,8 +276,18 @@ th {
 }
 
 @media (max-width: 720px) {
+  body {
+    font-size: 16px;
+  }
+
   header {
     grid-template-columns: 1fr;
+    padding-top: 16px;
+  }
+
+  .actions,
+  .court-actions {
+    flex-wrap: wrap;
   }
 
   .court-meta {
@@ -286,6 +296,12 @@ th {
 
   .tally {
     margin-top: 10px;
+    font-size: 32px;
+    white-space: normal;
+  }
+
+  .door {
+    min-height: 0;
   }
 
   .lockers {
