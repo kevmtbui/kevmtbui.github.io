@@ -1,0 +1,134 @@
+{
+  "sample": true,
+  "user": "kevmtbui",
+  "shots": [
+    {
+      "sha": "a17c3e90b2d14f6a",
+      "message": "Sample commit added so the opening of the run is a single shot.",
+      "repo": "sample-repo",
+      "date": "2026-01-06T16:04:00Z",
+      "url": "https://github.com/kevmtbui",
+      "language": "JavaScript"
+    },
+    {
+      "sha": "b28d4fa01c3e57b1",
+      "message": "Sample commit grouped with the next few so a busy stretch reads as a flurry.",
+      "repo": "sample-repo",
+      "date": "2026-01-07T15:01:00Z",
+      "url": "https://github.com/kevmtbui",
+      "language": "TypeScript"
+    },
+    {
+      "sha": "c39e50b12d4f68c2",
+      "message": "Sample commit kept close to the previous one on purpose.",
+      "repo": "sample-api",
+      "date": "2026-01-07T15:06:00Z",
+      "url": "https://github.com/kevmtbui",
+      "language": "Python"
+    },
+    {
+      "sha": "d40f61c23e5079d3",
+      "message": "Sample commit added a few minutes later in the same stretch.",
+      "repo": "sample-api",
+      "date": "2026-01-07T15:14:00Z",
+      "url": "https://github.com/kevmtbui",
+      "language": "Python"
+    },
+    {
+      "sha": "e51072d34f6180e4",
+      "message": "Sample commit closed out that busy hour.",
+      "repo": "sample-repo",
+      "date": "2026-01-07T15:41:00Z",
+      "url": "https://github.com/kevmtbui",
+      "language": "JavaScript"
+    },
+    {
+      "sha": "f62183e4507291f5",
+      "message": "Sample commit placed after a long pause so the court holds still.",
+      "repo": "sample-notes",
+      "date": "2026-02-02T18:12:00Z",
+      "url": "https://github.com/kevmtbui",
+      "language": "Go"
+    },
+    {
+      "sha": "072294f56183a206",
+      "message": "Sample commit followed the previous day with another shot.",
+      "repo": "sample-notes",
+      "date": "2026-02-03T18:20:00Z",
+      "url": "https://github.com/kevmtbui",
+      "language": "Go"
+    },
+    {
+      "sha": "1833a5067294b317",
+      "message": "Sample commit added later the same evening.",
+      "repo": "sample-repo",
+      "date": "2026-02-03T21:05:00Z",
+      "url": "https://github.com/kevmtbui",
+      "language": "TypeScript"
+    },
+    {
+      "sha": "2944b61783a5c428",
+      "message": "Sample commit opened another busy stretch after a pause.",
+      "repo": "sample-api",
+      "date": "2026-03-01T14:00:00Z",
+      "url": "https://github.com/kevmtbui",
+      "language": "Python"
+    },
+    {
+      "sha": "3a55c72894b6d539",
+      "message": "Sample commit followed two minutes later.",
+      "repo": "sample-api",
+      "date": "2026-03-01T14:02:00Z",
+      "url": "https://github.com/kevmtbui",
+      "language": "Python"
+    },
+    {
+      "sha": "4b66d839a5c7e64a",
+      "message": "Sample commit kept the same stretch moving.",
+      "repo": "sample-repo",
+      "date": "2026-03-01T14:05:00Z",
+      "url": "https://github.com/kevmtbui",
+      "language": "JavaScript"
+    },
+    {
+      "sha": "5c77e94ab6d8f75b",
+      "message": "Sample commit landed later in that same hour.",
+      "repo": "sample-repo",
+      "date": "2026-03-01T14:22:00Z",
+      "url": "https://github.com/kevmtbui",
+      "language": "TypeScript"
+    },
+    {
+      "sha": "6d880a5bc7e9086c",
+      "message": "Sample commit came right after the previous one.",
+      "repo": "sample-notes",
+      "date": "2026-03-01T14:24:00Z",
+      "url": "https://github.com/kevmtbui",
+      "language": "Go"
+    },
+    {
+      "sha": "7e991b6cd8fa197d",
+      "message": "Sample commit closed the busy hour.",
+      "repo": "sample-api",
+      "date": "2026-03-01T15:02:00Z",
+      "url": "https://github.com/kevmtbui",
+      "language": "Python"
+    },
+    {
+      "sha": "8faa2c7de90b2a8e",
+      "message": "Sample commit placed after another pause.",
+      "repo": "sample-repo",
+      "date": "2026-03-20T17:08:00Z",
+      "url": "https://github.com/kevmtbui",
+      "language": "JavaScript"
+    },
+    {
+      "sha": "90bb3d8efa1c3b9f",
+      "message": "Sample commit ended the placeholder history.",
+      "repo": "sample-repo",
+      "date": "2026-03-20T17:36:00Z",
+      "url": "https://github.com/kevmtbui",
+      "language": "TypeScript"
+    }
+  ]
+}

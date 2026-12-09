@@ -1,3 +1,4 @@
+import { mountCourt } from "./court.js";
 import { profile } from "./data.js";
 
 const header = document.querySelector("#top");
@@ -37,3 +38,19 @@ email.textContent = "Email";
 
 actions.append(resume, github, email);
 header.append(identity, actions);
+
+const main = document.querySelector("#app");
+const courtSection = document.createElement("section");
+courtSection.className = "court";
+main.append(courtSection);
+
+try {
+  const response = await fetch(`${import.meta.env.BASE_URL}shots.json`);
+  if (!response.ok) throw new Error(String(response.status));
+  const payload = await response.json();
+  mountCourt(courtSection, payload);
+} catch {
+  const failure = document.createElement("p");
+  failure.textContent = "The commit file could not be loaded, so the court has no shots to take.";
+  courtSection.append(failure);
+}
