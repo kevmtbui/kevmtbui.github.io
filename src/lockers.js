@@ -48,6 +48,7 @@ export function mountLockers(section, lockers) {
     inside.className = "inside";
     inside.hidden = true;
     if (locker.about) {
+      if (locker.coursework) inside.append(paragraph(locker.coursework));
       inside.append(paragraph(locker.offCourt), shelf());
     } else {
       inside.append(details(locker));
@@ -75,13 +76,14 @@ function setOpen(item, open) {
   const inside = item.querySelector(".inside");
   door.setAttribute("aria-expanded", String(open));
   inside.hidden = !open;
+  item.classList.toggle("open", open);
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduced) {
     gsap.set(door, { rotateY: 0 });
     return;
   }
   gsap.to(door, {
-    rotateY: open ? -52 : 0,
+    rotateY: open ? -34 : 0,
     duration: 0.4,
     ease: "power2.out",
     transformOrigin: "left center",
@@ -109,30 +111,21 @@ function paragraph(text) {
 }
 
 function details(locker) {
-  const list = document.createElement("dl");
-  const fields = [
-    ["Problem", locker.problem],
-    ["Built", locker.built],
-    ["Changed", locker.changed],
-    ["Stack", locker.stack],
-  ];
-  for (const [label, text] of fields) {
-    const term = document.createElement("dt");
-    term.textContent = label;
-    const description = document.createElement("dd");
-    description.textContent = text;
-    list.append(term, description);
-  }
-  const links = document.createElement("p");
-  links.className = "locker-links";
-  for (const link of locker.links || []) {
-    const anchor = document.createElement("a");
-    anchor.href = link.href;
-    anchor.textContent = link.label;
-    links.append(anchor);
-  }
   const wrap = document.createElement("div");
-  wrap.append(list, links);
+  if (locker.where) wrap.append(paragraph(locker.where));
+  for (const point of locker.points || []) wrap.append(paragraph(point));
+  if (locker.stack) wrap.append(paragraph(locker.stack));
+  if (locker.links?.length) {
+    const links = document.createElement("p");
+    links.className = "locker-links";
+    for (const link of locker.links) {
+      const anchor = document.createElement("a");
+      anchor.href = link.href;
+      anchor.textContent = link.label;
+      links.append(anchor);
+    }
+    wrap.append(links);
+  }
   return wrap;
 }
 

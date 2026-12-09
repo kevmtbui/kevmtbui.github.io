@@ -1,6 +1,6 @@
 # Kevin Bui
 
-A basketball scouting report for a software portfolio. Basketballs leave random spots on the court, and the pause between shots follows the pause between public commits. The stat sheet is for skills you write yourself. The lockers are the projects.
+A basketball scouting report for a software portfolio. Basketballs leave random spots on the court, and the pause between shots follows the pause between public commits. The stat sheet and the lockers carry the same work as the software engineering resume: school, Formula Racing, WinMagic, and the projects.
 
 ## Run it locally
 
@@ -15,11 +15,9 @@ npm run dev
 
 Edit [`src/data.js`](src/data.js).
 
-- `profile` is the name, the scouting note, the email, the GitHub link, and the resume path.
-- `skills` is the table under the court. Use a plain label such as starter, rotation, or developing. Do not invent a count.
-- `lockers` is the row of doors. Locker 4 is the about door. The others are projects.
-
-The resume link points at [`public/resume.html`](public/resume.html). Replace that file, or put a PDF in `public/` and change `profile.resume` to the file name.
+- `profile` is the name, the scouting note, and the contact links.
+- `skills` is the table under the court. Levels stay in plain language, and counts stay out of that table.
+- `lockers` is the row of doors. Locker 4 is school and the off-court shelf. The other doors are the jobs and projects.
 
 ## Refresh the shots
 

@@ -4,12 +4,12 @@ export function mountSheet(section, skills, shots) {
   const skillTable = document.createElement("table");
   const skillCaption = document.createElement("caption");
   skillCaption.textContent =
-    "Replace each skill row with a skill you use, a plain label such as starter, rotation, or developing, and the locker where it shows up.";
-  skillTable.append(skillCaption, headerRow(["Skill", "Level", "Locker"]));
+    "Skill labels follow the same groupings as the work in the lockers.";
+  skillTable.append(skillCaption, headerRow(["Skill", "Level", "Where"]));
 
   const skillBody = document.createElement("tbody");
   for (const row of skills) {
-    skillBody.append(bodyRow([row.skill, row.level, row.locker]));
+    skillBody.append(bodyRow([row.skill, row.level, row.where]));
   }
   skillTable.append(skillBody);
   section.append(skillTable);

@@ -26,19 +26,19 @@ const actions = document.createElement("nav");
 actions.className = "actions";
 actions.setAttribute("aria-label", "Contact");
 
-const resume = document.createElement("a");
-resume.href = `${import.meta.env.BASE_URL}${profile.resume}`;
-resume.textContent = "Resume";
+const links = [
+  ["LinkedIn", profile.linkedin],
+  ["GitHub", profile.github],
+  ["Email", `mailto:${profile.email}`],
+  [profile.phone, profile.phoneHref],
+];
 
-const github = document.createElement("a");
-github.href = profile.github;
-github.textContent = "GitHub";
-
-const email = document.createElement("a");
-email.href = `mailto:${profile.email}`;
-email.textContent = "Email";
-
-actions.append(resume, github, email);
+for (const [label, href] of links) {
+  const anchor = document.createElement("a");
+  anchor.href = href;
+  anchor.textContent = label;
+  actions.append(anchor);
+}
 header.append(identity, actions);
 
 const main = document.querySelector("#app");

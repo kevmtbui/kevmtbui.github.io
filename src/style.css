@@ -191,6 +191,14 @@ th {
   perspective: 700px;
 }
 
+.locker.open {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
 .door {
   width: 100%;
   min-height: 250px;
@@ -237,7 +245,7 @@ th {
 .locker-front,
 .inside p,
 .inside dd {
-  margin: 0;
+  margin: 10px 0 0;
 }
 
 .inside {
@@ -305,6 +313,10 @@ th {
   }
 
   .lockers {
+    grid-template-columns: 1fr;
+  }
+
+  .locker.open {
     grid-template-columns: 1fr;
   }
 }
