@@ -95,6 +95,13 @@ export function mountChrome() {
 
 export function mountContact(section) {
   section.className = "contact-section";
+
+  const circle = document.createElement("div");
+  circle.className = "center-circle";
+  circle.setAttribute("aria-hidden", "true");
+  circle.innerHTML =
+    '<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="78" fill="none" stroke="#f4f4f2" stroke-width="1.5"/><circle cx="100" cy="100" r="2.5" fill="#f4f4f2"/></svg>';
+
   const inner = document.createElement("div");
   inner.className = "contact-inner";
 
@@ -129,5 +136,5 @@ export function mountContact(section) {
   footer.textContent = "© 2026 Kevin Bui";
 
   inner.append(heading, links, footer);
-  section.append(inner);
+  section.append(circle, inner);
 }

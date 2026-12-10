@@ -2,12 +2,21 @@ import { mountChrome, mountContact } from "./chrome.js";
 import { mountCourt } from "./court.js";
 import { profile } from "./data.js";
 import { mountLockers } from "./locker-room.js";
+import { prefersReduced } from "./motion.js";
 import { mountRoster } from "./roster.js";
-import { initScroll } from "./scroll.js";
+import { initScroll, refreshScroll } from "./scroll.js";
+
+if (!prefersReduced()) document.documentElement.classList.add("has-motion");
 
 mountChrome();
 
 const court = document.getElementById("court");
+const lockers = document.getElementById("lockers");
+const walk = document.createElement("div");
+walk.id = "walk";
+walk.className = "walk";
+court.before(walk);
+walk.append(court, lockers);
 
 const stage = document.createElement("div");
 stage.className = "court-stage";
@@ -39,11 +48,13 @@ mountRoster(document.getElementById("skills"));
 mountContact(document.getElementById("contact"));
 
 initScroll();
+document.fonts?.ready.then(() => refreshScroll());
 
 try {
   const response = await fetch(`${import.meta.env.BASE_URL}shots.json`);
   if (!response.ok) throw new Error(String(response.status));
   mountCourt(layer, stats, await response.json());
+  refreshScroll();
 } catch {
   const failure = document.createElement("p");
   failure.className = "lede";
