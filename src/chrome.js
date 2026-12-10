@@ -1,10 +1,10 @@
 import { profile } from "./data.js";
 
 const LINKS = [
-  ["court", "Court", "#court"],
-  ["lockers", "Locker room", "#lockers"],
-  ["skills", "Skills", "#skills"],
-  ["contact", "Contact", "#contact"],
+  ["court", "Court", "Court", "#court"],
+  ["lockers", "Locker room", "Lockers", "#lockers"],
+  ["skills", "Skills", "Skills", "#skills"],
+  ["contact", "Contact", "Contact", "#contact"],
 ];
 
 let placeCurrent = () => {};
@@ -59,11 +59,17 @@ export function mountChrome() {
 
   placeCurrent = () => place(currentLink());
 
-  for (const [id, label, href] of LINKS) {
+  for (const [id, label, shortLabel, href] of LINKS) {
     const link = document.createElement("a");
     link.href = href;
     link.dataset.section = id;
-    link.textContent = label;
+    const long = document.createElement("span");
+    long.className = "nav-long";
+    long.textContent = label;
+    const short = document.createElement("span");
+    short.className = "nav-short";
+    short.textContent = shortLabel;
+    link.append(long, short);
     link.addEventListener("mouseenter", () => place(link));
     link.addEventListener("focus", () => place(link));
     nav.append(link);
@@ -118,6 +124,10 @@ export function mountContact(section) {
     links.append(anchor);
   }
 
-  inner.append(heading, links);
+  const footer = document.createElement("p");
+  footer.className = "site-footer";
+  footer.textContent = "© 2026 Kevin Bui";
+
+  inner.append(heading, links, footer);
   section.append(inner);
 }
