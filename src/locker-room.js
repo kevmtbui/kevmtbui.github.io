@@ -5,6 +5,19 @@ import { prefersReduced } from "./motion.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
+let leadOut = 0;
+let onLeadOut = () => {};
+
+export function setLockerLeadOut(handler) {
+  onLeadOut = typeof handler === "function" ? handler : () => {};
+  onLeadOut(leadOut);
+}
+
+function publishLeadOut(out) {
+  leadOut = out;
+  onLeadOut(out);
+}
+
 function fin(side) {
   const node = document.createElement("span");
   node.className = `fin fin-${side}`;
@@ -185,7 +198,10 @@ export function mountLockers(section) {
   progress.setAttribute("aria-hidden", "true");
   progress.append(document.createElement("span"));
 
-  pin.append(heading, stage, readout, progress);
+  const veil = document.createElement("div");
+  veil.className = "locker-veil";
+  veil.append(heading, stage, readout, progress);
+  pin.append(veil);
   section.append(pin);
 }
 
@@ -197,6 +213,7 @@ function smoothstep(edge0, edge1, x) {
 
 function bindWheel(section, scrollTo, lenis) {
   const pin = section.querySelector(".locker-pin");
+  const veil = section.querySelector(".locker-veil");
   const drum = section.querySelector(".locker-drum");
   const room = section.querySelector(".locker-stage");
   const stage = drum || room;
@@ -204,6 +221,7 @@ function bindWheel(section, scrollTo, lenis) {
   const bar = section.querySelector(".locker-progress span");
   const cone = section.querySelector(".overhead-cone");
   const pool = section.querySelector(".overhead-pool");
+  const setFade = gsap.quickSetter(veil, "opacity");
   const setCone = gsap.quickSetter(cone, "opacity");
   const setPool = gsap.quickSetter(pool, "opacity");
   const lockers = [...stage.querySelectorAll(":scope > .locker")];
@@ -332,15 +350,15 @@ function bindWheel(section, scrollTo, lenis) {
     let value = 0;
     let rise = 1;
     let light = null;
-    let exit = 0;
+    let out = 0;
     if (y <= lead) {
       const along = lead > 0 ? y / lead : 1;
       value = 0;
       rise = along;
       light = smoothstep(0.35, 0, 1 - along);
-    } else if (y >= lead + span) {
+    } else if (y > lead + span) {
       value = max;
-      exit = lead > 0 ? Math.min(1, (y - lead - span) / lead) : 1;
+      out = progress >= 1 || !(lead > 0) ? 1 : Math.min(1, (y - lead - span) / lead);
     } else {
       value = span > 0 ? ((y - lead) / span) * max : 0;
     }
@@ -348,23 +366,16 @@ function bindWheel(section, scrollTo, lenis) {
     const offset = (1 - rise) * 4;
     const transform = offset > 0.001 ? `translate3d(0, ${offset.toFixed(3)}vh, 0)` : "";
     if (drum && drum.style.transform !== transform) drum.style.transform = transform;
+    const fade = 1 - smoothstep(0, 0.45, out);
+    setFade(fade);
+    const visibility = out >= 0.45 ? "hidden" : "visible";
+    if (veil.style.visibility !== visibility) veil.style.visibility = visibility;
     if (room) {
-      if (exit > 0.001) {
-        const opacity = (1 - exit * 0.65).toFixed(3);
-        const shift = `translate3d(0, ${(-6 * exit).toFixed(3)}vh, 0)`;
-        if (room.style.opacity !== opacity) room.style.opacity = opacity;
-        if (room.style.transform !== shift) room.style.transform = shift;
-      } else if (room.style.opacity || room.style.transform) {
-        room.style.opacity = "";
-        room.style.transform = "";
-      }
+      const shift = out > 0.001 ? `translate3d(0, ${(-6 * out).toFixed(3)}vh, 0)` : "";
+      if (room.style.transform !== shift) room.style.transform = shift;
     }
+    publishLeadOut(out);
     layout(value, light);
-    if (exit > 0.001) {
-      const lamp = 1 - smoothstep(0, 1, exit);
-      setCone(lamp);
-      setPool(lamp);
-    }
   }
 
   const trigger = ScrollTrigger.create({
@@ -487,7 +498,7 @@ function bindWheel(section, scrollTo, lenis) {
     go(next);
   }
   section.addEventListener("keydown", onKey);
-  apply(0);
+  apply(trigger.progress);
 
   return () => {
     cancelSnap();
@@ -510,6 +521,7 @@ function bindWheel(section, scrollTo, lenis) {
       locker.style.zIndex = "";
       locker.style.pointerEvents = "";
     });
+    if (veil) gsap.set(veil, { clearProps: "opacity,visibility" });
     if (drum) drum.style.transform = "";
     if (room) {
       room.style.opacity = "";

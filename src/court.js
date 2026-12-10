@@ -1,10 +1,9 @@
 import gsap from "gsap";
-import { BALL_R, VIEW_H, VIEW_W, VIEW_Y, depthAt, presentPose, unit } from "./court/geometry.js";
+import { BALL_R, VIEW_H, VIEW_W, VIEW_Y, depthAt, presentPose } from "./court/geometry.js";
 import { drawCourt } from "./court/draw.js";
 import { createMarker } from "./court/markers.js";
-import { arcPosition, buildShots, floorContacts, formatShort, missText, settlePosition } from "./court/shots.js";
+import { arcPosition, buildShots, formatShort, missText, settlePosition } from "./court/shots.js";
 import { buildBallSchedule, buildDateAnchors, formatDayNumber, rollingDay } from "./court/schedule.js";
-import { playCues, setSoundArmed } from "./court/sound.js";
 
 const RUN = 9;
 const FLIGHT = 1;
@@ -45,26 +44,8 @@ function fitCourt(svg) {
   svg.setAttribute("preserveAspectRatio", "xMidYMax meet");
 }
 
-function attachCues(list) {
-  for (const shot of list) {
-    const pitch = 0.94 + unit(`pitch:${shot.id}`) * 0.12;
-    const cues = [];
-    const atSettle = (q) => FLIGHT + q * BOUNCE;
-    if (shot.made) cues.push({ kind: "swish", at: FLIGHT, pitch, rank: 0 });
-    else if (shot.plan.shake === "board") cues.push({ kind: "board", at: FLIGHT, pitch, rank: 0 });
-    else if (shot.plan.shake === "rim") cues.push({ kind: "rim", at: FLIGHT, pitch, rank: 0 });
-    floorContacts(shot).forEach((q, bounce) => {
-      cues.push({ kind: "bounce", at: atSettle(q), bounce, pitch, rank: 1 });
-    });
-    cues.sort((a, b) => a.at - b.at || a.rank - b.rank);
-    shot.cues = cues;
-    shot.cue = 0;
-  }
-}
-
 export function mountCourt(layer, stats, payload) {
   const shots = buildShots(payload.shots || []);
-  attachCues(shots);
   const makes = shots.filter((shot) => shot.made).length;
   const misses = shots.length - makes;
   layer.replaceChildren();
@@ -123,7 +104,6 @@ export function mountCourt(layer, stats, payload) {
   let announced = false;
   const entries = [];
   const active = new Map();
-  const heard = [];
   const repos = new Set();
   const seen = new Set();
 
@@ -385,9 +365,8 @@ export function mountCourt(layer, stats, payload) {
 
   writeRolling(0);
 
-  function render(time, hear = true) {
+  function render(time) {
     const t = Math.min(total, Math.max(0, time));
-    heard.length = 0;
     repos.clear();
     seen.clear();
     let commits = 0;
@@ -403,13 +382,6 @@ export function mountCourt(layer, stats, payload) {
       const start = launch[index];
       if (t < start) break;
       const age = t - start;
-
-      if (hear && shot.cue < shot.cues.length && age >= shot.cues[shot.cue].at) {
-        while (shot.cue < shot.cues.length && age >= shot.cues[shot.cue].at) {
-          heard.push(shot.cues[shot.cue]);
-          shot.cue += 1;
-        }
-      }
 
       if (age >= FLIGHT) {
         if (shot.made) {
@@ -533,7 +505,6 @@ export function mountCourt(layer, stats, payload) {
       status.textContent = "";
     }
 
-    if (hear && heard.length) playCues(heard);
   }
 
   function resetStage() {
@@ -541,10 +512,7 @@ export function mountCourt(layer, stats, payload) {
     clearMarks();
     byId.clear();
     dateKey = NaN;
-    for (const shot of shots) {
-      shot.cue = 0;
-      shot.rest = null;
-    }
+    for (const shot of shots) shot.rest = null;
     calmRim();
     announced = false;
     status.textContent = "";
@@ -564,7 +532,6 @@ export function mountCourt(layer, stats, payload) {
 
   function stopClock() {
     live = false;
-    setSoundArmed(false);
     timeline?.kill();
     timeline = null;
     fadeTween?.kill();
@@ -575,8 +542,7 @@ export function mountCourt(layer, stats, payload) {
     if (settled) return;
     settled = true;
     live = false;
-    setSoundArmed(false);
-    render(total, false);
+    render(total);
     leaveObserver?.disconnect();
     const nodes = [];
     for (const entry of active.values()) nodes.push(entry.node.ball, entry.node.shadow);
@@ -607,7 +573,6 @@ export function mountCourt(layer, stats, payload) {
     if (settled || live) return;
     if (hero.getBoundingClientRect().bottom <= 0) return;
     live = true;
-    setSoundArmed(true);
     const clock = { t: 0 };
     timeline = gsap.timeline({ onComplete: finishNatural });
     timeline.to(clock, {
@@ -646,7 +611,6 @@ export function mountCourt(layer, stats, payload) {
     },
     (context) => {
       if (context.conditions.reduce) {
-        setSoundArmed(false);
         showFinished();
         return () => resetStage();
       }

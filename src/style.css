@@ -73,8 +73,7 @@ a { color: inherit; }
   gap: 4px 22px;
 }
 
-.nav a,
-.sound-toggle {
+.nav a {
   position: relative;
   color: var(--silver);
   text-decoration: none;
@@ -84,18 +83,8 @@ a { color: inherit; }
   align-items: center;
 }
 
-.sound-toggle {
-  border: 0;
-  background: none;
-  padding: 0;
-  font: inherit;
-  font-size: 16px;
-  cursor: pointer;
-}
-
 .nav a:hover,
-.nav a[aria-current="location"],
-.sound-toggle:hover { color: var(--ink); }
+.nav a[aria-current="location"] { color: var(--ink); }
 
 .nav-short { display: none; }
 
@@ -254,8 +243,9 @@ html.has-motion .court-layer { will-change: transform; }
 
 .contact-section {
   position: relative;
-  z-index: 0;
-  padding: 14vh 0 10vh;
+  z-index: 2;
+  padding: 10vh 0 8vh;
+  background: transparent;
 }
 
 html.has-motion .contact-section { margin-top: -40vh; }
@@ -305,10 +295,13 @@ html.has-motion .contact-section { margin-top: -40vh; }
 
 .locker-pin {
   position: relative;
+  z-index: 1;
   height: auto;
   overflow: visible;
   background: var(--black);
 }
+
+.locker-veil { display: contents; }
 
 .locker-heading {
   position: absolute;
@@ -757,6 +750,14 @@ html.has-motion .locker-pin {
   background: transparent;
 }
 
+html.has-motion .locker-veil {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+}
+
 html.has-motion .locker-stage {
   position: relative;
   isolation: isolate;
@@ -944,8 +945,7 @@ html.has-motion .locker-unit {
     gap: 2px 10px;
   }
 
-  .nav a,
-  .sound-toggle { font-size: 13px; }
+  .nav a { font-size: 13px; }
 
   .nav-long { display: none; }
   .nav-short { display: inline; }
@@ -967,6 +967,9 @@ html.has-motion .locker-screen { opacity: 0.18; }
     overflow: visible !important;
     padding-top: 0 !important;
   }
+
+  .locker-veil,
+  html.has-motion .locker-veil { display: contents !important; }
 
   .locker-stage,
   html.has-motion .locker-stage {

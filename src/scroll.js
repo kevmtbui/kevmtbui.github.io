@@ -2,7 +2,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { setActiveSection, syncHeaderHeight } from "./chrome.js";
-import { bindLockerWalk } from "./locker-room.js";
+import { bindLockerWalk, setLockerLeadOut } from "./locker-room.js";
 import { prefersReduced } from "./motion.js";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -86,7 +86,28 @@ function bindContactCard() {
   const section = document.getElementById("contact");
   const card = section?.querySelector(".contact-inner");
   if (!section || !card) return;
-  const tween = gsap.fromTo(
+
+  const arrive = () => {
+    if (contactBounced) return;
+    contactBounced = true;
+    if (prefersReduced()) return;
+    bounceContactBall();
+  };
+
+  const pinned = document.getElementById("lockers")?.dataset.wheel === "on";
+  if (pinned) {
+    const setOpacity = gsap.quickSetter(card, "opacity");
+    const setY = gsap.quickSetter(card, "y", "px");
+    setLockerLeadOut((out) => {
+      const p = out <= 0.5 ? 0 : Math.min(1, (out - 0.5) / 0.5);
+      setOpacity(p);
+      setY((1 - p) * 40);
+      if (p >= 1) arrive();
+    });
+    return;
+  }
+
+  gsap.fromTo(
     card,
     { opacity: 0, y: 40 },
     {
@@ -95,36 +116,15 @@ function bindContactCard() {
       ease: "none",
       scrollTrigger: {
         trigger: section,
-        start: "top 95%",
-        end: () => {
-          const vh = window.innerHeight || 1;
-          const scroll = window.pageYOffset || document.documentElement.scrollTop || 0;
-          const top = section.getBoundingClientRect().top + scroll;
-          const atTop = top - vh * 0.45;
-          const atBottom = top + section.offsetHeight - vh;
-          return Math.min(atTop, atBottom);
-        },
+        start: "top 90%",
+        end: "top 50%",
         scrub: true,
-        invalidateOnRefresh: true,
         onUpdate(self) {
-          if (contactBounced || self.progress < 0.98) return;
-          contactBounced = true;
-          if (prefersReduced()) return;
-          bounceContactBall();
+          if (self.progress >= 1) arrive();
         },
       },
     },
   );
-  // A full refresh measures this trigger while the locker pin's spacer is
-  // collapsed, which parks the fade inside the pin. Re-measure afterwards,
-  // once that spacer is back, so the card fades in as it reaches the viewport.
-  const realign = () => {
-    const st = tween.scrollTrigger;
-    if (!st) return;
-    st.refresh(false, true);
-    st.update();
-  };
-  ScrollTrigger.addEventListener("refresh", realign);
 }
 
 let contactBounced = false;
@@ -180,6 +180,7 @@ export function initScroll() {
 
   if (prefersReduced()) {
     bindAnchors(plainScroll);
+    bindContactCard();
     window.addEventListener("scroll", updateSpy, { passive: true });
     const hash = location.hash.replace("#", "");
     if (hash && document.getElementById(hash) && hash !== "court") plainScroll(hash);
