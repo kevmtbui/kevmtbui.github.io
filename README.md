@@ -1,51 +1,77 @@
-# Kevin Bui
+# Kevin Bui: portfolio
 
-My portfolio, live at **https://kevmtbui.github.io**.
+A one-page portfolio set in a Raptors-red basketball arena. My commit history plays as shots on the court, and my projects hang in a rotating locker room.
 
-One page, three parts:
+**Live site: [kevmtbui.github.io](https://kevmtbui.github.io)**
 
-- **The court.** Every GitHub commit I've made is a made shot. A month with no commits is a miss. The date rolls forward as the shots fall.
-- **The locker room.** A turning closet of six project lockers. The one in front lights up, with its tools and a link to the code.
-- **Contact.**
+| Desktop | Mobile |
+| --- | --- |
+| ![The court, with every commit plotted as a shot](docs/desktop-court.jpg) | ![The court on a phone](docs/mobile-court.jpg) |
+| ![The locker room with MockMate lit](docs/desktop-lockers.jpg) | ![The locker room on a phone](docs/mobile-lockers.jpg) |
 
-Built with Vite, vanilla JavaScript and GSAP.
+## Design and engineering highlights
 
-## Run it locally
+- **The court is my real GitHub history.** Each commit is a made shot, and each calendar month with no commits is a miss. A script pulls the commits ahead of time into `public/shots.json`, so the page never calls the GitHub API and has no rate limits or tokens. As the shots fall, the date in the hero rolls forward through every day.
+- **Ball physics on a fixed budget.** The shots are scheduled once, when the page loads. A pool of 40 SVG ball nodes is reused, and a node is claimed only on the frame its shot launches. However busy a month was, balls never pop in or vanish. Made shots drop behind the net, then bounce away.
+- **A 3D locker room in plain CSS.** The lockers sit on a revolving drum built from `perspective` and `rotateY`, and it turns as you scroll (GSAP ScrollTrigger and Lenis). The room stays dark, and an overhead light fades in on the locker in front. Snapping starts about 90 ms after you stop scrolling.
+- **Performance first.** Animations move only `transform` and `opacity`, with no blur or `filter` effects. The court, hoop and lockers are drawn once as SVG and CSS gradients.
+- **Accessible.** The lockers turn with the arrow keys, and the shot markers can be focused and stepped through with the keyboard. Hidden project text is `inert`. With `prefers-reduced-motion`, the court shows its final state and the lockers become a plain list.
 
-Install dependencies, then start the dev server.
+## Tech stack
+
+- **Build:** [Vite](https://vite.dev/)
+- **Code:** vanilla JavaScript (ES modules), no framework
+- **Motion:** [GSAP](https://gsap.com/) with ScrollTrigger, and [Lenis](https://lenis.darkroom.engineering/) for smooth scrolling
+- **Graphics:** hand-built SVG and CSS
+- **Hosting:** GitHub Pages, deployed by GitHub Actions
+
+## Project structure
+
+```
+├── index.html
+├── public/
+│   ├── shots.json          # commit history the court plays
+│   └── projects/           # locker screen illustrations
+├── scripts/
+│   └── fetch-shots.mjs     # builds shots.json from GitHub
+├── src/
+│   ├── main.js             # mounts the page
+│   ├── data.js             # profile and projects: all the words
+│   ├── court.js            # shot playback, stats and rolling date
+│   ├── court/              # court geometry, drawing, shot paths, schedule
+│   ├── locker-room.js      # 3D drum, lighting and snapping
+│   ├── scroll.js           # Lenis, section transitions, contact
+│   ├── chrome.js           # header and nav
+│   └── style.css
+└── .github/workflows/pages.yml
+```
+
+## Run locally
 
 ```bash
+git clone https://github.com/kevmtbui/kevmtbui.github.io.git
+cd kevmtbui.github.io
 npm install
 npm run dev
 ```
 
-## Change the words
+No `.env` file is needed.
 
-Edit [`src/data.js`](src/data.js).
-
-- `profile` is the name and the contact links.
-- `projects` is the locker room. `number` is the locker number, `image` is the picture on the locker's screen (in `public/projects/`), and `starters`, `role` and `bench` fill the Core, Supporting and Extras rows.
-
-## Refresh the shots
-
-The court reads [`public/shots.json`](public/shots.json). It does not call GitHub when someone opens the page.
-
-The file holds the public commits from `kevmtbui`, plus `repoCount` and `languages`. To refresh it, install the [GitHub CLI](https://cli.github.com/), sign in, and run:
+To refresh the commit history, install the [GitHub CLI](https://cli.github.com/) and sign in. Then run:
 
 ```bash
-gh auth login
 npm run shots -- kevmtbui
 ```
 
-The script keeps public repositories you own, skips forks, and writes every commit you authored. `repoCount` includes repositories with no matching commits. `languages` is the primary language of each repository after ShaderLab and HLSL are counted as C# and tooling languages are left out.
+The script keeps public repositories I own and skips forks.
 
-## Publish on GitHub Pages
+To change the text or projects, edit [`src/data.js`](src/data.js).
 
-The workflow in [`.github/workflows/pages.yml`](.github/workflows/pages.yml) builds the site and deploys the `dist` folder. It runs on a push to `master` or `main`.
+## Deploy
 
-In the repository settings, set Pages to deploy from GitHub Actions.
+Every push to `master` builds the site and publishes it to GitHub Pages, using [`pages.yml`](.github/workflows/pages.yml).
 
-- A user site lives in a repository named `username.github.io` and is served from `/`.
-- A project site is served from `/repository-name/`.
+## Credits
 
-The workflow sets `BASE_PATH` for those two cases. A local build stays relative, so `npm run build` can be opened from `dist` without a server prefix.
+- **Fonts:** [Barlow Condensed](https://fonts.google.com/specimen/Barlow+Condensed) and [Public Sans](https://fonts.google.com/specimen/Public+Sans), from Google Fonts.
+- **Artwork:** the court, lockers and project illustrations are original. No team logos are used.
