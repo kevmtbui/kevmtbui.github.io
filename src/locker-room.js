@@ -131,13 +131,10 @@ function lockerCard(project, index) {
   header.className = "header-band";
   const plate = document.createElement("span");
   plate.className = "nameplate";
-  const number = document.createElement("span");
-  number.className = "nameplate-number";
-  number.textContent = project.number;
   const title = document.createElement("span");
   title.className = "nameplate-name";
   title.textContent = project.name;
-  plate.append(number, title);
+  plate.append(title);
   header.append(plate);
 
   const drawer = document.createElement("span");

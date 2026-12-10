@@ -418,7 +418,6 @@ html.has-motion .led { opacity: 0.15; }
   display: flex;
   align-items: baseline;
   justify-content: center;
-  gap: 0.4em;
   width: calc(100% - 8px);
   min-height: 32px;
   padding: 4px 8px;
@@ -430,13 +429,6 @@ html.has-motion .led { opacity: 0.15; }
   line-height: 0.9;
   letter-spacing: 0.03em;
   text-transform: uppercase;
-}
-
-.nameplate-number {
-  color: #ce1141;
-  font-family: var(--display);
-  font-size: 0.8em;
-  font-weight: 800;
 }
 
 .nameplate-name {

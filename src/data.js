@@ -11,7 +11,6 @@ export const profile = {
 
 export const projects = [
   {
-    number: "4",
     player: "Barnes",
     name: "NBA Projection Engine",
     image: "/projects/nba-projection-engine.svg",
@@ -23,7 +22,6 @@ export const projects = [
     bench: ["launchd", "Discord webhooks", "The Odds API"],
   },
   {
-    number: "7",
     player: "Lowry",
     name: "MockMate",
     image: "/projects/mockmate.svg",
@@ -34,7 +32,6 @@ export const projects = [
     bench: ["SQLite", "Google Cloud Text-to-Speech"],
   },
   {
-    number: "10",
     player: "DeRozan",
     name: "GrowFolio",
     image: "/projects/growfolio.svg",
@@ -46,7 +43,6 @@ export const projects = [
     bench: ["Yahoo Finance", "Alpha Vantage"],
   },
   {
-    number: "2",
     player: "Leonard",
     name: "DeProductify",
     image: "/projects/deproductify.svg",
@@ -57,7 +53,6 @@ export const projects = [
     bench: ["mss", "pygetwindow"],
   },
   {
-    number: "15",
     player: "Carter",
     name: "Portable Pi Photobooth",
     image: "/projects/portable-pi-photobooth.svg",
@@ -68,7 +63,6 @@ export const projects = [
     bench: ["pygame", "RPi.GPIO", "python-escpos"],
   },
   {
-    number: "9",
     player: "Barrett",
     name: "Pixel Runner",
     image: "/projects/pixel-runner.svg",
@@ -79,7 +73,6 @@ export const projects = [
     bench: ["TextMesh Pro", "Animator"],
   },
   {
-    number: "43",
     player: "Siakam",
     name: "This Portfolio",
     image: "/projects/portfolio.svg",
