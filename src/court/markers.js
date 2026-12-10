@@ -32,7 +32,7 @@ function cross(parent, color, width, arm, armY) {
 
 export function createMarker(shot, { reduced, onSelect, onTip }) {
   const depth = depthAt(shot.start.y);
-  const rx = (10 + depth * 12) * 0.6;
+  const rx = (10 + depth * 12) * 0.9;
   const ry = rx * 0.4;
   const group = el("g");
   group.setAttribute("class", "marker");
@@ -77,6 +77,7 @@ export function createMarker(shot, { reduced, onSelect, onTip }) {
   focus.setAttribute("stroke-width", "1.2");
   focus.setAttribute("opacity", "0");
   visuals.append(focus);
+  visuals.setAttribute("opacity", "0.85");
   group.append(visuals);
 
   let ready = Boolean(reduced);

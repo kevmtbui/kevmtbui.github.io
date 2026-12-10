@@ -2,9 +2,9 @@
 // The far baseline is 70% of the near (half-court) width, and the
 // on-screen depth is 45% of that near width.
 
-export const VIEW_Y = -170;
+export const VIEW_Y = 12;
 export const VIEW_W = 1600;
-export const VIEW_H = 1030;
+export const VIEW_H = 808;
 
 export const NEAR_L = 90;
 export const NEAR_R = 1510;
@@ -101,11 +101,43 @@ const PX_AT_RIM = pxPerFtAt(BASKET_V);
 
 export const HOOP_PT = projectFt(0, MARKS.basket);
 export const HOOP = { x: HOOP_PT.x, y: HOOP_PT.y };
-export const RIM_Y = HOOP.y;
-export const RIM_RX = 0.75 * PX_AT_RIM * 1.45;
-export const RIM_RY = RIM_RX * 0.4;
-export const BOARD_W = 6 * PX_AT_RIM * 1.25;
-export const BOARD_H = 3.5 * PX_AT_RIM * 1.45;
+
+// The backboard is 6 ft on a 50 ft floor, so it is 12% of the far baseline.
+// It sits on that baseline; the rim hangs in front of the board, over the lane.
+export function hoopLayout() {
+  const farW = FAR_R - FAR_L;
+  const boardW = farW * 0.12;
+  const boardH = boardW * 0.7;
+  const x = (FAR_L + FAR_R) / 2;
+  const boardBottom = FAR_Y - 26;
+  const boardTop = boardBottom - boardH;
+  const rimRx = boardW * 0.24;
+  const rimRy = rimRx * 0.38;
+  return {
+    x,
+    boardW,
+    boardH,
+    boardX: x - boardW / 2,
+    boardTop,
+    boardBottom,
+    rimX: x,
+    rimY: boardBottom - boardH * 0.3,
+    rimRx,
+    rimRy,
+  };
+}
+
+// Floor spots stay put. Height is scaled so a ball at the rim meets the drawn hoop.
+export function presentPose(pose) {
+  const rim = poseAt(0, MARKS.basket * 0.3048, 3.05);
+  const layout = hoopLayout();
+  const floorY = pose.floorY ?? pose.y;
+  const lift = floorY - pose.y;
+  const rimLift = rim.floorY - rim.y;
+  const drawnLift = rim.floorY - layout.rimY;
+  const scale = rimLift > 0 ? drawnLift / rimLift : 1;
+  return { ...pose, y: floorY - lift * scale };
+}
 
 export function laneEdge(v) {
   const edge = span(v);

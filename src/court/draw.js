@@ -3,20 +3,17 @@ import {
   BOARD_FRAME,
   EDGE,
   FAR_Y,
-  HOOP,
   LANE,
   LANE_LINE,
   LINE,
   MARKS,
+  NEAR_Y,
   PLANK,
   RIM,
-  RIM_RX,
-  RIM_RY,
   WOOD,
   depthAt,
-  poseAt,
+  hoopLayout,
   projectFt,
-  pxPerMetre,
 } from "./geometry.js";
 
 const NS = "http://www.w3.org/2000/svg";
@@ -100,14 +97,31 @@ export function drawCourt(svg) {
   const clipShape = el("path");
   clipShape.setAttribute("d", floorD);
   clip.append(clipShape);
-  defs.append(clip);
+  const edgeFade = el("radialGradient");
+  edgeFade.id = "edge-fade";
+  edgeFade.setAttribute("gradientUnits", "userSpaceOnUse");
+  edgeFade.setAttribute("cx", "800");
+  edgeFade.setAttribute("cy", String(FAR_Y + 30));
+  edgeFade.setAttribute("r", "280");
+  for (const [offset, opacity] of [
+    ["0", "0.95"],
+    ["0.45", "0.35"],
+    ["1", "0"],
+  ]) {
+    const stop = el("stop");
+    stop.setAttribute("offset", offset);
+    stop.setAttribute("stop-color", EDGE);
+    stop.setAttribute("stop-opacity", opacity);
+    edgeFade.append(stop);
+  }
+  defs.append(clip, edgeFade);
   svg.append(defs);
 
   const band = el("path");
   band.setAttribute("d", floorD);
   band.setAttribute("fill", "none");
-  band.setAttribute("stroke", EDGE);
-  band.setAttribute("stroke-width", "16");
+  band.setAttribute("stroke", "url(#edge-fade)");
+  band.setAttribute("stroke-width", "14");
   svg.append(band);
 
   const floor = el("g");
@@ -187,83 +201,73 @@ export function drawCourt(svg) {
   markers.id = "markers";
   svg.append(markers);
 
-  const metre = 0.3048;
-  const boardDepth = (MARKS.basket - 1.25) * metre;
-  const boardTop = poseAt(0, boardDepth, 3.81);
-  const boardBot = poseAt(0, boardDepth, 2.74);
-  const rimPose = poseAt(0, MARKS.basket * metre, 3.05);
-  const boardW = 1.83 * pxPerMetre(1 - 4 / 47);
-  const boardH = boardBot.y - boardTop.y;
-  const boardX = HOOP.x - boardW / 2;
+  const hoop = hoopLayout();
+  const { x: hx, boardW, boardH, boardX, boardTop, boardBottom, rimX, rimY, rimRx, rimRy } = hoop;
 
-  const pole = el("line");
-  pole.setAttribute("x1", String(HOOP.x));
-  pole.setAttribute("y1", String(boardTop.y));
-  pole.setAttribute("x2", String(HOOP.x));
-  pole.setAttribute("y2", String(FAR_Y));
-  pole.setAttribute("stroke", BOARD_FRAME);
-  pole.setAttribute("stroke-width", "8");
-  svg.append(pole);
+  const arm = el("path");
+  arm.setAttribute(
+    "d",
+    `M${hx - 22} ${FAR_Y} L${hx - 7} ${boardBottom} L${hx + 7} ${boardBottom} L${hx + 22} ${FAR_Y} Z`,
+  );
+  arm.setAttribute("fill", BOARD_FRAME);
+  svg.append(arm);
 
   const board = el("rect");
   board.setAttribute("x", String(boardX));
-  board.setAttribute("y", String(boardTop.y));
+  board.setAttribute("y", String(boardTop));
   board.setAttribute("width", String(boardW));
   board.setAttribute("height", String(boardH));
   board.setAttribute("fill", BOARD_FACE);
   board.setAttribute("stroke", BOARD_FRAME);
-  board.setAttribute("stroke-width", "6");
+  board.setAttribute("stroke-width", "5");
   svg.append(board);
 
-  const squareW = boardW * 0.42;
-  const squareH = boardH * 0.38;
+  const squareW = boardW * 0.36;
+  const squareH = boardH * 0.32;
   const square = el("rect");
-  square.setAttribute("x", String(HOOP.x - squareW / 2));
-  square.setAttribute("y", String(boardTop.y + boardH * 0.46));
+  square.setAttribute("x", String(hx - squareW / 2));
+  square.setAttribute("y", String(boardTop + boardH * 0.5));
   square.setAttribute("width", String(squareW));
   square.setAttribute("height", String(squareH));
   square.setAttribute("fill", "none");
   square.setAttribute("stroke", BOARD_FRAME);
-  square.setAttribute("stroke-width", "2.5");
+  square.setAttribute("stroke-width", "2.2");
   svg.append(square);
 
   const hole = el("ellipse");
-  hole.setAttribute("cx", String(rimPose.x));
-  hole.setAttribute("cy", String(rimPose.y));
-  hole.setAttribute("rx", String(RIM_RX));
-  hole.setAttribute("ry", String(RIM_RY));
+  hole.setAttribute("cx", String(rimX));
+  hole.setAttribute("cy", String(rimY));
+  hole.setAttribute("rx", String(rimRx));
+  hole.setAttribute("ry", String(rimRy));
   hole.setAttribute("fill", "#1a140f");
   svg.append(hole);
 
   const backRim = el("path");
-  backRim.setAttribute(
-    "d",
-    `M${rimPose.x - RIM_RX} ${rimPose.y} A${RIM_RX} ${RIM_RY} 0 0 0 ${rimPose.x + RIM_RX} ${rimPose.y}`,
-  );
+  backRim.setAttribute("d", `M${rimX - rimRx} ${rimY} A${rimRx} ${rimRy} 0 0 0 ${rimX + rimRx} ${rimY}`);
   backRim.setAttribute("fill", "none");
   backRim.setAttribute("stroke", RIM);
-  backRim.setAttribute("stroke-width", String(Math.max(4, RIM_RX * 0.18)));
+  backRim.setAttribute("stroke-width", String(Math.max(3.5, rimRx * 0.18)));
   svg.append(backRim);
 
   const net = el("g");
   net.id = "net";
-  const netBottom = rimPose.y + RIM_RX * 1.35;
+  const netBottom = Math.min(FAR_Y + 22, rimY + rimRx * 1.7);
   for (let i = 0; i < 12; i += 1) {
     const t = i / 12;
     const ang = Math.PI * 2 * t;
-    const x1 = rimPose.x + Math.cos(ang) * RIM_RX * 0.92;
-    const y1 = rimPose.y + Math.sin(ang) * RIM_RY * 0.92;
-    const x2 = rimPose.x + Math.cos(ang + 0.7) * RIM_RX * 0.34;
-    const x3 = rimPose.x + Math.cos(ang - 0.55) * RIM_RX * 0.34;
+    const x1 = rimX + Math.cos(ang) * rimRx * 0.92;
+    const y1 = rimY + Math.sin(ang) * rimRy * 0.92;
+    const x2 = rimX + Math.cos(ang + 0.7) * rimRx * 0.34;
+    const x3 = rimX + Math.cos(ang - 0.55) * rimRx * 0.34;
     for (const xEnd of [x2, x3]) {
       const strand = el("path");
       strand.setAttribute(
         "d",
-        `M${x1.toFixed(1)} ${y1.toFixed(1)} Q${rimPose.x} ${((rimPose.y + netBottom) / 2).toFixed(1)} ${xEnd.toFixed(1)} ${netBottom.toFixed(1)}`,
+        `M${x1.toFixed(1)} ${y1.toFixed(1)} Q${rimX} ${((rimY + netBottom) / 2).toFixed(1)} ${xEnd.toFixed(1)} ${netBottom.toFixed(1)}`,
       );
       strand.setAttribute("fill", "none");
       strand.setAttribute("stroke", "#F4F4F2");
-      strand.setAttribute("stroke-width", "1.4");
+      strand.setAttribute("stroke-width", "1.3");
       strand.setAttribute("opacity", "0.9");
       net.append(strand);
     }
@@ -275,13 +279,10 @@ export function drawCourt(svg) {
   svg.append(balls);
 
   const frontRim = el("path");
-  frontRim.setAttribute(
-    "d",
-    `M${rimPose.x - RIM_RX} ${rimPose.y} A${RIM_RX} ${RIM_RY} 0 0 1 ${rimPose.x + RIM_RX} ${rimPose.y}`,
-  );
+  frontRim.setAttribute("d", `M${rimX - rimRx} ${rimY} A${rimRx} ${rimRy} 0 0 1 ${rimX + rimRx} ${rimY}`);
   frontRim.setAttribute("fill", "none");
   frontRim.setAttribute("stroke", RIM);
-  frontRim.setAttribute("stroke-width", String(Math.max(4.4, RIM_RX * 0.2)));
+  frontRim.setAttribute("stroke-width", String(Math.max(4, rimRx * 0.2)));
   svg.append(frontRim);
 
   return { balls, net, markers };

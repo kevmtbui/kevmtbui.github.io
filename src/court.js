@@ -1,5 +1,5 @@
 import gsap from "gsap";
-import { BALL, BALL_R, HOOP, VIEW_H, VIEW_W, VIEW_Y, depthAt, poseAt, MARKS } from "./court/geometry.js";
+import { BALL, BALL_R, VIEW_H, VIEW_W, VIEW_Y, depthAt, hoopLayout, presentPose } from "./court/geometry.js";
 import { drawCourt } from "./court/draw.js";
 import { createMarker } from "./court/markers.js";
 import { SETTLE, arcPosition, buildShots, formatShort, launchSchedule, missText, settlePosition } from "./court/shots.js";
@@ -11,28 +11,29 @@ function el(name) {
 }
 
 function place(ball, spin, shadow, pose) {
-  const squash = pose.squash || 1;
-  const scale = 0.36 + depthAt(pose.floorY ?? pose.y) * 0.62;
-  ball.setAttribute("transform", `translate(${pose.x} ${pose.y}) scale(${scale} ${scale * squash})`);
-  ball.setAttribute("opacity", String(pose.opacity ?? 1));
-  spin.setAttribute("transform", `rotate(${pose.rotation || 0})`);
-  const lift = Math.max(0, (pose.floorY ?? pose.y) - pose.y);
+  const shown = presentPose(pose);
+  const squash = shown.squash || 1;
+  const scale = 0.36 + depthAt(shown.floorY ?? shown.y) * 0.62;
+  ball.setAttribute("transform", `translate(${shown.x} ${shown.y}) scale(${scale} ${scale * squash})`);
+  ball.setAttribute("opacity", String(shown.opacity ?? 1));
+  spin.setAttribute("transform", `rotate(${shown.rotation || 0})`);
+  const lift = Math.max(0, (shown.floorY ?? shown.y) - shown.y);
   const shadowScale = scale * (1 - Math.min(lift, 140) / 220);
-  shadow.setAttribute("transform", `translate(${pose.shadowX ?? pose.x} ${pose.floorY ?? pose.y}) scale(${shadowScale})`);
-  shadow.setAttribute("opacity", String((pose.opacity ?? 1) * 0.35 * (1 - Math.min(lift, 160) / 220)));
+  shadow.setAttribute("transform", `translate(${shown.shadowX ?? shown.x} ${shown.floorY ?? shown.y}) scale(${shadowScale})`);
+  shadow.setAttribute("opacity", String((shown.opacity ?? 1) * 0.35 * (1 - Math.min(lift, 160) / 220)));
 }
 
 function fitCourt(svg) {
   svg.setAttribute("preserveAspectRatio", "xMidYMax meet");
 }
 
-export function mountCourt(layer, boardSlot, hud, payload) {
+export function mountCourt(layer, stats, payload) {
   const shots = buildShots(payload.shots || []);
   const makes = shots.filter((shot) => shot.made).length;
   const misses = shots.length - makes;
+  const weeksWithMakes = new Set(shots.filter((shot) => shot.made).map((shot) => shot.week));
   layer.replaceChildren();
-  boardSlot.replaceChildren();
-  hud.replaceChildren();
+  stats.replaceChildren();
 
   const svg = el("svg");
   svg.setAttribute("viewBox", `0 ${VIEW_Y} ${VIEW_W} ${VIEW_H}`);
@@ -52,56 +53,33 @@ export function mountCourt(layer, boardSlot, hud, payload) {
   const hero = document.getElementById("court");
   (hero || layer).append(tip);
 
-  const board = document.createElement("div");
-  board.className = "scoreboard";
   const tiles = {};
   for (const [key, label] of [
-    ["makes", "HOME"],
-    ["misses", "MISS"],
-    ["fg", "FG%"],
+    ["makes", "Commits"],
+    ["misses", "Missed weeks"],
+    ["active", "Active weeks"],
   ]) {
     const tile = document.createElement("div");
-    tile.className = "tile";
-    const name = document.createElement("span");
-    name.className = "tile-label";
-    name.textContent = label;
+    tile.className = "stat";
     const value = document.createElement("span");
-    value.className = "tile-value";
-    value.textContent = key === "fg" ? "—" : "0";
-    tile.append(name, value);
+    value.className = "stat-value";
+    value.textContent = "0";
+    const name = document.createElement("span");
+    name.className = "stat-label";
+    name.textContent = label;
+    tile.append(value, name);
     tiles[key] = value;
-    board.append(tile);
+    stats.append(tile);
   }
-
-  const key = document.createElement("p");
-  key.className = "shot-key";
-  key.textContent = "Make = a commit. Miss = a week with no commits.";
-
-  const actions = document.createElement("div");
-  actions.className = "court-actions";
-  const replay = document.createElement("button");
-  replay.type = "button";
-  replay.className = "text-btn";
-  replay.textContent = "Replay";
-  const skip = document.createElement("button");
-  skip.type = "button";
-  skip.className = "text-btn";
-  skip.textContent = "Skip";
-  actions.append(replay, skip);
-
-  const detail = document.createElement("div");
-  detail.className = "pbp is-empty";
-  detail.setAttribute("aria-live", "polite");
 
   const status = document.createElement("p");
   status.className = "sr-only";
   status.setAttribute("aria-live", "polite");
-
-  boardSlot.append(board);
-  hud.append(actions, key, detail, status);
+  stats.append(status);
 
   let shownMakes = 0;
   let shownMisses = 0;
+  const active = new Set();
   let token = 0;
   let timeline = null;
   let netTween = null;
@@ -110,11 +88,10 @@ export function mountCourt(layer, boardSlot, hud, payload) {
   const entries = [];
   const landed = [];
 
-  function paintBoard(nextMakes, nextMisses) {
-    const taken = nextMakes + nextMisses;
-    tiles.makes.textContent = String(nextMakes);
-    tiles.misses.textContent = String(nextMisses);
-    tiles.fg.textContent = taken ? ((nextMakes / taken) * 100).toFixed(1) : "—";
+  function paintStats() {
+    tiles.makes.textContent = String(shownMakes);
+    tiles.misses.textContent = String(shownMisses);
+    tiles.active.textContent = String(active.size);
   }
 
   function showTip(shot, group, on) {
@@ -138,49 +115,23 @@ export function mountCourt(layer, boardSlot, hud, payload) {
       tip.append(message, repo, when);
     }
     tip.hidden = false;
-    const stageBox = (document.getElementById("court") || layer).getBoundingClientRect();
+    const host = document.getElementById("court") || layer;
+    const hostBox = host.getBoundingClientRect();
     const box = group.getBoundingClientRect();
     const width = tip.offsetWidth;
-    let left = box.left - stageBox.left + box.width / 2 - width / 2;
-    left = Math.min(Math.max(8, left), stageBox.width - width - 8);
-    let top = box.top - stageBox.top - tip.offsetHeight - 8;
-    if (top < 8) top = box.bottom - stageBox.top + 8;
+    const height = tip.offsetHeight;
+    const margin = 8;
+    let left = box.left - hostBox.left + box.width / 2 - width / 2;
+    const minLeft = Math.max(margin, margin - hostBox.left);
+    const maxLeft = Math.min(hostBox.width - width - margin, window.innerWidth - margin - width - hostBox.left);
+    left = Math.min(Math.max(minLeft, left), Math.max(minLeft, maxLeft));
+    let top = box.top - hostBox.top - height - margin;
+    const minTop = Math.max(margin, margin - hostBox.top);
+    const maxTop = Math.min(hostBox.height - height - margin, window.innerHeight - margin - height - hostBox.top);
+    if (top < minTop) top = box.bottom - hostBox.top + margin;
+    top = Math.min(Math.max(minTop, top), Math.max(minTop, maxTop));
     tip.style.left = `${left}px`;
     tip.style.top = `${top}px`;
-  }
-
-  function showDetail(shot) {
-    detail.replaceChildren();
-    detail.classList.toggle("is-empty", !shot);
-    if (!shot) {
-      const empty = document.createElement("p");
-      empty.textContent = shots.length
-        ? "Select a marker to read the commit or the empty week."
-        : "This chart does not have any shots yet.";
-      detail.append(empty);
-      return;
-    }
-    if (!shot.made) {
-      const miss = document.createElement("p");
-      miss.textContent = missText(shot.week);
-      detail.append(miss);
-      return;
-    }
-    const message = document.createElement("p");
-    message.className = "pbp-message";
-    message.textContent = shot.message;
-    const repo = document.createElement(shot.url ? "a" : "p");
-    repo.className = "pbp-repo";
-    repo.textContent = shot.repo;
-    if (shot.url) {
-      repo.href = shot.url;
-      repo.target = "_blank";
-      repo.rel = "noopener";
-    }
-    const when = document.createElement("p");
-    when.className = "pbp-date";
-    when.textContent = formatShort(shot.date);
-    detail.append(message, repo, when);
   }
 
   function select(shot) {
@@ -189,7 +140,9 @@ export function mountCourt(layer, boardSlot, hud, payload) {
       entry.group.classList.toggle("is-selected", entry.shot.id === shot.id);
       entry.refresh();
     }
-    showDetail(shot);
+    status.textContent = shot.made
+      ? `${shot.message}. ${shot.repo}. ${formatShort(shot.date)}.`
+      : missText(shot.week);
   }
 
   function moveFocus(current, keyName) {
@@ -233,15 +186,18 @@ export function mountCourt(layer, boardSlot, hud, payload) {
     if (landed.some((item) => item.id === shot.id)) return;
     landed.push(shot);
     addMarker(shot);
-    if (shot.made) shownMakes += 1;
-    else shownMisses += 1;
-    paintBoard(shownMakes, shownMisses);
+    if (shot.made) {
+      shownMakes += 1;
+      active.add(shot.week);
+    } else shownMisses += 1;
+    paintStats();
     if (shot.made && !reduced) {
+      const hoop = hoopLayout();
       netTween?.kill();
       netTween = gsap.fromTo(
         court.net,
         { scaleY: 1 },
-        { scaleY: 1.2, duration: 0.08, yoyo: true, repeat: 3, svgOrigin: `${HOOP.x} ${poseAt(0, MARKS.basket * 0.3048, 3.05).y}` },
+        { scaleY: 1.2, duration: 0.08, yoyo: true, repeat: 3, svgOrigin: `${hoop.rimX} ${hoop.rimY}` },
       );
     }
   }
@@ -287,8 +243,8 @@ export function mountCourt(layer, boardSlot, hud, payload) {
     status.textContent = "";
     shownMakes = 0;
     shownMisses = 0;
-    paintBoard(0, 0);
-    showDetail(null);
+    active.clear();
+    paintStats();
     if (!shots.length) return;
 
     const times = launchSchedule(shots);
@@ -339,10 +295,11 @@ export function mountCourt(layer, boardSlot, hud, payload) {
     clearMarks();
     shownMakes = makes;
     shownMisses = misses;
-    paintBoard(makes, misses);
+    active.clear();
+    for (const week of weeksWithMakes) active.add(week);
+    paintStats();
     for (const shot of shots) addMarker(shot);
     landed.push(...shots);
-    showDetail(null);
     finishRun();
   }
 
@@ -353,17 +310,7 @@ export function mountCourt(layer, boardSlot, hud, payload) {
     else play();
   }
 
-  replay.addEventListener("click", () => {
-    started = true;
-    if (reduced || !shots.length) showEnd();
-    else play();
-  });
-  skip.addEventListener("click", () => {
-    started = true;
-    showEnd();
-  });
-  paintBoard(0, 0);
-  showDetail(null);
+  paintStats();
 
   const watch = new IntersectionObserver(
     (observed) => {
