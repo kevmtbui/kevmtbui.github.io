@@ -19,12 +19,17 @@ function hashId() {
 
 function updateSpy() {
   const line = (document.querySelector("#top")?.offsetHeight || 0) + 24;
+  const vh = window.innerHeight || 1;
   let next = SECTIONS[0];
   for (const id of SECTIONS) {
     const el = document.getElementById(id);
     if (!el) continue;
     if (el.getBoundingClientRect().top <= line) next = id;
   }
+  const contact = document.getElementById("contact");
+  const scrolled = window.pageYOffset || document.documentElement.scrollTop || 0;
+  const atBottom = scrolled + vh >= document.documentElement.scrollHeight - 2;
+  if (contact && (contact.getBoundingClientRect().top <= vh * 0.65 || atBottom)) next = "contact";
   setActiveSection(next, { hash: !pendingHash });
 }
 
@@ -83,15 +88,22 @@ function bindContactCard() {
   if (!section || !card) return;
   const tween = gsap.fromTo(
     card,
-    { opacity: 0, y: 24 },
+    { opacity: 0, y: 40 },
     {
       opacity: 1,
       y: 0,
       ease: "none",
       scrollTrigger: {
         trigger: section,
-        start: "top 90%",
-        end: "bottom bottom",
+        start: "top 95%",
+        end: () => {
+          const vh = window.innerHeight || 1;
+          const scroll = window.pageYOffset || document.documentElement.scrollTop || 0;
+          const top = section.getBoundingClientRect().top + scroll;
+          const atTop = top - vh * 0.45;
+          const atBottom = top + section.offsetHeight - vh;
+          return Math.min(atTop, atBottom);
+        },
         scrub: true,
         invalidateOnRefresh: true,
         onUpdate(self) {

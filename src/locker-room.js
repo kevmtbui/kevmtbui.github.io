@@ -186,10 +186,7 @@ export function mountLockers(section) {
   progress.append(document.createElement("span"));
 
   pin.append(heading, stage, readout, progress);
-  const gap = document.createElement("div");
-  gap.className = "locker-gap";
-  gap.setAttribute("aria-hidden", "true");
-  section.append(pin, gap);
+  section.append(pin);
 }
 
 function smoothstep(edge0, edge1, x) {
@@ -201,7 +198,8 @@ function smoothstep(edge0, edge1, x) {
 function bindWheel(section, scrollTo, lenis) {
   const pin = section.querySelector(".locker-pin");
   const drum = section.querySelector(".locker-drum");
-  const stage = drum || section.querySelector(".locker-stage");
+  const room = section.querySelector(".locker-stage");
+  const stage = drum || room;
   const readout = section.querySelector(".locker-readout");
   const bar = section.querySelector(".locker-progress span");
   const cone = section.querySelector(".overhead-cone");
@@ -334,6 +332,7 @@ function bindWheel(section, scrollTo, lenis) {
     let value = 0;
     let rise = 1;
     let light = null;
+    let exit = 0;
     if (y <= lead) {
       const along = lead > 0 ? y / lead : 1;
       value = 0;
@@ -341,6 +340,7 @@ function bindWheel(section, scrollTo, lenis) {
       light = smoothstep(0.35, 0, 1 - along);
     } else if (y >= lead + span) {
       value = max;
+      exit = lead > 0 ? Math.min(1, (y - lead - span) / lead) : 1;
     } else {
       value = span > 0 ? ((y - lead) / span) * max : 0;
     }
@@ -348,7 +348,23 @@ function bindWheel(section, scrollTo, lenis) {
     const offset = (1 - rise) * 4;
     const transform = offset > 0.001 ? `translate3d(0, ${offset.toFixed(3)}vh, 0)` : "";
     if (drum && drum.style.transform !== transform) drum.style.transform = transform;
+    if (room) {
+      if (exit > 0.001) {
+        const opacity = (1 - exit * 0.65).toFixed(3);
+        const shift = `translate3d(0, ${(-6 * exit).toFixed(3)}vh, 0)`;
+        if (room.style.opacity !== opacity) room.style.opacity = opacity;
+        if (room.style.transform !== shift) room.style.transform = shift;
+      } else if (room.style.opacity || room.style.transform) {
+        room.style.opacity = "";
+        room.style.transform = "";
+      }
+    }
     layout(value, light);
+    if (exit > 0.001) {
+      const lamp = 1 - smoothstep(0, 1, exit);
+      setCone(lamp);
+      setPool(lamp);
+    }
   }
 
   const trigger = ScrollTrigger.create({
@@ -495,6 +511,10 @@ function bindWheel(section, scrollTo, lenis) {
       locker.style.pointerEvents = "";
     });
     if (drum) drum.style.transform = "";
+    if (room) {
+      room.style.opacity = "";
+      room.style.transform = "";
+    }
     gsap.set(
       section.querySelectorAll(
         ".locker-screen, .led, .locker-shade, .project-name, .project-blurb, .depth, .project-link, .overhead-cone, .overhead-pool",

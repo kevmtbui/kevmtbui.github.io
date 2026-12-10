@@ -243,7 +243,7 @@ a { color: inherit; }
   background: #0b0b0c;
 }
 
-.locker-gap { height: 40vh; }
+html.has-motion .locker-section { background: transparent; }
 
 .court-gap {
   height: 30vh;
@@ -254,12 +254,11 @@ html.has-motion .court-layer { will-change: transform; }
 
 .contact-section {
   position: relative;
-  padding-top: 64px;
-  padding-bottom: 72px;
-  min-height: 60vh;
-  display: flex;
-  align-items: flex-end;
+  z-index: 0;
+  padding: 14vh 0 10vh;
 }
+
+html.has-motion .contact-section { margin-top: -40vh; }
 
 .contact-inner { position: relative; z-index: 1; }
 
@@ -755,6 +754,7 @@ html.has-motion .locker-pin {
   height: 100svh;
   overflow: hidden;
   padding-top: calc(var(--header-h) + 32px);
+  background: transparent;
 }
 
 html.has-motion .locker-stage {
