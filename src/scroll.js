@@ -29,7 +29,16 @@ function updateSpy() {
   const contact = document.getElementById("contact");
   const scrolled = window.pageYOffset || document.documentElement.scrollTop || 0;
   const atBottom = scrolled + vh >= document.documentElement.scrollHeight - 2;
-  if (contact && (contact.getBoundingClientRect().top <= vh * 0.65 || atBottom)) next = "contact";
+  const pinned = document.getElementById("lockers")?.dataset.wheel === "on";
+  if (pinned) {
+    // Contact overlaps the closet's last screen, and its card shows only in
+    // the final stretch of scroll, so it is active only there.
+    const nearEnd = scrolled + vh >= document.documentElement.scrollHeight - vh * 0.22;
+    if (next === "contact" && !nearEnd) next = "lockers";
+    if (nearEnd) next = "contact";
+  } else if (contact && (contact.getBoundingClientRect().top <= vh * 0.65 || atBottom)) {
+    next = "contact";
+  }
   setActiveSection(next, { hash: !pendingHash });
 }
 
@@ -87,12 +96,7 @@ function bindContactCard() {
   const card = section?.querySelector(".contact-inner");
   if (!section || !card) return;
 
-  const arrive = () => {
-    if (contactBounced) return;
-    contactBounced = true;
-    if (prefersReduced()) return;
-    bounceContactBall();
-  };
+  const roll = rollContactBall();
 
   const pinned = document.getElementById("lockers")?.dataset.wheel === "on";
   if (pinned) {
@@ -102,7 +106,7 @@ function bindContactCard() {
       const p = out <= 0.5 ? 0 : Math.min(1, (out - 0.5) / 0.5);
       setOpacity(p);
       setY((1 - p) * 40);
-      if (p >= 1) arrive();
+      roll(p);
     });
     return;
   }
@@ -120,29 +124,29 @@ function bindContactCard() {
         end: "top 50%",
         scrub: true,
         onUpdate(self) {
-          if (self.progress >= 1) arrive();
+          roll(self.progress);
         },
       },
     },
   );
 }
 
-let contactBounced = false;
-
-function bounceContactBall() {
+// The ball rolls in from the right as the card arrives, turning by the
+// distance it covers, and comes to rest beside the email.
+function rollContactBall() {
+  const wrap = document.querySelector(".contact-ball");
   const ball = document.querySelector(".contact-ball-svg");
-  const shadow = document.querySelector(".contact-ball-shadow");
-  if (!ball || !shadow) return;
-  const bounce = gsap.timeline();
-  bounce.to(ball, { y: -36, duration: 0.16, ease: "power2.out" });
-  bounce.to(shadow, { scaleX: 0.48, opacity: 0.16, duration: 0.16, ease: "power2.out" }, "<");
-  bounce.to(ball, { y: 0, duration: 0.18, ease: "power2.in" });
-  bounce.to(shadow, { scaleX: 1.28, opacity: 0.5, duration: 0.18, ease: "power2.in" }, "<");
-  bounce.to(ball, { y: -12, duration: 0.16, ease: "power2.out" });
-  bounce.to(shadow, { scaleX: 0.7, opacity: 0.24, duration: 0.16, ease: "power2.out" }, "<");
-  bounce.to(ball, { y: 0, duration: 0.16, ease: "power2.in" });
-  bounce.to(shadow, { scaleX: 1.12, opacity: 0.46, duration: 0.16, ease: "power2.in" }, "<");
-  bounce.to(shadow, { scaleX: 1, opacity: 0.42, duration: 0.06, ease: "power2.out" });
+  if (!wrap || !ball || prefersReduced()) return () => {};
+  const setX = gsap.quickSetter(wrap, "x", "px");
+  const setTurn = gsap.quickSetter(ball, "rotation", "deg");
+  return (p) => {
+    const eased = 1 - Math.pow(1 - Math.min(1, Math.max(0, p)), 3);
+    const travel = window.innerWidth * 0.45;
+    const x = (1 - eased) * travel;
+    const size = wrap.offsetWidth || 200;
+    setX(x);
+    setTurn(-(x / (Math.PI * size)) * 360);
+  };
 }
 
 function bindContactBall() {

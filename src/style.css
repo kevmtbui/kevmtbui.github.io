@@ -244,27 +244,37 @@ html.has-motion .court-layer { will-change: transform; }
 .contact-section {
   position: relative;
   z-index: 2;
-  padding: 10vh 0 8vh;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: var(--header-h) 0 0;
   background: transparent;
+  overflow-x: clip;
 }
 
-html.has-motion .contact-section { margin-top: -40vh; }
+/* The section covers the closet's last screen, so the card fades in
+   centred on screen as the lockers fade out, and the page ends there. */
+html.has-motion .contact-section {
+  margin-top: -100vh;
+  margin-top: -100svh;
+}
 
 .contact-inner { position: relative; z-index: 1; }
 
 .contact-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 32px;
+  justify-content: center;
+  gap: clamp(32px, 6vw, 96px);
 }
 
-.contact-copy { min-width: 0; flex: 1 1 auto; }
+.contact-copy { min-width: 0; flex: 0 1 auto; }
 
 .contact-ball {
   position: relative;
   flex: none;
-  width: clamp(120px, 16vw, 156px);
+  width: clamp(150px, 20vw, 260px);
   aspect-ratio: 1;
 }
 
@@ -285,8 +295,8 @@ html.has-motion .contact-section { margin-top: -40vh; }
   position: absolute;
   left: 12%;
   right: 12%;
-  bottom: -6px;
-  height: 14px;
+  bottom: -10px;
+  height: 18px;
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.45);
   transform-origin: center;
@@ -952,6 +962,16 @@ html.has-motion .locker-unit {
 }
 
 html.has-motion .locker-screen { opacity: 0.18; }
+
+@media (max-width: 759px) {
+  .contact-row {
+    flex-direction: column;
+    gap: 36px;
+    text-align: center;
+  }
+  .contact-ball { order: -1; width: 150px; }
+  .contact-links { justify-content: center; }
+}
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .contact-ball:hover .ball-spin { transform: rotate(48deg); }
