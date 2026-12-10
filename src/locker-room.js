@@ -13,171 +13,6 @@ function svgEl(name, attrs) {
   return node;
 }
 
-function jersey(number, player, id) {
-  const shapeId = `jersey-shape-${id}`;
-  const bodyId = `jersey-body-${id}`;
-  const arcId = `jersey-arc-${id}`;
-  const shadeId = `jersey-shade-${id}`;
-  const shadowId = `jersey-shadow-${id}`;
-  const label = String(player || "").toUpperCase();
-  const digits = String(number).length;
-  const fontSize = digits > 1 ? 68 : 104;
-  const numberY = digits > 1 ? 178 : 190;
-  const shape =
-    "M58 42 L78 42 Q100 66 122 42 L142 42 C144 78 162 94 176 102 L178 222 Q100 234 22 222 L24 102 C38 94 56 78 58 42 Z";
-
-  const svg = svgEl("svg", {
-    viewBox: "0 0 200 250",
-    class: "jersey",
-    "aria-hidden": "true",
-  });
-
-  const defs = svgEl("defs", {});
-  const clip = svgEl("clipPath", { id: bodyId });
-  clip.append(svgEl("path", { id: shapeId, d: shape }));
-  const arc = svgEl("path", { id: arcId, d: "M62 104 Q100 88 138 104", fill: "none" });
-  const grad = svgEl("linearGradient", { id: shadeId, x1: "0", y1: "0", x2: "0", y2: "1" });
-  grad.append(
-    svgEl("stop", { offset: "0%", "stop-color": "#ffffff", "stop-opacity": "0.1" }),
-    svgEl("stop", { offset: "46%", "stop-color": "#000000", "stop-opacity": "0" }),
-    svgEl("stop", { offset: "100%", "stop-color": "#000000", "stop-opacity": "0.12" }),
-  );
-  const shadowGrad = svgEl("radialGradient", { id: shadowId, cx: "50%", cy: "46%", r: "52%" });
-  shadowGrad.append(
-    svgEl("stop", { offset: "0%", "stop-color": "#1a0c08", "stop-opacity": "0.32" }),
-    svgEl("stop", { offset: "58%", "stop-color": "#1a0c08", "stop-opacity": "0.12" }),
-    svgEl("stop", { offset: "100%", "stop-color": "#1a0c08", "stop-opacity": "0" }),
-  );
-  defs.append(clip, arc, grad, shadowGrad);
-
-  const hanger = svgEl("path", {
-    d: "M100 8 a6 6 0 1 1 6 6 L100 16 L100 24 M100 24 L46 46 M100 24 L154 46",
-    fill: "none",
-    stroke: "#b7b7bc",
-    "stroke-width": "3",
-    "stroke-linecap": "round",
-    "stroke-linejoin": "round",
-  });
-  const shadow = svgEl("ellipse", {
-    cx: "112",
-    cy: "150",
-    rx: "76",
-    ry: "96",
-    fill: `url(#${shadowId})`,
-  });
-  const body = svgEl("use", { href: `#${shapeId}`, fill: "#CE1141" });
-
-  const panels = svgEl("g", { "clip-path": `url(#${bodyId})` });
-  panels.append(
-    svgEl("rect", { x: "18", y: "98", width: "16", height: "126", fill: "#9E1236" }),
-    svgEl("rect", { x: "32", y: "98", width: "2", height: "126", fill: "#F4F4F2" }),
-    svgEl("rect", { x: "166", y: "98", width: "16", height: "126", fill: "#9E1236" }),
-    svgEl("rect", { x: "166", y: "98", width: "2", height: "126", fill: "#F4F4F2" }),
-    svgEl("path", { d: "M20 206 Q100 220 180 206 L180 240 L20 240 Z", fill: "#8E0B2D" }),
-  );
-
-  const neck = svgEl("path", {
-    d: "M78 42 Q100 66 122 42",
-    fill: "none",
-    stroke: "#8E0B2D",
-    "stroke-width": "3.5",
-    "stroke-linecap": "round",
-  });
-  const neckLine = svgEl("path", {
-    d: "M80 46 Q100 68 120 46",
-    fill: "none",
-    stroke: "#F4F4F2",
-    "stroke-width": "1.4",
-  });
-  const armRight = svgEl("path", {
-    d: "M142 42 C144 78 162 94 176 102",
-    fill: "none",
-    stroke: "#8E0B2D",
-    "stroke-width": "3.5",
-    "stroke-linecap": "round",
-  });
-  const armLeft = svgEl("path", {
-    d: "M58 42 C56 78 38 94 24 102",
-    fill: "none",
-    stroke: "#8E0B2D",
-    "stroke-width": "3.5",
-    "stroke-linecap": "round",
-  });
-  const armRightLine = svgEl("path", {
-    d: "M138 46 C140 78 156 94 172 104",
-    fill: "none",
-    stroke: "#F4F4F2",
-    "stroke-width": "1.4",
-  });
-  const armLeftLine = svgEl("path", {
-    d: "M62 46 C60 78 44 94 28 104",
-    fill: "none",
-    stroke: "#F4F4F2",
-    "stroke-width": "1.4",
-  });
-
-  const shade = svgEl("rect", {
-    x: "0",
-    y: "36",
-    width: "200",
-    height: "210",
-    fill: `url(#${shadeId})`,
-    "clip-path": `url(#${bodyId})`,
-  });
-
-  const name = svgEl("text", {
-    fill: "#F4F4F2",
-    "font-family": "Barlow Condensed, Arial Narrow, sans-serif",
-    "font-weight": "800",
-    "font-size": label.length >= 7 ? "15" : "18",
-    "text-anchor": "middle",
-  });
-  const along = svgEl("textPath", {
-    href: `#${arcId}`,
-    startOffset: "50%",
-    "text-anchor": "middle",
-  });
-  along.textContent = label;
-  const arcLength = arc.getTotalLength();
-  if (label.length >= 7 && arcLength > 1) {
-    along.setAttribute("textLength", arcLength.toFixed(1));
-    along.setAttribute("lengthAdjust", "spacingAndGlyphs");
-  }
-  name.append(along);
-
-  const digitsText = svgEl("text", {
-    x: "100",
-    y: String(numberY),
-    "text-anchor": "middle",
-    "font-family": "Barlow Condensed, Arial Narrow, sans-serif",
-    "font-weight": "800",
-    "font-size": String(fontSize),
-    fill: "#F4F4F2",
-    stroke: "#1A0A0E",
-    "stroke-width": "3",
-    "paint-order": "stroke",
-  });
-  digitsText.textContent = number;
-
-  svg.append(
-    defs,
-    hanger,
-    shadow,
-    body,
-    panels,
-    neck,
-    neckLine,
-    armRight,
-    armLeft,
-    armRightLine,
-    armLeftLine,
-    shade,
-    name,
-    digitsText,
-  );
-  return svg;
-}
-
 function shoes() {
   const svg = svgEl("svg", { viewBox: "0 0 180 52", class: "shoes", "aria-hidden": "true" });
   function shoe(x) {
@@ -240,14 +75,6 @@ function depthChart(project) {
 function projectCopy(project) {
   const copy = document.createElement("div");
   copy.className = "locker-copy";
-  const shot = document.createElement("img");
-  shot.className = "project-shot";
-  shot.src = project.image;
-  shot.alt = "";
-  shot.width = 400;
-  shot.height = 300;
-  shot.loading = "lazy";
-  shot.decoding = "async";
   const name = document.createElement("h3");
   name.className = "project-name";
   name.textContent = project.name;
@@ -264,11 +91,11 @@ function projectCopy(project) {
   external.className = "sr-only";
   external.textContent = " Opens in a new tab.";
   repo.append(external);
-  copy.append(shot, name, blurb, depthChart(project), repo);
+  copy.append(name, blurb, depthChart(project), repo);
   return copy;
 }
 
-function cubby(project, index) {
+function cubby(project) {
   const box = document.createElement("span");
   box.className = "cubby";
 
@@ -280,18 +107,22 @@ function cubby(project, index) {
   led.className = "led";
   led.setAttribute("aria-hidden", "true");
 
-  const hang = document.createElement("span");
-  hang.className = "jersey-hang";
-  const rod = document.createElement("span");
-  rod.className = "rod";
-  rod.setAttribute("aria-hidden", "true");
-  hang.append(rod, jersey(project.number, project.player, index));
+  const screen = document.createElement("span");
+  screen.className = "locker-screen";
+  const img = document.createElement("img");
+  img.className = "locker-screen-img";
+  img.src = project.image;
+  img.alt = "";
+  img.width = 400;
+  img.height = 300;
+  img.decoding = "async";
+  screen.append(img);
 
   const shelf = document.createElement("span");
   shelf.className = "shoe-shelf";
   shelf.append(shoes());
 
-  box.append(top, led, hang, shelf);
+  box.append(top, led, screen, shelf);
   return box;
 }
 
@@ -312,10 +143,13 @@ function lockerCard(project, index) {
   header.className = "header-band";
   const plate = document.createElement("span");
   plate.className = "nameplate";
+  const number = document.createElement("span");
+  number.className = "nameplate-number";
+  number.textContent = project.number;
   const title = document.createElement("span");
   title.className = "nameplate-name";
   title.textContent = project.name;
-  plate.append(title);
+  plate.append(number, title);
   header.append(plate);
 
   const drawer = document.createElement("span");
@@ -329,7 +163,7 @@ function lockerCard(project, index) {
   shade.className = "locker-shade";
   shade.setAttribute("aria-hidden", "true");
 
-  button.append(fin("left"), header, cubby(project, index), drawer, fin("right"), shade);
+  button.append(fin("left"), header, cubby(project), drawer, fin("right"), shade);
   button.addEventListener("click", () => {
     const section = button.closest("#lockers");
     if (section?.dataset.wheel === "on") return;
@@ -407,7 +241,6 @@ function bindWheel(section, scrollTo, lenis) {
   });
   const lines = copies.map((copy) =>
     [
-      [".project-shot", 0.1],
       [".project-name", 0],
       [".project-blurb", 0.15],
       [".depth", 0.3],
@@ -424,8 +257,8 @@ function bindWheel(section, scrollTo, lenis) {
   const buttons = lockers.map((locker) => locker.querySelector(".locker-unit"));
   const faces = lockers.map((locker) => ({
     setShade: gsap.quickSetter(locker.querySelector(".locker-shade"), "opacity"),
-    setJersey: gsap.quickSetter(locker.querySelector(".jersey"), "opacity"),
-    setJerseyY: gsap.quickSetter(locker.querySelector(".jersey"), "y", "px"),
+    setScreen: gsap.quickSetter(locker.querySelector(".locker-screen"), "opacity"),
+    setScreenY: gsap.quickSetter(locker.querySelector(".locker-screen"), "y", "px"),
     setLed: gsap.quickSetter(locker.querySelector(".led"), "opacity"),
   }));
   const count = lockers.length;
@@ -503,8 +336,8 @@ function bindWheel(section, scrollTo, lenis) {
       const level = i === nearest ? lit : 0;
       const face = faces[i];
       face.setShade(0.82 * (1 - level));
-      face.setJersey(0.18 + 0.82 * level);
-      face.setJerseyY(-6 * level);
+      face.setScreen(0.18 + 0.82 * level);
+      face.setScreenY(-6 * level);
       face.setLed(0.15 + 0.85 * level);
     }
     setCone(lit);
@@ -689,7 +522,7 @@ function bindWheel(section, scrollTo, lenis) {
     if (drum) drum.style.transform = "";
     gsap.set(
       section.querySelectorAll(
-        ".jersey, .led, .locker-shade, .project-shot, .project-name, .project-blurb, .depth, .project-link, .overhead-cone, .overhead-pool",
+        ".locker-screen, .led, .locker-shade, .project-name, .project-blurb, .depth, .project-link, .overhead-cone, .overhead-pool",
       ),
       { clearProps: "opacity,transform" },
     );
@@ -703,11 +536,11 @@ function bindWheel(section, scrollTo, lenis) {
 }
 
 function showLit(section) {
-  gsap.set(section.querySelectorAll(".jersey"), { opacity: 1, y: 0 });
+  gsap.set(section.querySelectorAll(".locker-screen"), { opacity: 1, y: 0 });
   gsap.set(section.querySelectorAll(".led"), { opacity: 1 });
   gsap.set(section.querySelectorAll(".locker-shade"), { opacity: 0 });
   return () => {
-    gsap.set(section.querySelectorAll(".jersey, .led, .locker-shade"), { clearProps: "opacity,transform" });
+    gsap.set(section.querySelectorAll(".locker-screen, .led, .locker-shade"), { clearProps: "opacity,transform" });
   };
 }
 

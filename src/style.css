@@ -413,22 +413,32 @@ html.has-motion .led { opacity: 0.15; }
 
 .nameplate {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: center;
+  gap: 0.4em;
   width: calc(100% - 8px);
   min-height: 32px;
   padding: 4px 8px;
   background: #f4f4f2;
-}
-
-.nameplate-name {
-  margin: 0;
-  color: #0b0b0c;
   font-family: var(--display);
   font-weight: 800;
   font-size: clamp(15px, 1.35vw, 26px);
   line-height: 0.9;
   letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.nameplate-number {
+  color: #ce1141;
+  font-family: var(--display);
+  font-size: 0.8em;
+  font-weight: 800;
+}
+
+.nameplate-name {
+  margin: 0;
+  color: #0b0b0c;
+  font: inherit;
   text-align: center;
   text-transform: uppercase;
 }
@@ -465,35 +475,34 @@ html.has-motion .led { opacity: 0.15; }
   pointer-events: none;
 }
 
-.jersey-hang {
+.locker-screen {
   position: relative;
   z-index: 1;
-  display: flex;
-  flex: 1 1 auto;
-  justify-content: center;
-  align-items: flex-start;
-  min-height: 0;
-  padding: 8px 8% 4px;
-}
-
-.rod {
-  position: absolute;
-  z-index: 2;
-  top: 6px;
-  left: 16%;
-  right: 16%;
-  height: 3px;
-  background: #8d8d92;
-}
-
-.jersey {
   display: block;
-  width: 68%;
-  max-height: 90%;
-  height: auto;
-  margin-top: 6px;
-  overflow: visible;
+  flex: none;
+  width: 82%;
+  margin: 16px auto 0;
+  aspect-ratio: 4 / 3;
+  border: 6px solid #050506;
+  border-radius: 6px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  overflow: hidden;
   opacity: 1;
+}
+
+.locker-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), transparent 40%);
+  pointer-events: none;
+}
+
+.locker-screen-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .shoe-shelf {
@@ -530,33 +539,14 @@ html.has-motion .led { opacity: 0.15; }
 }
 
 .locker-copy {
-  display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  grid-template-rows: auto auto auto minmax(44px, 1fr);
-  gap: 20px;
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
   flex: none;
   width: 100%;
   margin-top: 10px;
   min-height: max(14rem, 150px);
 }
-
-.project-shot {
-  grid-column: 1;
-  grid-row: 1 / -1;
-  width: 200px;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  align-self: start;
-  border-radius: 4px;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
-  object-fit: cover;
-}
-
-.locker-copy .project-name { grid-column: 2; grid-row: 1; }
-.locker-copy .project-blurb { grid-column: 2; grid-row: 2; margin-top: 0; }
-.locker-copy .depth { grid-column: 2; grid-row: 3; margin-top: 0; }
-.locker-copy .project-link { grid-column: 2; grid-row: 4; align-self: end; }
 
 .project-name {
   margin: 0;
@@ -802,7 +792,6 @@ html.has-motion .locker-readout .locker-copy.is-on {
   pointer-events: auto;
 }
 
-html.has-motion .locker-readout .project-shot,
 html.has-motion .locker-readout .project-name,
 html.has-motion .locker-readout .project-blurb,
 html.has-motion .locker-readout .depth,
@@ -851,28 +840,13 @@ html.has-motion .locker-unit {
     margin-bottom: 12px;
   }
 
-  .locker-copy {
-    grid-template-columns: 96px minmax(0, 1fr);
-    grid-template-rows: auto auto auto minmax(44px, 1fr);
-    gap: 8px 12px;
-    min-height: max(14rem, 72px);
-  }
-
-  .project-shot {
-    grid-row: 1 / span 2;
-    width: 96px;
-  }
-
-  .locker-copy .depth,
-  .locker-copy .project-link { grid-column: 1 / -1; }
-  .locker-copy .depth { grid-row: 3; }
-  .locker-copy .project-link { grid-row: 4; }
+  .locker-copy { min-height: max(14rem, 72px); }
 
   html.has-motion .locker-readout .locker-copy { min-height: max(14rem, 72px); }
 
   .court-gap { height: 20vh; }
 
-  .nameplate-name { font-size: clamp(16px, 4.5vw, 24px); }
+  .nameplate { font-size: clamp(16px, 4.5vw, 24px); }
 }
 
 @media (max-width: 768px) {
@@ -926,7 +900,7 @@ html.has-motion .locker-unit {
   .nav-short { display: inline; }
 }
 
-html.has-motion .jersey { opacity: 0.18; }
+html.has-motion .locker-screen { opacity: 0.18; }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .contact-ball:hover .ball-spin { transform: rotate(48deg); }
@@ -999,7 +973,7 @@ html.has-motion .jersey { opacity: 0.18; }
     pointer-events: auto !important;
   }
 
-  .jersey {
+  .locker-screen {
     opacity: 1 !important;
     transform: none !important;
   }
