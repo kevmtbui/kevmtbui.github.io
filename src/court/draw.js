@@ -405,6 +405,11 @@ export function drawCourt(svg) {
   backRim.setAttribute("stroke", RIM);
   backRim.setAttribute("stroke-width", String(Math.max(3.5, rimRx * 0.18)));
   rimBack.append(backRim);
+  svg.append(rimBack);
+
+  const ballsHoop = el("g");
+  ballsHoop.id = "balls-hoop";
+  svg.append(ballsHoop);
 
   const net = el("g");
   net.id = "net";
@@ -417,8 +422,7 @@ export function drawCourt(svg) {
   strings.setAttribute("stroke-linecap", "round");
   strings.setAttribute("opacity", "0.85");
   net.append(strings);
-  rimBack.append(net);
-  svg.append(rimBack);
+  svg.append(net);
 
   const balls = el("g");
   balls.id = "balls";
@@ -434,5 +438,5 @@ export function drawCourt(svg) {
   rimFront.append(frontRim);
   svg.append(rimFront);
 
-  return { balls, net, markers, board, rimBack, rimFront, rimX, rimY };
+  return { balls, ballsHoop, net, markers, board, rimBack, rimFront, rimX, rimY };
 }

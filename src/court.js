@@ -15,6 +15,10 @@ const LIFE = FLIGHT + BOUNCE + REST + FADE;
 const CAP = 36;
 const POOL = 40;
 const KEEP = 8;
+const RIM_H = 3.05;
+const FT = 0.3048;
+const NET_TOP = RIM_H + 0.6 * FT;
+const NET_BOTTOM = RIM_H - 1.8 * FT;
 
 const power1In = gsap.parseEase("power1.in");
 
@@ -273,7 +277,23 @@ export function mountCourt(layer, stats, payload) {
     ball.style.removeProperty("opacity");
     shadow.style.removeProperty("opacity");
     if (nodeOwner[entry.nodeIndex] === entry.index) nodeOwner[entry.nodeIndex] = -1;
+    if (entry.inHoop) {
+      court.balls.append(ball);
+      entry.inHoop = false;
+    }
     active.delete(entry.shot.id);
+  }
+
+  function setInHoop(entry, inHoop) {
+    if (entry.inHoop === inHoop) return;
+    entry.inHoop = inHoop;
+    (inHoop ? court.ballsHoop : court.balls).append(entry.node.ball);
+  }
+
+  function throughNet(shot, pose) {
+    if (!shot.made) return false;
+    const height = pose?.height;
+    return height > 0 && height <= NET_TOP && height >= NET_BOTTOM;
   }
 
   function releaseAll() {
@@ -292,7 +312,7 @@ export function mountCourt(layer, stats, payload) {
     if (nodeOwner[sched.node] !== -1) return null;
     const node = pool[sched.node];
     nodeOwner[sched.node] = index;
-    const entry = { shot, index, node, nodeIndex: sched.node, start, held: false };
+    const entry = { shot, index, node, nodeIndex: sched.node, start, held: false, inHoop: false };
     active.set(shot.id, entry);
     return entry;
   }
@@ -425,13 +445,16 @@ export function mountCourt(layer, stats, payload) {
       const nodes = entry.node;
       if (age < FLIGHT) {
         entry.held = false;
-        place(nodes.ball, nodes.spin, nodes.shadow, arcPosition(shot, age / FLIGHT));
+        const pose = arcPosition(shot, age / FLIGHT);
+        place(nodes.ball, nodes.spin, nodes.shadow, pose);
+        setInHoop(entry, throughNet(shot, pose));
       } else if (age < FLIGHT + BOUNCE) {
         entry.held = false;
         const settle = (age - FLIGHT) / BOUNCE;
         const pose = settlePosition(shot, settle);
         pose.opacity = 1;
         place(nodes.ball, nodes.spin, nodes.shadow, pose);
+        setInHoop(entry, throughNet(shot, pose));
         const wobble = settle < 0.16 ? Math.sin((settle / 0.16) * Math.PI * 5) * (1 - settle / 0.16) : 0;
         if (shot.plan.shake === "rim" && Math.abs(wobble) >= Math.abs(rimW)) {
           rimW = wobble;
@@ -444,6 +467,7 @@ export function mountCourt(layer, stats, payload) {
         if (!entry.held) {
           place(nodes.ball, nodes.spin, nodes.shadow, poseAtRest(shot, 1));
           entry.held = true;
+          setInHoop(entry, false);
         }
         if (fading) {
           const opacity = Math.max(0, 1 - (t - sched.fadeAt) / FADE);
@@ -480,6 +504,7 @@ export function mountCourt(layer, stats, payload) {
         if (!entry || entry.held) continue;
         place(entry.node.ball, entry.node.spin, entry.node.shadow, poseAtRest(shot, 1));
         entry.held = true;
+        setInHoop(entry, false);
       }
     }
 
