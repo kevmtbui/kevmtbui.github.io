@@ -7,7 +7,7 @@ import { prefersReduced } from "./motion.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const SECTIONS = ["court", "lockers", "skills", "contact"];
+const SECTIONS = ["court", "lockers", "contact"];
 
 function updateSpy() {
   const line = (document.querySelector("#top")?.offsetHeight || 0) + 24;

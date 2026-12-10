@@ -54,11 +54,9 @@ export function mountCourt(layer, stats, payload) {
 
   const commitCount = Array.isArray(payload.shots) ? payload.shots.length : 0;
   const repoCount = Number.isFinite(payload.repoCount) ? payload.repoCount : 0;
-  const languageCount = Array.isArray(payload.languages) ? payload.languages.length : 0;
   for (const [label, value] of [
     ["Commits", commitCount],
     ["Repos", repoCount],
-    ["Languages", languageCount],
   ]) {
     const tile = document.createElement("div");
     tile.className = "stat";

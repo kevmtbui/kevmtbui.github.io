@@ -3,7 +3,6 @@ import { profile } from "./data.js";
 const LINKS = [
   ["court", "Court", "Court", "#court"],
   ["lockers", "Locker room", "Lockers", "#lockers"],
-  ["skills", "Skills", "Skills", "#skills"],
   ["contact", "Contact", "Contact", "#contact"],
 ];
 

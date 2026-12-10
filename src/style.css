@@ -221,11 +221,9 @@ a { color: inherit; }
 .marker { cursor: pointer; }
 
 #lockers,
-#skills,
 #contact { scroll-margin-top: var(--header-h); }
 
 .section-head,
-.skills,
 .contact-inner {
   width: min(var(--page), calc(100% - var(--pad) * 2));
   margin-left: auto;
@@ -247,11 +245,6 @@ a { color: inherit; }
   padding-top: calc(var(--header-h) + 28px);
   padding-bottom: 0;
   background: var(--black);
-}
-
-.skills-section {
-  padding-top: 64px;
-  padding-bottom: 64px;
 }
 
 .contact-section {
@@ -438,72 +431,6 @@ a { color: inherit; }
   border-top: 2px solid var(--red);
 }
 
-.skills {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: 32px;
-  row-gap: 36px;
-  margin-top: 4px;
-  align-items: start;
-}
-
-.skills-starters,
-.skills-role,
-.skills-bench {
-  grid-column: span 4;
-  min-width: 0;
-  text-align: left;
-}
-
-.skill-group h3 {
-  margin: 0;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--red);
-  color: var(--ink);
-  font-family: var(--display);
-  font-size: 22px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0.03em;
-}
-
-.skill-group ul {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  margin: 18px 0 0;
-  padding: 0;
-}
-
-.skill-group li { margin: 0; }
-
-.skill-name {
-  display: block;
-  font-family: var(--display);
-  font-weight: 600;
-  line-height: 0.9;
-  text-align: left;
-}
-
-.skills-starters .skill-name { font-size: clamp(40px, 3.2vw, 48px); }
-.skills-role .skill-name { font-size: clamp(26px, 1.8vw, 28px); }
-.skills-bench .skill-name { font-size: 20px; }
-
-.skill-used {
-  display: block;
-  margin-top: 4px;
-  color: var(--silver);
-  font-size: 14px;
-  line-height: 1.35;
-  text-align: left;
-}
-
-.skills-role .skill-used {
-  white-space: nowrap;
-  overflow: hidden;
-}
-
 .contact-title {
   margin: 0;
   font-family: var(--display);
@@ -599,12 +526,6 @@ a { color: inherit; }
   .hero-title { font-size: clamp(72px, 21vw, 120px); }
 
   .hero-stats { gap: 4px 20px; }
-
-  .skills { grid-template-columns: 1fr; gap: 28px; }
-
-  .skills-starters,
-  .skills-role,
-  .skills-bench { grid-column: 1 / -1; }
 }
 
 @media (max-width: 640px) {

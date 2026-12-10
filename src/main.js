@@ -3,7 +3,6 @@ import { mountCourt } from "./court.js";
 import { profile } from "./data.js";
 import { mountLockers } from "./locker-room.js";
 import { prefersReduced } from "./motion.js";
-import { mountRoster } from "./roster.js";
 import { initScroll, refreshScroll } from "./scroll.js";
 
 if (!prefersReduced()) document.documentElement.classList.add("has-motion");
@@ -32,7 +31,6 @@ copy.append(title, meta);
 court.append(stage, copy);
 
 mountLockers(document.getElementById("lockers"));
-mountRoster(document.getElementById("skills"));
 mountContact(document.getElementById("contact"));
 
 initScroll();

@@ -1,8 +1,8 @@
 # Kevin Bui
 
-A basketball scouting report on one page. Scrolling walks through the night: the court, the locker room, the roster, then contact.
+A basketball scouting report on one page. Scrolling walks through the night: the court, the locker room, then contact.
 
-The court plays one make for each commit. A miss is one calendar month with no commits, from the month of the first commit through the current month. Projects are lockers. Skills are the roster.
+The court plays one make for each commit. A miss is one calendar month with no commits, from the month of the first commit through the current month. Projects are lockers.
 
 ## Run it locally
 
@@ -19,7 +19,6 @@ Edit [`src/data.js`](src/data.js).
 
 - `profile` is the name and the contact links.
 - `projects` is the locker room. `player` is the last name on the jersey.
-- `skills` is the roster. Each row can name where that skill shows up.
 
 ## Refresh the shots
 
