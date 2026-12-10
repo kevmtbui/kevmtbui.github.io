@@ -2,55 +2,133 @@ import { projects } from "./data.js";
 
 const NS = "http://www.w3.org/2000/svg";
 
-function jersey(number) {
-  const svg = document.createElementNS(NS, "svg");
-  svg.setAttribute("viewBox", "0 0 140 168");
-  svg.setAttribute("class", "jersey");
-  svg.setAttribute("aria-hidden", "true");
+function svgEl(name, attrs) {
+  const node = document.createElementNS(NS, name);
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+  return node;
+}
 
-  const hanger = document.createElementNS(NS, "path");
-  hanger.setAttribute("d", "M70 8 v14 M52 22 h36 M48 22 c10 12 34 12 44 0");
-  hanger.setAttribute("fill", "none");
-  hanger.setAttribute("stroke", "var(--silver)");
-  hanger.setAttribute("stroke-width", "3");
-  hanger.setAttribute("stroke-linecap", "square");
+function jersey(number, id) {
+  const shapeId = `jersey-shape-${id}`;
+  const bodyId = `jersey-body-${id}`;
+  const digits = String(number).length;
+  const fontSize = digits > 1 ? 68 : 104;
+  const numberY = digits > 1 ? 178 : 190;
 
-  const shirt = document.createElementNS(NS, "path");
-  shirt.setAttribute(
-    "d",
-    "M38 46 L22 68 L40 78 L48 62 L48 150 L92 150 L92 62 L100 78 L118 68 L102 46 Q70 62 38 46 Z",
+  const svg = svgEl("svg", {
+    viewBox: "0 0 200 250",
+    class: "jersey",
+    "aria-hidden": "true",
+  });
+
+  const defs = svgEl("defs", {});
+  const clip = svgEl("clipPath", { id: bodyId });
+  clip.append(
+    svgEl("path", {
+      id: shapeId,
+      d: "M58 42 L78 42 Q100 66 122 42 L142 42 C144 78 162 94 176 102 L178 222 Q100 234 22 222 L24 102 C38 94 56 78 58 42 Z",
+    }),
   );
-  shirt.setAttribute("fill", "var(--red)");
+  defs.append(clip);
 
-  const leftWhite = document.createElementNS(NS, "path");
-  leftWhite.setAttribute("d", "M48 74 L51 72 L51 150 L48 150 Z");
-  leftWhite.setAttribute("fill", "var(--ink)");
-  const leftBlack = document.createElementNS(NS, "path");
-  leftBlack.setAttribute("d", "M51 72 L55 70 L55 150 L51 150 Z");
-  leftBlack.setAttribute("fill", "var(--black)");
+  const hanger = svgEl("path", {
+    d: "M100 6 a6 6 0 1 1 6 6 L100 14 L100 22 M100 22 L44 46 M100 22 L156 46",
+    fill: "none",
+    stroke: "var(--silver)",
+    "stroke-width": "3",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+  });
 
-  const rightBlack = document.createElementNS(NS, "path");
-  rightBlack.setAttribute("d", "M85 70 L89 72 L89 150 L85 150 Z");
-  rightBlack.setAttribute("fill", "var(--black)");
-  const rightWhite = document.createElementNS(NS, "path");
-  rightWhite.setAttribute("d", "M89 72 L92 74 L92 150 L89 150 Z");
-  rightWhite.setAttribute("fill", "var(--ink)");
+  const body = svgEl("use", { href: `#${shapeId}`, fill: "var(--red)" });
 
-  const collar = document.createElementNS(NS, "path");
-  collar.setAttribute("d", "M56 48 Q70 64 84 48 L78 58 Q70 68 62 58 Z");
-  collar.setAttribute("fill", "var(--black)");
+  const trim = svgEl("g", { "clip-path": `url(#${bodyId})` });
+  trim.append(
+    svgEl("rect", { x: "14", y: "90", width: "22", height: "150", fill: "var(--black)" }),
+    svgEl("rect", { x: "34", y: "90", width: "3", height: "150", fill: "var(--ink)" }),
+    svgEl("rect", { x: "164", y: "90", width: "22", height: "150", fill: "var(--black)" }),
+    svgEl("rect", { x: "163", y: "90", width: "3", height: "150", fill: "var(--ink)" }),
+    svgEl("path", {
+      d: "M70 120 Q76 170 66 226",
+      stroke: "#000",
+      "stroke-opacity": ".12",
+      "stroke-width": "6",
+      fill: "none",
+    }),
+    svgEl("path", {
+      d: "M134 130 Q128 180 138 226",
+      stroke: "#000",
+      "stroke-opacity": ".12",
+      "stroke-width": "6",
+      fill: "none",
+    }),
+    svgEl("path", { d: "M20 214 Q100 226 180 214 L180 246 L20 246 Z", fill: "var(--black)" }),
+  );
 
-  const label = document.createElementNS(NS, "text");
-  label.setAttribute("x", "70");
-  label.setAttribute("y", "118");
-  label.setAttribute("text-anchor", "middle");
-  label.setAttribute("fill", "var(--ink)");
-  label.setAttribute("font-family", "Barlow Condensed, Arial Narrow, sans-serif");
-  label.setAttribute("font-size", "42");
-  label.setAttribute("font-weight", "600");
-  label.textContent = number;
+  const neck = svgEl("path", {
+    d: "M78 42 Q100 66 122 42",
+    fill: "none",
+    stroke: "var(--black)",
+    "stroke-width": "7",
+  });
+  const neckLine = svgEl("path", {
+    d: "M78 46 Q100 70 122 46",
+    fill: "none",
+    stroke: "var(--ink)",
+    "stroke-width": "2",
+  });
+  const armRight = svgEl("path", {
+    d: "M142 42 C144 78 162 94 176 102",
+    fill: "none",
+    stroke: "var(--black)",
+    "stroke-width": "7",
+  });
+  const armLeft = svgEl("path", {
+    d: "M58 42 C56 78 38 94 24 102",
+    fill: "none",
+    stroke: "var(--black)",
+    "stroke-width": "7",
+  });
+  const armRightLine = svgEl("path", {
+    d: "M138 44 C140 78 158 96 174 106",
+    fill: "none",
+    stroke: "var(--ink)",
+    "stroke-width": "2",
+  });
+  const armLeftLine = svgEl("path", {
+    d: "M62 44 C60 78 42 96 26 106",
+    fill: "none",
+    stroke: "var(--ink)",
+    "stroke-width": "2",
+  });
 
-  svg.append(hanger, shirt, leftWhite, leftBlack, rightBlack, rightWhite, collar, label);
+  const name = svgEl("text", {
+    x: "100",
+    y: "96",
+    "text-anchor": "middle",
+    "font-family": "Barlow Condensed, Arial Narrow, sans-serif",
+    "font-weight": "800",
+    "font-size": "22",
+    "letter-spacing": "3",
+    fill: "var(--ink)",
+  });
+  name.textContent = "BUI";
+
+  const digitsText = svgEl("text", {
+    x: "100",
+    y: String(numberY),
+    "text-anchor": "middle",
+    "font-family": "Barlow Condensed, Arial Narrow, sans-serif",
+    "font-weight": "800",
+    "font-size": String(fontSize),
+    fill: "var(--ink)",
+    stroke: "var(--black)",
+    "stroke-width": digits > 1 ? "4" : "6",
+    "paint-order": "stroke",
+  });
+  digitsText.textContent = number;
+
+  svg.append(defs, hanger, body, trim, neck, neckLine, armRight, armLeft, armRightLine, armLeftLine, name, digitsText);
   return svg;
 }
 
@@ -71,9 +149,9 @@ export function mountLockers(section) {
   const row = document.createElement("div");
   row.className = "locker-row";
 
-  for (const project of projects) {
+  projects.forEach((project, index) => {
     const stall = document.createElement("a");
-    stall.className = "stall";
+    stall.className = "stall is-lit";
     stall.href = project.repo;
     stall.target = "_blank";
     stall.rel = "noopener";
@@ -84,38 +162,46 @@ export function mountLockers(section) {
 
     const plate = document.createElement("span");
     plate.className = "nameplate";
-    const number = document.createElement("span");
-    number.className = "nameplate-num";
-    number.textContent = project.number;
     const name = document.createElement("span");
     name.className = "nameplate-name";
     name.textContent = project.name;
-    plate.append(number, name);
+    plate.append(name);
+
+    const player = document.createElement("span");
+    player.className = "player-line";
+    player.textContent = `${project.player}'s ${project.number}`;
 
     const interior = document.createElement("span");
     interior.className = "stall-interior";
-    const shelf = document.createElement("span");
-    shelf.className = "shelf";
-    shelf.setAttribute("aria-hidden", "true");
-    interior.append(shelf, jersey(project.number));
+    interior.append(jersey(project.number, index));
 
-    const blurb = document.createElement("span");
-    blurb.className = "stall-blurb";
-    blurb.textContent = project.blurb;
+    const card = document.createElement("span");
+    card.className = "name-card";
+    card.textContent = project.blurb;
 
     const external = document.createElement("span");
     external.className = "sr-only";
     external.textContent = " Opens in a new tab.";
 
-    stall.append(light, plate, interior, blurb, external);
+    stall.append(light, plate, player, interior, card, external);
     row.append(stall);
-  }
+  });
 
   scroller.append(row);
 
   const bench = document.createElement("div");
   bench.className = "bench";
   bench.setAttribute("aria-hidden", "true");
+  const top = document.createElement("span");
+  top.className = "bench-top";
+  const front = document.createElement("span");
+  front.className = "bench-front";
+  const legLeft = document.createElement("span");
+  legLeft.className = "bench-leg bench-leg-left";
+  const legRight = document.createElement("span");
+  legRight.className = "bench-leg bench-leg-right";
+  bench.append(top, front, legLeft, legRight);
+
   const carpet = document.createElement("div");
   carpet.className = "carpet";
   carpet.setAttribute("aria-hidden", "true");

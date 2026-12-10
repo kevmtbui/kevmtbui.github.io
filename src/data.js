@@ -13,36 +13,48 @@ export const profile = {
 
 export const projects = [
   {
-    number: "1",
+    number: "4",
+    player: "Scottie Barnes",
     name: "NBA Projection Engine",
     blurb:
       "A daily Python pipeline that simulates each night's NBA games 10,000 times to project player minutes and box scores.",
     repo: "https://github.com/kevmtbui/nba-projection-model",
   },
   {
-    number: "2",
+    number: "7",
+    player: "Kyle Lowry",
     name: "MockMate",
     blurb: "A mock-interview app that reads your resume, asks tailored questions out loud, and grades your answers.",
     repo: "https://github.com/kevmtbui/MockMate",
   },
   {
-    number: "3",
+    number: "10",
+    player: "DeMar DeRozan",
     name: "GrowFolio",
     blurb:
       "A Chrome extension, built at a hackathon, that ranks a few stocks a day with an LSTM and explains each pick with Gemini.",
     repo: "https://github.com/kevmtbui/Growfolio",
   },
   {
-    number: "4",
+    number: "2",
+    player: "Kawhi Leonard",
     name: "DeProductify",
     blurb: "A hackathon app that watches your screen and disguises how hard you're working.",
     repo: "https://github.com/kevmtbui/DeProductify",
   },
   {
-    number: "5",
+    number: "15",
+    player: "Vince Carter",
     name: "Portable Pi Photobooth",
     blurb: "A Raspberry Pi photobooth that shoots a four-photo strip and prints it on a thermal printer.",
     repo: "https://github.com/kevmtbui/portable-pi-photobooth",
+  },
+  {
+    number: "9",
+    player: "RJ Barrett",
+    name: "Pixel Runner",
+    blurb: "A 2D platformer in Unity with enemies, spike traps, coins, ladders, and multiple levels.",
+    repo: "https://github.com/kevmtbui/Pixel-Runner",
   },
 ];
 
