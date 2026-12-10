@@ -9,7 +9,7 @@ function el(name) {
 }
 
 export function markerLabel(shot) {
-  if (!shot.made) return missText(shot.week);
+  if (!shot.made) return missText(shot.month);
   return `${shot.message}, ${shot.repo}, ${formatShort(shot.date)}`;
 }
 

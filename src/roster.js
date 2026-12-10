@@ -1,5 +1,18 @@
 import { skills } from "./data.js";
 
+const GROUP_CLASS = {
+  starters: "skills-starters",
+  roles: "skills-role",
+  bench: "skills-bench",
+};
+
+function fitRoleLines() {
+  for (const used of document.querySelectorAll(".skills-role .skill-used")) {
+    used.hidden = false;
+    used.hidden = used.scrollWidth > used.clientWidth + 1;
+  }
+}
+
 export function mountRoster(section) {
   section.className = "skills-section";
 
@@ -16,7 +29,7 @@ export function mountRoster(section) {
 
   for (const group of skills) {
     const block = document.createElement("section");
-    block.className = `skill-group ${group.tier}`;
+    block.className = `skill-group ${GROUP_CLASS[group.tier] || "skills-bench"}`;
     const title = document.createElement("h3");
     title.textContent = group.label;
     const list = document.createElement("ul");
@@ -40,4 +53,7 @@ export function mountRoster(section) {
   }
 
   section.append(head, sheet);
+  requestAnimationFrame(fitRoleLines);
+  document.fonts?.ready.then(fitRoleLines);
+  window.addEventListener("resize", fitRoleLines);
 }

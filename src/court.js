@@ -31,7 +31,6 @@ export function mountCourt(layer, stats, payload) {
   const shots = buildShots(payload.shots || []);
   const makes = shots.filter((shot) => shot.made).length;
   const misses = shots.length - makes;
-  const weeksWithMakes = new Set(shots.filter((shot) => shot.made).map((shot) => shot.week));
   layer.replaceChildren();
   stats.replaceChildren();
 
@@ -39,7 +38,7 @@ export function mountCourt(layer, stats, payload) {
   svg.setAttribute("viewBox", `0 ${VIEW_Y} ${VIEW_W} ${VIEW_H}`);
   svg.setAttribute("class", "court-svg");
   svg.setAttribute("role", "group");
-  svg.setAttribute("aria-label", "Shot chart. One make for each commit, and one miss for each week with no commits.");
+  svg.setAttribute("aria-label", "Shot chart");
   const onFit = () => fitCourt(svg);
   window.addEventListener("resize", onFit);
   const court = drawCourt(svg);
@@ -53,22 +52,23 @@ export function mountCourt(layer, stats, payload) {
   const hero = document.getElementById("court");
   (hero || layer).append(tip);
 
-  const tiles = {};
-  for (const [key, label] of [
-    ["makes", "Commits"],
-    ["misses", "Missed weeks"],
-    ["active", "Active weeks"],
+  const commitCount = Array.isArray(payload.shots) ? payload.shots.length : 0;
+  const repoCount = Number.isFinite(payload.repoCount) ? payload.repoCount : 0;
+  const languageCount = Array.isArray(payload.languages) ? payload.languages.length : 0;
+  for (const [label, value] of [
+    ["Commits", commitCount],
+    ["Repos", repoCount],
+    ["Languages", languageCount],
   ]) {
     const tile = document.createElement("div");
     tile.className = "stat";
-    const value = document.createElement("span");
-    value.className = "stat-value";
-    value.textContent = "0";
+    const number = document.createElement("span");
+    number.className = "stat-value";
+    number.textContent = String(value);
     const name = document.createElement("span");
     name.className = "stat-label";
     name.textContent = label;
-    tile.append(value, name);
-    tiles[key] = value;
+    tile.append(number, name);
     stats.append(tile);
   }
 
@@ -77,9 +77,6 @@ export function mountCourt(layer, stats, payload) {
   status.setAttribute("aria-live", "polite");
   stats.append(status);
 
-  let shownMakes = 0;
-  let shownMisses = 0;
-  const active = new Set();
   let token = 0;
   let timeline = null;
   let netTween = null;
@@ -87,12 +84,6 @@ export function mountCourt(layer, stats, payload) {
   let selected = null;
   const entries = [];
   const landed = [];
-
-  function paintStats() {
-    tiles.makes.textContent = String(shownMakes);
-    tiles.misses.textContent = String(shownMisses);
-    tiles.active.textContent = String(active.size);
-  }
 
   function showTip(shot, group, on) {
     if (!on) {
@@ -102,7 +93,7 @@ export function mountCourt(layer, stats, payload) {
     tip.replaceChildren();
     if (!shot.made) {
       const line = document.createElement("p");
-      line.textContent = missText(shot.week);
+      line.textContent = missText(shot.month);
       tip.append(line);
     } else {
       const message = document.createElement("p");
@@ -142,7 +133,7 @@ export function mountCourt(layer, stats, payload) {
     }
     status.textContent = shot.made
       ? `${shot.message}. ${shot.repo}. ${formatShort(shot.date)}.`
-      : missText(shot.week);
+      : missText(shot.month);
   }
 
   function moveFocus(current, keyName) {
@@ -186,11 +177,6 @@ export function mountCourt(layer, stats, payload) {
     if (landed.some((item) => item.id === shot.id)) return;
     landed.push(shot);
     addMarker(shot);
-    if (shot.made) {
-      shownMakes += 1;
-      active.add(shot.week);
-    } else shownMisses += 1;
-    paintStats();
     if (shot.made && !reduced) {
       const hoop = hoopLayout();
       netTween?.kill();
@@ -241,10 +227,6 @@ export function mountCourt(layer, stats, payload) {
     court.balls.replaceChildren();
     clearMarks();
     status.textContent = "";
-    shownMakes = 0;
-    shownMisses = 0;
-    active.clear();
-    paintStats();
     if (!shots.length) return;
 
     const times = launchSchedule(shots);
@@ -293,11 +275,6 @@ export function mountCourt(layer, stats, payload) {
     netTween?.kill();
     court.balls.replaceChildren();
     clearMarks();
-    shownMakes = makes;
-    shownMisses = misses;
-    active.clear();
-    for (const week of weeksWithMakes) active.add(week);
-    paintStats();
     for (const shot of shots) addMarker(shot);
     landed.push(...shots);
     finishRun();
@@ -309,8 +286,6 @@ export function mountCourt(layer, stats, payload) {
     if (reduced || !shots.length) showEnd();
     else play();
   }
-
-  paintStats();
 
   const watch = new IntersectionObserver(
     (observed) => {

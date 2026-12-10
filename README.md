@@ -2,7 +2,7 @@
 
 A basketball scouting report on one page. Scrolling walks through the night: the court, the locker room, the roster, then contact.
 
-The court plays one shot for each day since October 1. A make is a day with a commit. A miss is a day without one. Projects are lockers. Skills are the roster.
+The court plays one make for each commit. A miss is one calendar month with no commits, from the month of the first commit through the current month. Projects are lockers. Skills are the roster.
 
 ## Run it locally
 
@@ -17,22 +17,22 @@ npm run dev
 
 Edit [`src/data.js`](src/data.js).
 
-- `profile` is the name, the line under it, and the contact links.
-- `projects` is the locker room. Each stall opens a writeup. `front: "TODO: describe"` is a placeholder still to fill in.
-- `roster` is Meet the team. Each row is a skill. "Seen in" is matched from each project's `stack`. Standing badges stay only on the skills that already had one.
+- `profile` is the name and the contact links.
+- `projects` is the locker room. `player` is the last name on the jersey.
+- `skills` is the roster. Each row can name where that skill shows up.
 
 ## Refresh the shots
 
 The court reads [`public/shots.json`](public/shots.json). It does not call GitHub when someone opens the page.
 
-The file currently holds the latest 150 public commits from `kevmtbui`. To refresh it, install the [GitHub CLI](https://cli.github.com/), sign in, and run:
+The file holds the public commits from `kevmtbui`, plus `repoCount` and `languages`. To refresh it, install the [GitHub CLI](https://cli.github.com/), sign in, and run:
 
 ```bash
 gh auth login
 npm run shots -- kevmtbui
 ```
 
-The script keeps public repositories you own, skips forks, and writes at most 150 of the newest commits. The court turns those dates into one shot per day from October 1 through today.
+The script keeps public repositories you own, skips forks, and writes every commit you authored. `repoCount` includes repositories with no matching commits. `languages` is the primary language of each repository after ShaderLab and HLSL are counted as C# and tooling languages are left out.
 
 ## Publish on GitHub Pages
 

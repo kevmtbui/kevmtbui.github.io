@@ -62,11 +62,51 @@ try {
   process.exit(1);
 }
 
+const TOOLING_LANGUAGES = new Set(["Batchfile", "Procfile", "Roff", "Dockerfile", "TeX"]);
+const LANGUAGE_ALIASES = new Map([
+  ["ShaderLab", "C#"],
+  ["HLSL", "C#"],
+]);
+
+function primaryLanguage(breakdown, fallback) {
+  const totals = new Map();
+  const source = breakdown && typeof breakdown === "object" ? Object.entries(breakdown) : [];
+  if (source.length) {
+    for (const [name, bytes] of source) {
+      if (TOOLING_LANGUAGES.has(name)) continue;
+      const key = LANGUAGE_ALIASES.get(name) || name;
+      totals.set(key, (totals.get(key) || 0) + Number(bytes || 0));
+    }
+  } else if (fallback && !TOOLING_LANGUAGES.has(fallback)) {
+    totals.set(LANGUAGE_ALIASES.get(fallback) || fallback, 1);
+  }
+  let best = null;
+  let bestBytes = -1;
+  for (const [name, bytes] of totals) {
+    if (bytes > bestBytes) {
+      best = name;
+      bestBytes = bytes;
+    }
+  }
+  return best;
+}
+
 const chosen = repos.filter((repo) => !repo.private && !repo.fork);
 const shots = [];
+const languages = new Set();
+let repoCount = 0;
 
 for (const repo of chosen) {
   if (!/^[\w.-]+$/.test(repo.name)) continue;
+  repoCount += 1;
+  let breakdown = null;
+  try {
+    breakdown = gh(`repos/${user}/${repo.name}/languages`);
+  } catch {
+    breakdown = null;
+  }
+  const language = primaryLanguage(breakdown, repo.language);
+  if (language) languages.add(language);
   let commits;
   try {
     commits = ghPages(`repos/${user}/${repo.name}/commits?author=${user}`);
@@ -98,9 +138,13 @@ const output = {
   sample: false,
   user,
   generated: new Date().toISOString(),
+  repoCount,
+  languages: [...languages].sort((a, b) => a.localeCompare(b, "en")),
   shots,
 };
 
 const dest = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "shots.json");
 writeFileSync(dest, `${JSON.stringify(output, null, 2)}\n`);
-console.log(`Wrote ${shots.length} shots for ${user} to public/shots.json.`);
+console.log(
+  `Wrote ${shots.length} shots for ${user} (${repoCount} repos, languages: ${output.languages.join(", ") || "none"}) to public/shots.json.`,
+);

@@ -4,8 +4,6 @@ export const profile = {
   name: "Kevin Bui",
   role: "I study math at the University of Toronto and I'm looking for a software engineering internship.",
   email: "kevin.bui061@gmail.com",
-  phone: "647-904-5439",
-  phoneHref: "tel:+16479045439",
   github: "https://github.com/kevmtbui",
   githubUser: "kevmtbui",
   linkedin: "https://www.linkedin.com/in/kmtbui",
@@ -14,7 +12,7 @@ export const profile = {
 export const projects = [
   {
     number: "4",
-    player: "Scottie Barnes",
+    player: "Barnes",
     name: "NBA Projection Engine",
     blurb:
       "A daily Python pipeline that simulates each night's NBA games 10,000 times to project player minutes and box scores.",
@@ -22,14 +20,14 @@ export const projects = [
   },
   {
     number: "7",
-    player: "Kyle Lowry",
+    player: "Lowry",
     name: "MockMate",
     blurb: "A mock-interview app that reads your resume, asks tailored questions out loud, and grades your answers.",
     repo: "https://github.com/kevmtbui/MockMate",
   },
   {
     number: "10",
-    player: "DeMar DeRozan",
+    player: "DeRozan",
     name: "GrowFolio",
     blurb:
       "A Chrome extension, built at a hackathon, that ranks a few stocks a day with an LSTM and explains each pick with Gemini.",
@@ -37,21 +35,21 @@ export const projects = [
   },
   {
     number: "2",
-    player: "Kawhi Leonard",
+    player: "Leonard",
     name: "DeProductify",
     blurb: "A hackathon app that watches your screen and disguises how hard you're working.",
     repo: "https://github.com/kevmtbui/DeProductify",
   },
   {
     number: "15",
-    player: "Vince Carter",
+    player: "Carter",
     name: "Portable Pi Photobooth",
     blurb: "A Raspberry Pi photobooth that shoots a four-photo strip and prints it on a thermal printer.",
     repo: "https://github.com/kevmtbui/portable-pi-photobooth",
   },
   {
     number: "9",
-    player: "RJ Barrett",
+    player: "Barrett",
     name: "Pixel Runner",
     blurb: "A 2D platformer in Unity with enemies, spike traps, coins, ladders, and multiple levels.",
     repo: "https://github.com/kevmtbui/Pixel-Runner",

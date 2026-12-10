@@ -1,4 +1,9 @@
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { projects } from "./data.js";
+import { prefersReduced } from "./motion.js";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -8,9 +13,11 @@ function svgEl(name, attrs) {
   return node;
 }
 
-function jersey(number, id) {
+function jersey(number, player, id) {
   const shapeId = `jersey-shape-${id}`;
   const bodyId = `jersey-body-${id}`;
+  const arcId = `jersey-arc-${id}`;
+  const label = String(player || "").toUpperCase();
   const digits = String(number).length;
   const fontSize = digits > 1 ? 68 : 104;
   const numberY = digits > 1 ? 178 : 190;
@@ -29,7 +36,12 @@ function jersey(number, id) {
       d: "M58 42 L78 42 Q100 66 122 42 L142 42 C144 78 162 94 176 102 L178 222 Q100 234 22 222 L24 102 C38 94 56 78 58 42 Z",
     }),
   );
-  defs.append(clip);
+  const arc = svgEl("path", {
+    id: arcId,
+    d: "M58 108 Q100 90 142 108",
+    fill: "none",
+  });
+  defs.append(clip, arc);
 
   const hanger = svgEl("path", {
     d: "M100 6 a6 6 0 1 1 6 6 L100 14 L100 22 M100 22 L44 46 M100 22 L156 46",
@@ -103,16 +115,24 @@ function jersey(number, id) {
   });
 
   const name = svgEl("text", {
-    x: "100",
-    y: "96",
-    "text-anchor": "middle",
+    fill: "var(--ink)",
     "font-family": "Barlow Condensed, Arial Narrow, sans-serif",
     "font-weight": "800",
-    "font-size": "22",
-    "letter-spacing": "3",
-    fill: "var(--ink)",
+    "font-size": label.length >= 7 ? "15" : "18",
+    "text-anchor": "middle",
   });
-  name.textContent = "BUI";
+  const along = svgEl("textPath", {
+    href: `#${arcId}`,
+    startOffset: "50%",
+    "text-anchor": "middle",
+  });
+  along.textContent = label;
+  const arcLength = arc.getTotalLength();
+  if (label.length >= 7 && arcLength > 1) {
+    along.setAttribute("textLength", arcLength.toFixed(1));
+    along.setAttribute("lengthAdjust", "spacingAndGlyphs");
+  }
+  name.append(along);
 
   const digitsText = svgEl("text", {
     x: "100",
@@ -151,7 +171,7 @@ export function mountLockers(section) {
 
   projects.forEach((project, index) => {
     const stall = document.createElement("a");
-    stall.className = "stall is-lit";
+    stall.className = "stall";
     stall.href = project.repo;
     stall.target = "_blank";
     stall.rel = "noopener";
@@ -167,13 +187,9 @@ export function mountLockers(section) {
     name.textContent = project.name;
     plate.append(name);
 
-    const player = document.createElement("span");
-    player.className = "player-line";
-    player.textContent = `${project.player}'s ${project.number}`;
-
     const interior = document.createElement("span");
     interior.className = "stall-interior";
-    interior.append(jersey(project.number, index));
+    interior.append(jersey(project.number, project.player, index));
 
     const card = document.createElement("span");
     card.className = "name-card";
@@ -183,14 +199,14 @@ export function mountLockers(section) {
     external.className = "sr-only";
     external.textContent = " Opens in a new tab.";
 
-    stall.append(light, plate, player, interior, card, external);
+    stall.append(light, plate, interior, card, external);
     row.append(stall);
   });
 
   scroller.append(row);
 
   const bench = document.createElement("div");
-  bench.className = "bench";
+  bench.className = "locker-bench";
   bench.setAttribute("aria-hidden", "true");
   const top = document.createElement("span");
   top.className = "bench-top";
@@ -207,4 +223,91 @@ export function mountLockers(section) {
   carpet.setAttribute("aria-hidden", "true");
 
   section.append(head, scroller, bench, carpet);
+}
+
+export function bindLockerScroll() {
+  if (prefersReduced()) return;
+  const section = document.getElementById("lockers");
+  const row = section?.querySelector(".locker-row");
+  const stalls = [...(section?.querySelectorAll(".stall") || [])];
+  if (!section || !row || !stalls.length) return;
+
+  let scrollIndex = -1;
+  let complete = false;
+
+  function flicker(stall) {
+    const light = stall.querySelector(".stall-light");
+    stall.classList.add("is-flicker");
+    light?.addEventListener("animationend", () => stall.classList.remove("is-flicker"), { once: true });
+  }
+
+  function apply() {
+    row.classList.toggle("is-complete", complete);
+    stalls.forEach((stall, index) => {
+      const focused = stall.classList.contains("is-focused");
+      const lit = complete || index <= scrollIndex || focused;
+      const active = lit && (focused || index === scrollIndex);
+      const wasLit = stall.classList.contains("is-lit");
+      stall.classList.toggle("is-lit", lit);
+      stall.classList.toggle("is-active", active);
+      stall.classList.toggle("is-dim", lit && !active);
+      const shown = complete || focused || index === (scrollIndex < 0 ? 0 : scrollIndex);
+      stall.classList.toggle("is-shown", shown);
+      if (lit) stall.removeAttribute("aria-disabled");
+      else stall.setAttribute("aria-disabled", "true");
+      if (lit && !wasLit) flicker(stall);
+      if (!lit) stall.classList.remove("is-flicker");
+    });
+  }
+
+  stalls.forEach((stall) => {
+    let litAtPointer = false;
+    stall.addEventListener("pointerdown", () => {
+      litAtPointer = stall.classList.contains("is-lit");
+    });
+    stall.addEventListener("click", (event) => {
+      if (event.detail > 0 && !litAtPointer) event.preventDefault();
+    });
+    stall.addEventListener("focus", () => {
+      stall.classList.add("is-focused");
+      apply();
+    });
+    stall.addEventListener("blur", () => {
+      stall.classList.remove("is-focused");
+      apply();
+    });
+  });
+
+  const count = stalls.length;
+  const narrow = window.matchMedia("(max-width: 900px)");
+
+  function commit(index, done) {
+    const layoutChanged = complete !== done;
+    scrollIndex = index;
+    complete = done;
+    apply();
+    if (layoutChanged && narrow.matches) requestAnimationFrame(() => ScrollTrigger.refresh());
+  }
+
+  ScrollTrigger.create({
+    trigger: section,
+    start: "top top",
+    end: () => `+=${window.innerHeight * 0.7 * count}`,
+    pin: true,
+    anticipatePin: 1,
+    invalidateOnRefresh: true,
+    onUpdate(self) {
+      if (self.progress >= 1) return;
+      const index = self.progress <= 0 ? -1 : Math.min(count - 1, Math.floor(self.progress * count));
+      commit(index, false);
+    },
+    onLeave() {
+      commit(count - 1, true);
+    },
+    onLeaveBack() {
+      commit(-1, false);
+    },
+  });
+
+  apply();
 }

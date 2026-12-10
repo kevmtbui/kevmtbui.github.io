@@ -23,18 +23,13 @@ function todayIso() {
   return new Date().toISOString().slice(0, 10);
 }
 
-function mondayOf(iso) {
-  const date = new Date(`${iso}T00:00:00Z`);
-  const weekday = date.getUTCDay();
-  const back = weekday === 0 ? 6 : weekday - 1;
-  date.setUTCDate(date.getUTCDate() - back);
-  return date.toISOString().slice(0, 10);
+function monthOf(iso) {
+  return String(iso).slice(0, 7);
 }
 
-function addDays(iso, count) {
-  const date = new Date(`${iso}T00:00:00Z`);
-  date.setUTCDate(date.getUTCDate() + count);
-  return date.toISOString().slice(0, 10);
+function nextMonth(ym) {
+  const [year, month] = ym.split("-").map(Number);
+  return new Date(Date.UTC(year, month, 1)).toISOString().slice(0, 7);
 }
 
 export function formatShort(iso) {
@@ -46,8 +41,17 @@ export function formatShort(iso) {
   });
 }
 
-export function missText(week) {
-  return `No commits the week of ${formatShort(week)}.`;
+export function formatMonth(ym) {
+  const [year, month] = String(ym).split("-").map(Number);
+  return new Date(Date.UTC(year, month - 1, 1)).toLocaleDateString("en-US", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+export function missText(month) {
+  return formatMonth(month);
 }
 
 function zoneFor(seed) {
@@ -191,7 +195,7 @@ export function buildShots(shots) {
   if (endDay < startDay) return [];
 
   const ranged = commits.filter((shot) => shot.day >= startDay && shot.day <= endDay);
-  const busy = new Set(ranged.map((shot) => mondayOf(shot.day)));
+  const busy = new Set(ranged.map((shot) => monthOf(shot.day)));
   const records = ranged.map((shot) =>
     record(shot.sha, true, {
       id: shot.sha,
@@ -199,23 +203,24 @@ export function buildShots(shots) {
       repo: shot.repo,
       url: shot.url,
       date: shot.day,
-      week: mondayOf(shot.day),
       sort: Date.parse(shot.date),
     }),
   );
 
-  for (let week = mondayOf(startDay); week <= mondayOf(endDay); week = addDays(week, 7)) {
-    if (busy.has(week)) continue;
-    const seed = `week:${week}`;
+  const startMonth = monthOf(ranged[0]?.day || startDay);
+  const endMonth = monthOf(endDay);
+  for (let month = startMonth; month <= endMonth; month = nextMonth(month)) {
+    if (busy.has(month)) continue;
+    const seed = `month:${month}`;
     records.push(
       record(seed, false, {
         id: seed,
         message: "",
         repo: "",
         url: "",
-        date: week,
-        week,
-        sort: Date.parse(`${week}T00:00:00Z`),
+        date: `${month}-01`,
+        month,
+        sort: Date.parse(`${month}-01T00:00:00Z`),
       }),
     );
   }

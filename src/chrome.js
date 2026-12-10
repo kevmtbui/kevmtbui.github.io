@@ -93,17 +93,50 @@ export function mountChrome() {
   syncHeaderHeight();
 }
 
+function basketball() {
+  const NS = "http://www.w3.org/2000/svg";
+  const wrap = document.createElement("div");
+  wrap.className = "contact-ball";
+  wrap.setAttribute("aria-hidden", "true");
+
+  const shadow = document.createElement("span");
+  shadow.className = "contact-ball-shadow";
+
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("class", "contact-ball-svg");
+  svg.setAttribute("viewBox", "-24 -24 48 48");
+  const spin = document.createElementNS(NS, "g");
+  spin.setAttribute("class", "ball-spin");
+  const orb = document.createElementNS(NS, "circle");
+  orb.setAttribute("r", "20");
+  orb.setAttribute("fill", "#c4551a");
+  const seams = document.createElementNS(NS, "path");
+  const r = 20;
+  seams.setAttribute(
+    "d",
+    `M${-r} 0h${r * 2}M0 ${-r}v${r * 2}M${-r * 0.75} ${-r * 0.66}c${r * 0.5} ${r * 0.33} ${r} ${r * 0.33} ${r * 1.5} 0M${-r * 0.75} ${r * 0.66}c${r * 0.5} ${-r * 0.33} ${r} ${-r * 0.33} ${r * 1.5} 0`,
+  );
+  seams.setAttribute("fill", "none");
+  seams.setAttribute("stroke", "#24140c");
+  seams.setAttribute("stroke-width", "1.6");
+  seams.setAttribute("stroke-linecap", "round");
+  spin.append(orb, seams);
+  svg.append(spin);
+  wrap.append(shadow, svg);
+  return wrap;
+}
+
 export function mountContact(section) {
   section.className = "contact-section";
 
-  const circle = document.createElement("div");
-  circle.className = "center-circle";
-  circle.setAttribute("aria-hidden", "true");
-  circle.innerHTML =
-    '<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="78" fill="none" stroke="#f4f4f2" stroke-width="1.5"/><circle cx="100" cy="100" r="2.5" fill="#f4f4f2"/></svg>';
-
   const inner = document.createElement("div");
   inner.className = "contact-inner";
+
+  const row = document.createElement("div");
+  row.className = "contact-row";
+
+  const copy = document.createElement("div");
+  copy.className = "contact-copy";
 
   const heading = document.createElement("h2");
   heading.id = "contact-title";
@@ -118,16 +151,13 @@ export function mountContact(section) {
   const items = [
     ["GitHub", profile.github],
     ["LinkedIn", profile.linkedin],
-    [profile.phone, profile.phoneHref],
   ];
   for (const [label, href] of items) {
     const anchor = document.createElement("a");
     anchor.href = href;
     anchor.textContent = label;
-    if (href.startsWith("http")) {
-      anchor.target = "_blank";
-      anchor.rel = "noopener";
-    }
+    anchor.target = "_blank";
+    anchor.rel = "noopener";
     links.append(anchor);
   }
 
@@ -135,6 +165,8 @@ export function mountContact(section) {
   footer.className = "site-footer";
   footer.textContent = "© 2026 Kevin Bui";
 
-  inner.append(heading, links, footer);
-  section.append(circle, inner);
+  copy.append(heading, links, footer);
+  row.append(copy, basketball());
+  inner.append(row);
+  section.append(inner);
 }

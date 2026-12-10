@@ -1,20 +1,19 @@
 import {
   BOARD_FACE,
   BOARD_FRAME,
-  EDGE,
   FAR_Y,
   LANE,
   LANE_LINE,
   LINE,
   MARKS,
-  NEAR_Y,
   PLANK,
   RIM,
   WOOD,
-  depthAt,
   hoopLayout,
   projectFt,
 } from "./geometry.js";
+
+const LINE_W = 2.4;
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -40,8 +39,7 @@ function segments(parent, points, color = LINE) {
     line.setAttribute("y2", String(to.y));
     line.setAttribute("stroke", color);
     line.setAttribute("stroke-linecap", "square");
-    const width = 1.7 + depthAt((from.y + to.y) / 2) * 2.5;
-    line.setAttribute("stroke-width", width.toFixed(2));
+    line.setAttribute("stroke-width", String(LINE_W));
     parent.append(line);
   }
 }
@@ -69,25 +67,6 @@ function threePointPoints() {
   return points;
 }
 
-function addChevrons(parent) {
-  for (let i = 0; i < 7; i += 1) {
-    const x = -7.8 + i * 2.6;
-    const tip = projectFt(x, -0.15);
-    const left = projectFt(x - 0.75, 0.55);
-    const right = projectFt(x + 0.75, 0.55);
-    const path = el("path");
-    path.setAttribute(
-      "d",
-      `M${left.x.toFixed(1)} ${left.y.toFixed(1)} L${tip.x.toFixed(1)} ${tip.y.toFixed(1)} L${right.x.toFixed(1)} ${right.y.toFixed(1)}`,
-    );
-    path.setAttribute("fill", "none");
-    path.setAttribute("stroke", "#F4F4F2");
-    path.setAttribute("stroke-width", "2.2");
-    path.setAttribute("stroke-linejoin", "miter");
-    parent.append(path);
-  }
-}
-
 export function drawCourt(svg) {
   const defs = el("defs");
   const corners = [projectFt(-25, 47), projectFt(25, 47), projectFt(25, 0), projectFt(-25, 0)];
@@ -97,32 +76,8 @@ export function drawCourt(svg) {
   const clipShape = el("path");
   clipShape.setAttribute("d", floorD);
   clip.append(clipShape);
-  const edgeFade = el("radialGradient");
-  edgeFade.id = "edge-fade";
-  edgeFade.setAttribute("gradientUnits", "userSpaceOnUse");
-  edgeFade.setAttribute("cx", "800");
-  edgeFade.setAttribute("cy", String(FAR_Y + 30));
-  edgeFade.setAttribute("r", "280");
-  for (const [offset, opacity] of [
-    ["0", "0.95"],
-    ["0.45", "0.35"],
-    ["1", "0"],
-  ]) {
-    const stop = el("stop");
-    stop.setAttribute("offset", offset);
-    stop.setAttribute("stop-color", EDGE);
-    stop.setAttribute("stop-opacity", opacity);
-    edgeFade.append(stop);
-  }
-  defs.append(clip, edgeFade);
+  defs.append(clip);
   svg.append(defs);
-
-  const band = el("path");
-  band.setAttribute("d", floorD);
-  band.setAttribute("fill", "none");
-  band.setAttribute("stroke", "url(#edge-fade)");
-  band.setAttribute("stroke-width", "14");
-  svg.append(band);
 
   const floor = el("g");
   floor.setAttribute("clip-path", "url(#floor-clip)");
@@ -141,8 +96,8 @@ export function drawCourt(svg) {
     seam.setAttribute("x2", String(to.x));
     seam.setAttribute("y2", String(to.y));
     seam.setAttribute("stroke", PLANK);
-    seam.setAttribute("stroke-opacity", "0.45");
-    seam.setAttribute("stroke-width", "2");
+    seam.setAttribute("stroke-opacity", "0.14");
+    seam.setAttribute("stroke-width", "1.25");
     floor.append(seam);
   }
 
@@ -161,22 +116,10 @@ export function drawCourt(svg) {
   const marks = el("g");
   marks.setAttribute("fill", "none");
   segments(marks, [...corners, corners[0]]);
-  const laneStroke = el("path");
-  laneStroke.setAttribute("d", pathD(lane, true));
-  laneStroke.setAttribute("fill", "none");
-  laneStroke.setAttribute("stroke", LANE_LINE);
-  laneStroke.setAttribute("stroke-width", "3");
-  marks.append(laneStroke);
+  segments(marks, [lane[2], lane[3]], LANE_LINE);
 
   const ftSolid = arcFeet(0, MARKS.ft, MARKS.ftRadius, Math.PI / 2, Math.PI * 1.5, 20);
   segments(marks, ftSolid);
-  const dashed = el("path");
-  dashed.setAttribute("d", pathD(arcFeet(0, MARKS.ft, MARKS.ftRadius, -Math.PI / 2, Math.PI / 2, 20)));
-  dashed.setAttribute("fill", "none");
-  dashed.setAttribute("stroke", LINE);
-  dashed.setAttribute("stroke-width", String((1.7 + depthAt(projectFt(0, MARKS.ft).y) * 2.5).toFixed(2)));
-  dashed.setAttribute("stroke-dasharray", "10 9");
-  marks.append(dashed);
 
   const restricted = [];
   for (let i = 0; i <= 18; i += 1) {
@@ -187,15 +130,7 @@ export function drawCourt(svg) {
   }
   segments(marks, restricted);
   segments(marks, threePointPoints());
-
-  for (const yFt of MARKS.hash) {
-    segments(marks, [projectFt(-MARKS.laneHalf, yFt), projectFt(-MARKS.laneHalf - 0.75, yFt)]);
-    segments(marks, [projectFt(MARKS.laneHalf, yFt), projectFt(MARKS.laneHalf + 0.75, yFt)]);
-  }
-
-  segments(marks, arcFeet(0, 47, MARKS.centerRadius, Math.PI / 2, Math.PI * 1.5, 18));
   svg.append(marks);
-  addChevrons(svg);
 
   const markers = el("g");
   markers.id = "markers";
