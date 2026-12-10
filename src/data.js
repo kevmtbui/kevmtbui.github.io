@@ -60,7 +60,8 @@ export const projects = [
 
 export const skills = [
   {
-    label: "Languages",
+    label: "Starters",
+    tier: "starters",
     items: [
       {
         name: "Python",
@@ -69,11 +70,12 @@ export const skills = [
       { name: "C++", used: "Formula Racing" },
       { name: "JavaScript", used: "MockMate, GrowFolio, WinMagic" },
       { name: "SQL", used: "NBA Projection Engine, MockMate" },
-      { name: "C#", used: "Unity" },
+      { name: "C#", used: "Pixel Runner" },
     ],
   },
   {
-    label: "Frameworks and tools",
+    label: "Role players",
+    tier: "roles",
     items: [
       { name: "React", used: "MockMate, WinMagic" },
       { name: "FastAPI", used: "MockMate, GrowFolio" },
@@ -82,11 +84,19 @@ export const skills = [
       { name: "DuckDB", used: "NBA Projection Engine" },
       { name: "Polars", used: "NBA Projection Engine" },
       { name: "pytest", used: "NBA Projection Engine" },
-      { name: "ROS2", used: "Formula Racing" },
-      {
-        name: "Git",
-        used: "NBA Projection Engine, MockMate, GrowFolio, DeProductify, Portable Pi Photobooth",
-      },
+    ],
+  },
+  {
+    label: "Bench",
+    tier: "bench",
+    items: [
+      { name: "ROS2" },
+      { name: "Unity" },
+      { name: "OpenCV" },
+      { name: "Git" },
+      { name: "Docker" },
+      { name: "Gemini API" },
+      { name: "Raspberry Pi" },
     ],
   },
 ];

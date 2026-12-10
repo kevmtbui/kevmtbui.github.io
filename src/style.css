@@ -253,14 +253,16 @@ a { color: inherit; }
   margin-right: auto;
 }
 
-.locker-section,
-.skills-section,
-.contact-section {
+.locker-section {
   padding-top: calc(var(--header-h) + 28px);
-  padding-bottom: 64px;
+  padding-bottom: 0;
 }
 
-.locker-section { padding-bottom: 0; }
+.skills-section,
+.contact-section {
+  padding-top: 40px;
+  padding-bottom: 64px;
+}
 
 .section-title {
   margin: 0 0 8px;
@@ -408,18 +410,22 @@ a { color: inherit; }
 
 .skills {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px 64px;
-  margin-top: 32px;
+  grid-template-columns: 1.3fr 1.05fr 0.8fr;
+  gap: 36px 48px;
+  margin-top: 12px;
+  align-items: start;
 }
 
 .skill-group h3 {
-  margin: 0 0 16px;
-  color: var(--silver);
+  margin: 0 0 18px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--red);
+  color: var(--ink);
   font-family: var(--display);
   font-size: 22px;
   font-weight: 600;
   line-height: 1;
+  letter-spacing: 0.03em;
 }
 
 .skill-group ul {
@@ -429,14 +435,18 @@ a { color: inherit; }
 }
 
 .skill-group li { margin: 0 0 18px; }
+.bench li { margin: 0 0 12px; }
 
 .skill-name {
   display: block;
   font-family: var(--display);
-  font-size: 32px;
   font-weight: 600;
-  line-height: 1;
+  line-height: 0.9;
 }
+
+.starters .skill-name { font-size: clamp(42px, 4vw, 60px); }
+.roles .skill-name { font-size: clamp(26px, 2.2vw, 34px); }
+.bench .skill-name { font-size: clamp(18px, 1.5vw, 22px); }
 
 .skill-used {
   display: block;

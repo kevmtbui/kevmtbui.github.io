@@ -16,19 +16,23 @@ export function mountRoster(section) {
 
   for (const group of skills) {
     const block = document.createElement("section");
-    block.className = "skill-group";
+    block.className = `skill-group ${group.tier}`;
     const title = document.createElement("h3");
     title.textContent = group.label;
     const list = document.createElement("ul");
     for (const item of group.items) {
       const row = document.createElement("li");
+      row.className = "skill-row";
       const name = document.createElement("span");
       name.className = "skill-name";
       name.textContent = item.name;
-      const used = document.createElement("span");
-      used.className = "skill-used";
-      used.textContent = item.used;
-      row.append(name, used);
+      row.append(name);
+      if (item.used) {
+        const used = document.createElement("span");
+        used.className = "skill-used";
+        used.textContent = item.used;
+        row.append(used);
+      }
       list.append(row);
     }
     block.append(title, list);
