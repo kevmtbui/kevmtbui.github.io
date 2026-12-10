@@ -1,8 +1,14 @@
 # Kevin Bui
 
-A basketball scouting report on one page. Scrolling walks through the night: the court, the locker room, then contact.
+My portfolio, live at **https://kevmtbui.github.io**.
 
-The court plays one make for each commit. A miss is one calendar month with no commits, from the month of the first commit through the current month. Projects are lockers. Each locker lists the tools for that project.
+One page, three parts:
+
+- **The court.** Every GitHub commit I've made is a made shot. A month with no commits is a miss. The date rolls forward as the shots fall.
+- **The locker room.** A turning closet of six project lockers. The one in front lights up, with its tools and a link to the code.
+- **Contact.**
+
+Built with Vite, vanilla JavaScript and GSAP.
 
 ## Run it locally
 
@@ -18,7 +24,7 @@ npm run dev
 Edit [`src/data.js`](src/data.js).
 
 - `profile` is the name and the contact links.
-- `projects` is the locker room. `player` is the last name on the jersey. `starters`, `role`, and `bench` are that project's tools.
+- `projects` is the locker room. `number` is the locker number, `image` is the picture on the locker's screen (in `public/projects/`), and `starters`, `role` and `bench` fill the Core, Supporting and Extras rows.
 
 ## Refresh the shots
 
@@ -43,5 +49,3 @@ In the repository settings, set Pages to deploy from GitHub Actions.
 - A project site is served from `/repository-name/`.
 
 The workflow sets `BASE_PATH` for those two cases. A local build stays relative, so `npm run build` can be opened from `dist` without a server prefix.
-
-Push the branch when you want the workflow to run. This repository is not pushed for you.
