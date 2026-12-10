@@ -6,7 +6,8 @@ on:
   workflow_dispatch:
   # Rebuild every day so the court picks up new commits and repos.
   schedule:
-    - cron: "17 9 * * *"
+    # 15:00 UTC = 10am EST (11am during daylight time; cron is UTC only).
+    - cron: "0 15 * * *"
 
 permissions:
   contents: read
