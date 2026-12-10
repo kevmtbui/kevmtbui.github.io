@@ -5,38 +5,6 @@ import { prefersReduced } from "./motion.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const NS = "http://www.w3.org/2000/svg";
-
-function svgEl(name, attrs) {
-  const node = document.createElementNS(NS, name);
-  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
-  return node;
-}
-
-function shoes() {
-  const svg = svgEl("svg", { viewBox: "0 0 180 52", class: "shoes", "aria-hidden": "true" });
-  function shoe(x) {
-    const group = svgEl("g", { transform: `translate(${x} 0)` });
-    group.append(
-      svgEl("ellipse", { cx: "42", cy: "44", rx: "32", ry: "4.5", fill: "#000", opacity: "0.28" }),
-      svgEl("path", {
-        d: "M10 36 C14 22 32 18 50 20 C66 22 78 28 80 35 C72 42 36 44 10 36 Z",
-        fill: "#F4F4F2",
-      }),
-      svgEl("path", {
-        d: "M10 36 C38 42 72 39 80 35",
-        fill: "none",
-        stroke: "#1A1A1C",
-        "stroke-width": "2.4",
-      }),
-      svgEl("path", { d: "M36 20 L38 36", stroke: "#CE1141", "stroke-width": "3" }),
-    );
-    return group;
-  }
-  svg.append(shoe(0), shoe(86));
-  return svg;
-}
-
 function fin(side) {
   const node = document.createElement("span");
   node.className = `fin fin-${side}`;
@@ -118,11 +86,18 @@ function cubby(project) {
   img.decoding = "async";
   screen.append(img);
 
-  const shelf = document.createElement("span");
-  shelf.className = "shoe-shelf";
-  shelf.append(shoes());
+  function hook(side) {
+    const node = document.createElement("span");
+    node.className = `hooks hooks-${side}`;
+    node.setAttribute("aria-hidden", "true");
+    return node;
+  }
 
-  box.append(top, led, screen, shelf);
+  const seat = document.createElement("span");
+  seat.className = "bench";
+  seat.setAttribute("aria-hidden", "true");
+
+  box.append(top, led, hook("left"), hook("right"), screen, seat);
   return box;
 }
 
