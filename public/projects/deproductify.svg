@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="A code editor covered by a matcha cup, a vinyl record and a tote bag">
+  <rect width="400" height="300" fill="#121214"/>
+  <rect x="40" y="40" width="320" height="200" rx="8" fill="#1c1c20" stroke="#2a2a2e" stroke-width="2"/>
+  <rect x="180" y="240" width="40" height="22" fill="#26262b"/><rect x="140" y="262" width="120" height="8" rx="4" fill="#26262b"/>
+  <g fill="#3a3a40"><rect x="60" y="62" width="90" height="7"/><rect x="74" y="78" width="130" height="7"/><rect x="74" y="94" width="100" height="7"/><rect x="88" y="110" width="150" height="7"/><rect x="88" y="126" width="80" height="7"/><rect x="74" y="142" width="120" height="7"/><rect x="60" y="158" width="60" height="7"/><rect x="74" y="174" width="140" height="7"/><rect x="74" y="190" width="90" height="7"/></g>
+  <g fill="#CE1141" fill-opacity="0.8"><rect x="60" y="62" width="30" height="7"/><rect x="88" y="110" width="36" height="7"/><rect x="74" y="174" width="28" height="7"/></g>
+  <g transform="translate(250 120) rotate(8)">
+    <circle r="54" fill="#0B0B0C"/><circle r="54" fill="none" stroke="#2a2a2e" stroke-width="1"/>
+    <circle r="40" fill="none" stroke="#1f1f23" stroke-width="2"/><circle r="30" fill="none" stroke="#1f1f23" stroke-width="2"/>
+    <circle r="16" fill="#CE1141"/><circle r="3" fill="#F4F1EA"/>
+  </g>
+  <g transform="translate(118 150) rotate(-8)">
+    <path d="M-28 0H28L22 62H-22Z" fill="#F4F1EA"/>
+    <path d="M-25 14H25L21 56H-21Z" fill="#8fae6a"/>
+    <path d="M28 14C44 14 44 38 26 38" fill="none" stroke="#F4F1EA" stroke-width="6"/>
+  </g>
+  <g transform="translate(300 180) rotate(10)">
+    <path d="M-20 0C-20-30 20-30 20 0" fill="none" stroke="#c9c5bc" stroke-width="6"/>
+    <rect x="-38" y="0" width="76" height="72" rx="3" fill="#e8e2d4"/>
+    <rect x="-16" y="22" width="32" height="26" fill="#CE1141"/>
+  </g>
+</svg>

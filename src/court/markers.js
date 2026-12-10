@@ -30,7 +30,7 @@ function cross(parent, color, width, arm, armY) {
   }
 }
 
-export function createMarker(shot, { reduced, onSelect, onTip }) {
+export function createMarker(shot, { reduced, instant, onSelect, onTip }) {
   const depth = depthAt(shot.start.y);
   const rx = (10 + depth * 12) * 0.9;
   const ry = rx * 0.4;
@@ -80,13 +80,14 @@ export function createMarker(shot, { reduced, onSelect, onTip }) {
   visuals.setAttribute("opacity", "0.85");
   group.append(visuals);
 
-  let ready = Boolean(reduced);
-  let scale = reduced ? 1 : 0;
+  const shown = Boolean(reduced || instant);
+  let ready = shown;
+  let scale = shown ? 1 : 0;
   let pop = null;
   const apply = () => visuals.setAttribute("transform", `scale(${scale})`);
   apply();
 
-  if (!reduced) {
+  if (!shown) {
     const state = { s: 0 };
     pop = gsap.to(state, {
       s: 1,
@@ -144,6 +145,11 @@ export function createMarker(shot, { reduced, onSelect, onTip }) {
     group,
     refresh() {
       grow(group.classList.contains("is-focus"));
+    },
+    setScale(value) {
+      scale = value;
+      ready = value >= 1;
+      apply();
     },
     kill() {
       pop?.kill();

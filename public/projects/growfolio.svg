@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="A browser extension panel ranking stocks with a rising line">
+  <rect width="400" height="300" fill="#121214"/>
+  <rect x="40" y="40" width="320" height="220" rx="10" fill="#1c1c20" stroke="#2a2a2e" stroke-width="2"/>
+  <path d="M40 50A10 10 0 0 1 50 40H350A10 10 0 0 1 360 50V68H40Z" fill="#26262b"/>
+  <g fill="#55555c"><circle cx="58" cy="54" r="5"/><circle cx="74" cy="54" r="5"/><circle cx="90" cy="54" r="5"/></g>
+  <rect x="300" y="46" width="48" height="16" rx="4" fill="#CE1141"/>
+  <g stroke="#2a2a2e"><path d="M60 110H340M60 150H340M60 190H340M60 230H340"/></g>
+  <path d="M60 220L100 204L130 212L170 176L200 186L240 140L270 150L310 104L340 92" fill="none" stroke="#CE1141" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M60 220L100 204L130 212L170 176L200 186L240 140L270 150L310 104L340 92V240H60Z" fill="#CE1141" fill-opacity="0.14"/>
+  <circle cx="340" cy="92" r="6" fill="#F4F1EA"/>
+  <g transform="translate(96 120)">
+    <path d="M0 40V10" stroke="#F4F1EA" stroke-width="4" stroke-linecap="round"/>
+    <path d="M0 18C-4 2-18-2-24 2C-20 14-8 20 0 18Z" fill="#F4F1EA"/>
+    <path d="M0 12C4-6 20-8 26-4C22 10 8 16 0 12Z" fill="#A1A1A4"/>
+  </g>
+</svg>

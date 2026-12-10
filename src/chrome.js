@@ -1,3 +1,4 @@
+import { createSoundButton, primeSound } from "./court/sound.js";
 import { profile } from "./data.js";
 
 const LINKS = [
@@ -73,7 +74,8 @@ export function mountChrome() {
     link.addEventListener("focus", () => place(link));
     nav.append(link);
   }
-  nav.append(indicator);
+  nav.append(createSoundButton(), indicator);
+  primeSound();
   nav.addEventListener("mouseleave", () => placeCurrent());
   bar.append(mark, nav);
   header.append(bar);

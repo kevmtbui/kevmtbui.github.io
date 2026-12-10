@@ -29,11 +29,14 @@ export const MARKS = {
 };
 
 export const LINE = "#FFFFFF";
-export const WOOD = "#b68449";
-export const PLANK = "#9a6e38";
-export const LANE = "#0B0B0C";
-export const LANE_LINE = "#CE1141";
-export const EDGE = "#CE1141";
+export const WOOD = "#c99a62";
+export const PLANK = "#a8763f";
+export const LANE = "#CE1141"; // red paint (was black)
+export const LANE_LINE = "#FFFFFF";
+export const EDGE = "#0B0B0C";
+export const APRON = "#0B0B0C";
+export const PIN = "#CE1141";
+export const SILVER = "#A1A1A4";
 export const BALL = "#c4551a";
 export const RIM = "#E04A1A";
 export const MAKE = "#2fbf71";
@@ -156,18 +159,27 @@ export function pxPerMetre(v) {
   return pxPerFtAt(v) / METRE;
 }
 
-export function poseAt(xM, depthM, heightM) {
+function poseSpace(xM, depthM, heightM, loose) {
   const xFt = xM / METRE;
-  const yFt = Math.min(COURT_FT_D, Math.max(0, depthM / METRE));
-  const u = Math.min(0.985, Math.max(0.015, (xFt + COURT_FT_W / 2) / COURT_FT_W));
+  const yFt = loose ? depthM / METRE : Math.min(COURT_FT_D, Math.max(0, depthM / METRE));
+  const uRaw = (xFt + COURT_FT_W / 2) / COURT_FT_W;
+  const u = loose ? Math.min(1.14, Math.max(-0.14, uRaw)) : Math.min(0.985, Math.max(0.015, uRaw));
   const v = 1 - yFt / COURT_FT_D;
   const floor = pointOnCourt(u, v);
   return {
     x: floor.x,
-    y: floor.y - heightM * pxPerMetre(v),
+    y: floor.y - heightM * pxPerMetre(Math.min(1, Math.max(0, v))),
     floorY: floor.y,
     shadowX: floor.x,
   };
+}
+
+export function poseAt(xM, depthM, heightM) {
+  return poseSpace(xM, depthM, heightM, false);
+}
+
+export function poseLoose(xM, depthM, heightM) {
+  return poseSpace(xM, depthM, heightM, true);
 }
 
 export function backboardTop() {

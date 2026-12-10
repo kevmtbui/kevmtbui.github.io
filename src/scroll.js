@@ -2,11 +2,20 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { setActiveSection, syncHeaderHeight } from "./chrome.js";
+import { bindLockerWalk } from "./locker-room.js";
 import { prefersReduced } from "./motion.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const SECTIONS = ["court", "lockers", "contact"];
+let lenis;
+let pendingHash = "";
+
+function hashId() {
+  const hash = pendingHash || location.hash.replace("#", "");
+  if (!hash || hash === "court" || !document.getElementById(hash)) return "";
+  return hash;
+}
 
 function updateSpy() {
   const line = (document.querySelector("#top")?.offsetHeight || 0) + 24;
@@ -16,7 +25,7 @@ function updateSpy() {
     if (!el) continue;
     if (el.getBoundingClientRect().top <= line) next = id;
   }
-  setActiveSection(next);
+  setActiveSection(next, { hash: !pendingHash });
 }
 
 function bindAnchors(scrollTo) {
@@ -38,63 +47,119 @@ function plainScroll(id) {
   target.scrollIntoView({ behavior: "auto", block: "start" });
 }
 
-function bindCourtFade() {
+function bindCourtExit() {
   const hero = document.getElementById("court");
   const layer = hero?.querySelector(".court-layer");
   if (!hero || !layer) return;
 
-  const state = { dissolve: 0 };
-  gsap.to(state, {
-    dissolve: 1,
-    ease: "none",
-    scrollTrigger: {
-      trigger: hero,
-      start: "top top",
-      end: () => `+=${hero.offsetHeight * 0.7}`,
-      scrub: true,
-      invalidateOnRefresh: true,
+  gsap.fromTo(
+    layer,
+    { opacity: 1, yPercent: 0 },
+    {
+      opacity: 0.25,
+      yPercent: () => ((1 - 0.85) * hero.offsetHeight) / (layer.offsetHeight || 1) * 100,
+      ease: "none",
+      scrollTrigger: {
+        trigger: hero,
+        start: "top top",
+        end: () => {
+          const gap = document.querySelector(".court-gap");
+          const vh = window.innerHeight || 1;
+          const gapH = gap?.offsetHeight || vh * 0.3;
+          const remain = Math.max(40, gapH * 0.16);
+          const past = Math.max(0, gapH - remain);
+          return `bottom -${((past / vh) * 100).toFixed(2)}%`;
+        },
+        scrub: true,
+        invalidateOnRefresh: true,
+      },
     },
-    onUpdate() {
-      layer.style.opacity = String(1 - state.dissolve);
-      const solid = (1 - state.dissolve) * 58;
-      const end = Math.max(solid + 8, 96 - state.dissolve * 82);
-      layer.style.setProperty("--fade-solid", `${solid.toFixed(2)}%`);
-      layer.style.setProperty("--fade-end", `${end.toFixed(2)}%`);
+  );
+}
+
+function bindContactCard() {
+  const section = document.getElementById("contact");
+  const card = section?.querySelector(".contact-inner");
+  if (!section || !card) return;
+  const tween = gsap.fromTo(
+    card,
+    { opacity: 0, y: 24 },
+    {
+      opacity: 1,
+      y: 0,
+      ease: "none",
+      scrollTrigger: {
+        trigger: section,
+        start: "top 90%",
+        end: "bottom bottom",
+        scrub: true,
+        invalidateOnRefresh: true,
+        onUpdate(self) {
+          if (contactBounced || self.progress < 0.98) return;
+          contactBounced = true;
+          if (prefersReduced()) return;
+          bounceContactBall();
+        },
+      },
     },
-  });
+  );
+  // A full refresh measures this trigger while the locker pin's spacer is
+  // collapsed, which parks the fade inside the pin. Re-measure afterwards,
+  // once that spacer is back, so the card fades in as it reaches the viewport.
+  const realign = () => {
+    const st = tween.scrollTrigger;
+    if (!st) return;
+    st.refresh(false, true);
+    st.update();
+  };
+  ScrollTrigger.addEventListener("refresh", realign);
+}
+
+let contactBounced = false;
+
+function bounceContactBall() {
+  const ball = document.querySelector(".contact-ball-svg");
+  const shadow = document.querySelector(".contact-ball-shadow");
+  if (!ball || !shadow) return;
+  const bounce = gsap.timeline();
+  bounce.to(ball, { y: -36, duration: 0.16, ease: "power2.out" });
+  bounce.to(shadow, { scaleX: 0.48, opacity: 0.16, duration: 0.16, ease: "power2.out" }, "<");
+  bounce.to(ball, { y: 0, duration: 0.18, ease: "power2.in" });
+  bounce.to(shadow, { scaleX: 1.28, opacity: 0.5, duration: 0.18, ease: "power2.in" }, "<");
+  bounce.to(ball, { y: -12, duration: 0.16, ease: "power2.out" });
+  bounce.to(shadow, { scaleX: 0.7, opacity: 0.24, duration: 0.16, ease: "power2.out" }, "<");
+  bounce.to(ball, { y: 0, duration: 0.16, ease: "power2.in" });
+  bounce.to(shadow, { scaleX: 1.12, opacity: 0.46, duration: 0.16, ease: "power2.in" }, "<");
+  bounce.to(shadow, { scaleX: 1, opacity: 0.42, duration: 0.06, ease: "power2.out" });
 }
 
 function bindContactBall() {
   const ball = document.querySelector(".contact-ball-svg");
   const shadow = document.querySelector(".contact-ball-shadow");
-  const section = document.getElementById("contact");
-  if (!ball || !shadow || !section) return;
+  if (!ball || !shadow) return;
 
-  gsap.set(ball, { y: -180 });
-  gsap.set(shadow, { scaleX: 0.35, opacity: 0.12, transformOrigin: "center center" });
+  gsap.set(ball, { y: 0 });
+  gsap.set(shadow, { scaleX: 1, opacity: 0.42, transformOrigin: "center center" });
+}
 
-  ScrollTrigger.create({
-    trigger: section,
-    start: "top 78%",
-    once: true,
-    onEnter() {
-      const drop = gsap.timeline();
-      drop.to(ball, { y: 0, duration: 0.48, ease: "power2.in" }, 0);
-      drop.to(shadow, { scaleX: 1, opacity: 0.42, duration: 0.48, ease: "power2.in" }, 0);
-      drop.to(ball, { y: -40, duration: 0.2, ease: "power2.out" });
-      drop.to(shadow, { scaleX: 0.62, opacity: 0.22, duration: 0.2, ease: "power2.out" }, "<");
-      drop.to(ball, { y: 0, duration: 0.2, ease: "power2.in" });
-      drop.to(shadow, { scaleX: 1, opacity: 0.42, duration: 0.2, ease: "power2.in" }, "<");
-      drop.to(ball, { y: -14, duration: 0.13, ease: "power2.out" });
-      drop.to(shadow, { scaleX: 0.82, opacity: 0.3, duration: 0.13, ease: "power2.out" }, "<");
-      drop.to(ball, { y: 0, duration: 0.13, ease: "power2.in" });
-      drop.to(shadow, { scaleX: 1, opacity: 0.42, duration: 0.13, ease: "power2.in" }, "<");
-    },
-  });
+function jumpToHash() {
+  const hash = hashId();
+  if (!hash || !lenis) return;
+  const target = document.getElementById(hash);
+  if (!target) return;
+  pendingHash = "";
+  lenis.scrollTo(target, { immediate: true, force: true, offset: -8 });
+  ScrollTrigger.update();
+}
+
+export function getLenis() {
+  return lenis;
 }
 
 export function refreshScroll() {
-  if (!prefersReduced()) ScrollTrigger.refresh();
+  if (prefersReduced()) return;
+  ScrollTrigger.refresh();
+  jumpToHash();
 }
 
 export function initScroll() {
@@ -110,7 +175,7 @@ export function initScroll() {
     return;
   }
 
-  const lenis = new Lenis({ lerp: 0.08, smoothWheel: true });
+  lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.9, smoothWheel: true });
   lenis.on("scroll", ScrollTrigger.update);
   gsap.ticker.add((time) => {
     lenis.raf(time * 1000);
@@ -122,13 +187,15 @@ export function initScroll() {
     if (target) lenis.scrollTo(target, { offset: -8 });
   });
 
-  bindCourtFade();
+  bindCourtExit();
+  bindLockerWalk((target) => {
+    lenis.scrollTo(target, { duration: 0.6, force: true });
+  }, lenis);
+  bindContactCard();
   bindContactBall();
   lenis.on("scroll", updateSpy);
 
-  const hash = location.hash.replace("#", "");
-  if (hash && document.getElementById(hash) && hash !== "court") {
-    requestAnimationFrame(() => lenis.scrollTo(`#${hash}`, { immediate: true, force: true }));
-  }
+  pendingHash = hashId();
+  if (pendingHash) requestAnimationFrame(() => jumpToHash());
   updateSpy();
 }
