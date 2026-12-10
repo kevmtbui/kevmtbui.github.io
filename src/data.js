@@ -78,4 +78,16 @@ export const projects = [
     role: ["Unity Input System", "Cinemachine", "Tilemap"],
     bench: ["TextMesh Pro", "Animator"],
   },
+  {
+    number: "43",
+    player: "Siakam",
+    name: "This Portfolio",
+    image: "/projects/portfolio.svg",
+    blurb:
+      "This site. My GitHub commits play as shots on the court, and a GitHub Action refreshes them every day.",
+    repo: "https://github.com/kevmtbui/kevmtbui.github.io",
+    starters: ["JavaScript", "GSAP", "Vite"],
+    role: ["ScrollTrigger", "Lenis", "SVG"],
+    bench: ["GitHub Actions", "GitHub Pages"],
+  },
 ];

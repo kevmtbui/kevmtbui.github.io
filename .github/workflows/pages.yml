@@ -4,6 +4,9 @@ on:
   push:
     branches: [master, main]
   workflow_dispatch:
+  # Rebuild every day so the court picks up new commits and repos.
+  schedule:
+    - cron: "17 9 * * *"
 
 permissions:
   contents: read
@@ -24,6 +27,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Refresh the commit history. On failure, the committed shots.json is used.
+      - name: Refresh shots
+        run: npm run shots -- ${{ github.repository_owner }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
       - name: Build
         run: npm run build
         env:
