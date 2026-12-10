@@ -1,9 +1,4 @@
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { projects } from "./data.js";
-import { prefersReduced } from "./motion.js";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -152,162 +147,133 @@ function jersey(number, player, id) {
   return svg;
 }
 
-export function mountLockers(section) {
-  section.className = "locker-section";
+const GROUPS = [
+  ["starters", "Starters"],
+  ["role", "Role players"],
+  ["bench", "Bench"],
+];
 
-  const head = document.createElement("div");
-  head.className = "section-head";
-  const heading = document.createElement("h2");
-  heading.id = "lockers-title";
-  heading.className = "section-title";
-  heading.textContent = "Locker room";
-  head.append(heading);
-
-  const scroller = document.createElement("div");
-  scroller.className = "locker-scroll";
-
-  const row = document.createElement("div");
-  row.className = "locker-row";
-
-  projects.forEach((project, index) => {
-    const stall = document.createElement("a");
-    stall.className = "stall";
-    stall.href = project.repo;
-    stall.target = "_blank";
-    stall.rel = "noopener";
-
-    const light = document.createElement("span");
-    light.className = "stall-light";
-    light.setAttribute("aria-hidden", "true");
-
-    const plate = document.createElement("span");
-    plate.className = "nameplate";
+function depthChart(project) {
+  const chart = document.createElement("div");
+  chart.className = "depth";
+  for (const [key, label] of GROUPS) {
+    const items = project[key];
+    if (!Array.isArray(items) || !items.length) continue;
+    const row = document.createElement("div");
+    row.className = `depth-row depth-${key}`;
     const name = document.createElement("span");
-    name.className = "nameplate-name";
-    name.textContent = project.name;
-    plate.append(name);
+    name.className = "depth-label";
+    name.textContent = label;
+    const tools = document.createElement("span");
+    tools.className = "depth-tools";
+    tools.textContent = items.join(", ");
+    row.append(name, tools);
+    chart.append(row);
+  }
+  if (!chart.childElementCount) return null;
+  return chart;
+}
 
-    const interior = document.createElement("span");
-    interior.className = "stall-interior";
-    interior.append(jersey(project.number, project.player, index));
+function stallFoot() {
+  const foot = document.createElement("span");
+  foot.className = "stall-foot";
+  foot.setAttribute("aria-hidden", "true");
 
-    const card = document.createElement("span");
-    card.className = "name-card";
-    card.textContent = project.blurb;
-
-    const external = document.createElement("span");
-    external.className = "sr-only";
-    external.textContent = " Opens in a new tab.";
-
-    stall.append(light, plate, interior, card, external);
-    row.append(stall);
-  });
-
-  scroller.append(row);
-
-  const bench = document.createElement("div");
+  const bench = document.createElement("span");
   bench.className = "locker-bench";
-  bench.setAttribute("aria-hidden", "true");
-  const top = document.createElement("span");
-  top.className = "bench-top";
   const front = document.createElement("span");
   front.className = "bench-front";
   const legLeft = document.createElement("span");
   legLeft.className = "bench-leg bench-leg-left";
   const legRight = document.createElement("span");
   legRight.className = "bench-leg bench-leg-right";
-  bench.append(top, front, legLeft, legRight);
+  bench.append(front, legLeft, legRight);
 
-  const carpet = document.createElement("div");
+  const carpet = document.createElement("span");
   carpet.className = "carpet";
-  carpet.setAttribute("aria-hidden", "true");
-
-  section.append(head, scroller, bench, carpet);
+  foot.append(bench, carpet);
+  return foot;
 }
 
-export function bindLockerScroll() {
-  if (prefersReduced()) return;
-  const section = document.getElementById("lockers");
-  const row = section?.querySelector(".locker-row");
-  const stalls = [...(section?.querySelectorAll(".stall") || [])];
-  if (!section || !row || !stalls.length) return;
+function projectPanel(project, index) {
+  const panel = document.createElement("article");
+  panel.className = "project-panel";
 
-  let scrollIndex = -1;
-  let complete = false;
+  const stall = document.createElement("a");
+  stall.className = "stall";
+  stall.href = project.repo;
+  stall.target = "_blank";
+  stall.rel = "noopener";
+  stall.setAttribute("aria-label", `${project.name}. Opens in a new tab.`);
 
-  function flicker(stall) {
-    const light = stall.querySelector(".stall-light");
-    stall.classList.add("is-flicker");
-    light?.addEventListener("animationend", () => stall.classList.remove("is-flicker"), { once: true });
+  const light = document.createElement("span");
+  light.className = "stall-light";
+  light.setAttribute("aria-hidden", "true");
+
+  const plate = document.createElement("span");
+  plate.className = "nameplate";
+  const number = document.createElement("span");
+  number.className = "nameplate-number";
+  number.textContent = project.number;
+  plate.append(number);
+
+  const rail = document.createElement("span");
+  rail.className = "hook-rail";
+  rail.setAttribute("aria-hidden", "true");
+  for (const place of ["left", "center", "right"]) {
+    const hook = document.createElement("span");
+    hook.className = `hook hook-${place}`;
+    rail.append(hook);
   }
 
-  function apply() {
-    row.classList.toggle("is-complete", complete);
-    stalls.forEach((stall, index) => {
-      const focused = stall.classList.contains("is-focused");
-      const lit = complete || index <= scrollIndex || focused;
-      const active = lit && (focused || index === scrollIndex);
-      const wasLit = stall.classList.contains("is-lit");
-      stall.classList.toggle("is-lit", lit);
-      stall.classList.toggle("is-active", active);
-      stall.classList.toggle("is-dim", lit && !active);
-      const shown = complete || focused || index === (scrollIndex < 0 ? 0 : scrollIndex);
-      stall.classList.toggle("is-shown", shown);
-      if (lit) stall.removeAttribute("aria-disabled");
-      else stall.setAttribute("aria-disabled", "true");
-      if (lit && !wasLit) flicker(stall);
-      if (!lit) stall.classList.remove("is-flicker");
-    });
-  }
+  const interior = document.createElement("span");
+  interior.className = "stall-interior";
+  interior.append(jersey(project.number, project.player, index));
 
-  stalls.forEach((stall) => {
-    let litAtPointer = false;
-    stall.addEventListener("pointerdown", () => {
-      litAtPointer = stall.classList.contains("is-lit");
-    });
-    stall.addEventListener("click", (event) => {
-      if (event.detail > 0 && !litAtPointer) event.preventDefault();
-    });
-    stall.addEventListener("focus", () => {
-      stall.classList.add("is-focused");
-      apply();
-    });
-    stall.addEventListener("blur", () => {
-      stall.classList.remove("is-focused");
-      apply();
-    });
-  });
+  const shelf = document.createElement("span");
+  shelf.className = "shelf";
+  shelf.setAttribute("aria-hidden", "true");
 
-  const count = stalls.length;
-  const narrow = window.matchMedia("(max-width: 900px)");
+  stall.append(light, plate, rail, interior, shelf, stallFoot());
 
-  function commit(index, done) {
-    const layoutChanged = complete !== done;
-    scrollIndex = index;
-    complete = done;
-    apply();
-    if (layoutChanged && narrow.matches) requestAnimationFrame(() => ScrollTrigger.refresh());
-  }
+  const copy = document.createElement("div");
+  copy.className = "project-copy";
+  const title = document.createElement("h3");
+  title.className = "project-name";
+  title.textContent = project.name;
+  const blurb = document.createElement("p");
+  blurb.className = "project-blurb";
+  blurb.textContent = project.blurb;
+  const link = document.createElement("a");
+  link.className = "project-link";
+  link.href = project.repo;
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.textContent = "View on GitHub";
+  const external = document.createElement("span");
+  external.className = "sr-only";
+  external.textContent = " Opens in a new tab.";
+  link.append(external);
+  copy.append(title, blurb);
+  const chart = depthChart(project);
+  if (chart) copy.append(chart);
+  copy.append(link);
 
-  ScrollTrigger.create({
-    trigger: section,
-    start: "top top",
-    end: () => `+=${window.innerHeight * 0.7 * count}`,
-    pin: true,
-    anticipatePin: 1,
-    invalidateOnRefresh: true,
-    onUpdate(self) {
-      if (self.progress >= 1) return;
-      const index = self.progress <= 0 ? -1 : Math.min(count - 1, Math.floor(self.progress * count));
-      commit(index, false);
-    },
-    onLeave() {
-      commit(count - 1, true);
-    },
-    onLeaveBack() {
-      commit(-1, false);
-    },
-  });
+  panel.append(stall, copy);
+  return panel;
+}
 
-  apply();
+export function mountLockers(section) {
+  section.className = "locker-section";
+
+  const head = document.createElement("div");
+  head.className = "locker-intro";
+  const heading = document.createElement("h2");
+  heading.id = "lockers-title";
+  heading.className = "section-title";
+  heading.textContent = "Locker room";
+  head.append(heading);
+
+  section.append(head);
+  projects.forEach((project, index) => section.append(projectPanel(project, index)));
 }

@@ -2,7 +2,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { setActiveSection, syncHeaderHeight } from "./chrome.js";
-import { bindLockerScroll } from "./locker-room.js";
 import { prefersReduced } from "./motion.js";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -124,7 +123,6 @@ export function initScroll() {
   });
 
   bindCourtFade();
-  bindLockerScroll();
   bindContactBall();
   lenis.on("scroll", updateSpy);
 

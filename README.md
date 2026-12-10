@@ -2,7 +2,7 @@
 
 A basketball scouting report on one page. Scrolling walks through the night: the court, the locker room, then contact.
 
-The court plays one make for each commit. A miss is one calendar month with no commits, from the month of the first commit through the current month. Projects are lockers.
+The court plays one make for each commit. A miss is one calendar month with no commits, from the month of the first commit through the current month. Projects are lockers. Each locker lists the tools for that project.
 
 ## Run it locally
 
@@ -18,7 +18,7 @@ npm run dev
 Edit [`src/data.js`](src/data.js).
 
 - `profile` is the name and the contact links.
-- `projects` is the locker room. `player` is the last name on the jersey.
+- `projects` is the locker room. `player` is the last name on the jersey. `starters`, `role`, and `bench` are that project's tools.
 
 ## Refresh the shots
 
