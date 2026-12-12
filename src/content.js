@@ -1,7 +1,7 @@
 export const profile = {
   name: "Kevin Bui",
   school: "Math at the University of Toronto",
-  bio: "Hey, I'm Kevin! I love basketball, so I turned my GitHub into a court. When I'm not coding or watching the Raptors, I'm usually bouldering, lifting or cooking way too much food.",
+  bio: "Hey, I'm Kevin! I love basketball, so I turned my portfolio into a court. When I'm not coding or watching the Raptors, I'm usually bouldering, lifting or cooking way too much food.",
   status: "TORONTO, ON • DEV_LOG • 2026",
   place: "Toronto, ON",
   email: "kevin.bui061@gmail.com",
