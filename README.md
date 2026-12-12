@@ -1,48 +1,42 @@
 # Kevin Bui: portfolio
 
-A one-page portfolio set in a Raptors-red basketball arena. My commit history plays as shots on the court, and my projects hang in a rotating locker room.
+A one-page portfolio where my GitHub history plays as a shot map. Every commit is a made shot, and each repo shoots from its own spot on the floor.
 
 **Live site: [kevmtbui.github.io](https://kevmtbui.github.io)**
 
 | Desktop | Mobile |
 | --- | --- |
-| ![The court, with every commit plotted as a shot](docs/desktop-court.jpg) | ![The court on a phone](docs/mobile-court.jpg) |
-| ![The locker room with MockMate lit](docs/desktop-lockers.jpg) | ![The locker room on a phone](docs/mobile-lockers.jpg) |
+| ![The shot map mid-run, next to the bio and project list](docs/desktop.jpg) | ![The site on a phone](docs/mobile.jpg) |
 
-## Design and engineering highlights
+## How it works
 
-- **The court is my real GitHub history.** Each commit is a made shot, and each calendar month with no commits is a miss. A GitHub Action rebuilds the site every day and pulls the latest commits into `public/shots.json`, so the court stays current while the page itself never calls the GitHub API. As the shots fall, the date in the hero rolls forward through every day.
-- **Ball physics on a fixed budget.** The shots are scheduled once, when the page loads. A pool of 40 SVG ball nodes is reused, and a node is claimed only on the frame its shot launches. However busy a month was, balls never pop in or vanish. Made shots drop behind the net, then bounce away.
-- **A 3D locker room in plain CSS.** The lockers sit on a revolving drum built from `perspective` and `rotateY`, and it turns as you scroll (GSAP ScrollTrigger and Lenis). The room stays dark, and an overhead light fades in on the locker in front. Snapping starts about 90 ms after you stop scrolling.
-- **Performance first.** Animations move only `transform` and `opacity`, with no blur or `filter` effects. The court, hoop and lockers are drawn once as SVG and CSS gradients.
-- **Accessible.** The lockers turn with the arrow keys, and the shot markers can be focused and stepped through with the keyboard. Hidden project text is `inert`. With `prefers-reduced-motion`, the court shows its final state and the lockers become a plain list.
+- **The shot map is my real GitHub history.** A GitHub Action rebuilds the site every day and pulls the latest commits into `public/shots.json`, so the court stays current and the page never calls the GitHub API.
+- **Repos form clusters.** Commits are grouped by repo, and the busiest repos get the biggest clusters. Positions are seeded by commit hash, so the same data always draws the same map. Hovering a dot highlights its repo and shows the commit message.
+- **The court is drawn in SVG from real dimensions.** One small function projects feet (across, deep, up) into an isometric view, and the lines, hoop, dots and ball arcs all go through it.
+- **The animation stays light.** One `requestAnimationFrame` loop moves a small pool of reused balls, so React doesn't re-render on every frame.
+- **Accessible.** With `prefers-reduced-motion`, the finished map shows right away. The map has a text description, and links and buttons work from the keyboard.
 
 ## Tech stack
 
-- **Build:** [Vite](https://vite.dev/)
-- **Code:** vanilla JavaScript (ES modules), no framework
-- **Motion:** [GSAP](https://gsap.com/) with ScrollTrigger, and [Lenis](https://lenis.darkroom.engineering/) for smooth scrolling
-- **Graphics:** hand-built SVG and CSS
-- **Hosting:** GitHub Pages, deployed by GitHub Actions
+- [React](https://react.dev/) and [Vite](https://vite.dev/)
+- Hand-drawn SVG and plain CSS
+- GitHub Actions and GitHub Pages
 
 ## Project structure
 
 ```
 ├── index.html
 ├── public/
-│   ├── shots.json          # commit history the court plays
-│   └── projects/           # locker screen illustrations (7 projects)
+│   ├── shots.json              # commit history the court plays
+│   └── Kevin-Bui-Resume.pdf
 ├── scripts/
-│   └── fetch-shots.mjs     # builds shots.json from GitHub
+│   └── fetch-shots.mjs         # builds shots.json from GitHub
 ├── src/
-│   ├── main.js             # mounts the page
-│   ├── data.js             # profile and projects: all the words
-│   ├── court.js            # shot playback, stats and rolling date
-│   ├── court/              # court geometry, drawing, shot paths, schedule
-│   ├── locker-room.js      # 3D drum, lighting and snapping
-│   ├── scroll.js           # Lenis, section transitions, contact
-│   ├── chrome.js           # header and nav
-│   └── style.css
+│   ├── App.jsx                 # page layout, links and project panel
+│   ├── Court.jsx               # court drawing and shot animation
+│   ├── shots.js                # turns commits into grouped shots
+│   ├── content.js              # bio, links and projects: all the words
+│   └── styles.css
 └── .github/workflows/pages.yml
 ```
 
@@ -57,7 +51,7 @@ npm run dev
 
 No `.env` file is needed.
 
-The live site refreshes its commit history every day on its own. To refresh it locally, install the [GitHub CLI](https://cli.github.com/) and sign in. Then run:
+To refresh the commit history locally, install the [GitHub CLI](https://cli.github.com/), sign in, and run:
 
 ```bash
 npm run shots -- kevmtbui
@@ -65,13 +59,14 @@ npm run shots -- kevmtbui
 
 The script keeps public repositories I own and skips forks.
 
-To change the text or projects, edit [`src/data.js`](src/data.js).
-
 ## Deploy
 
-[`pages.yml`](.github/workflows/pages.yml) builds the site and publishes it to GitHub Pages on every push to `master`, and once a day on a schedule. Before each build, it fetches the latest commits. If that fetch fails, it falls back to the committed `shots.json`.
+[`pages.yml`](.github/workflows/pages.yml) builds the site and publishes it to GitHub Pages on every push to `master`, and once a day on a schedule. If fetching the latest commits fails, it uses the committed `shots.json`.
+
+## Previous version
+
+The first version was a Raptors arena with a rotating 3D locker room. It's tagged [`v1-arena`](https://github.com/kevmtbui/kevmtbui.github.io/tree/v1-arena).
 
 ## Credits
 
-- **Fonts:** [Barlow Condensed](https://fonts.google.com/specimen/Barlow+Condensed) and [Public Sans](https://fonts.google.com/specimen/Public+Sans), from Google Fonts.
-- **Artwork:** the court, lockers and project illustrations are original. No team logos are used.
+Fonts are [Big Shoulders Display](https://fonts.google.com/specimen/Big+Shoulders+Display), [Instrument Sans](https://fonts.google.com/specimen/Instrument+Sans) and [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono), from Google Fonts. The court is original artwork.
